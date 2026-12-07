@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-V5H9BzPJjI/6ilKkXgsBNBg9tQTGa0X7c0d+RdW7QoE=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-z8fbXYKdkafUyO8bnIu+OGVS6xE5ZTvTBjwvUBHd+0M=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -688,7 +688,7 @@ function syncGradeLimit(){
 }
 const NEXT_BAND={k2:"35","35":"68","68":"912"};
 const TOOL_VERSION="2026.12.01.1";
-const BUILD_ID="8a4a211b6d";
+const BUILD_ID="38dffc733a";
 const OFFICIAL_URL="https://gtac-info.pages.dev/";
 const DATA_CHECKED="September 2026";
 /* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
@@ -712,7 +712,7 @@ const LANG_DATA={};   /* a language pack is {dict:{English text:translation},ric
    It is a separate file (lang/xx.HASH.json), fetched the first time that language is chosen
    and checked against the sha256 this page was built with.
    Spanish UI text is ES and RICH.es; its pack adds the district details. */
-const LANG_PACKS={"am":["lang/am.2cf61b67.json","2cf61b673baba9817a8cf4f102a5695d5bb0fd3da21672692fdac9da2973fc20"],"es":["lang/es.8c5c3c39.json","8c5c3c39a3dce2cba763e5edce944c52bee6b9ee0d8e932a57c96e02cba9827a"],"fr":["lang/fr.52dca93d.json","52dca93dc0a0d436d9dbfcf586277e8217e2216a1f40c6aaf266e8de5fe63cbf"],"ko":["lang/ko.c42fcca9.json","c42fcca9062123b3166349ccfaca6219836334de64a8e4ba1066cd1d37a2766e"],"pt":["lang/pt.713c204d.json","713c204dd7027a870f3049067c45ff12cfce534b669a61a5a6132107728bd5c3"],"vi":["lang/vi.c2b19b26.json","c2b19b26b391c42deac257725bfbb246a07b253b90efd1abb0fde9940222c367"],"zh":["lang/zh.14f6ddad.json","14f6ddadbf29d481246174c1e24beaf1b4dccc52655437590c12c899d90acc5c"]};   /* {code:[file,sha256]}, stamped in by the build */
+const LANG_PACKS={"am":["lang/am.a202bc78.json","a202bc7897bc10773d586440ca6ba2ca82a9f9be1b74ffcf31911493b606f770"],"es":["lang/es.47e8884c.json","47e8884cb665da4f330fc4619daeeb69c33c860c7ac21c2043d8df7b5906dca6"],"fr":["lang/fr.431ab187.json","431ab187f3f20bf01cfb1d65220f79817843f94c626890da124cfc1b5b75a51b"],"ko":["lang/ko.eafd5751.json","eafd575167356cf9d39a08773deb1ae51aed5d05b8173b83dd9a8e20aa2dae21"],"pt":["lang/pt.b191bb9e.json","b191bb9ec46f71f612f1968d7714ef4086da6e2d4751d6a71530ee69a984b1b2"],"vi":["lang/vi.a11e514f.json","a11e514fc0a9754576cc1b2c06180b8a6615a8f17d8613807520aba72a511905"],"zh":["lang/zh.1fe50503.json","1fe505032aca84ccc514d1f76e535ad5d7bc4241ebaf6566d8080958ede4b8f7"]};   /* {code:[file,sha256]}, stamped in by the build */
 const LANG_PENDING=new Set();   /* packs being fetched; the tests wait on these */
 function langPack(l){return own(LANG_DATA,l)?LANG_DATA[l]:null;}
 async function ensureLang(l){
@@ -923,7 +923,7 @@ const ES={"That did not work. Reload the page and try again. If it keeps happeni
 "Check with the GTAC subcommittee that you have the current version.":"Confirme con el subcomité GTAC que tiene la versión actual.",
 "Identification status":"Estado de identificación",
 "Letter text":"Texto de la carta",
-"This translation was made by a machine and has not been reviewed by a person. If anything differs from the English page, rely on the English page.":"Esta traducción la hizo una máquina y ninguna persona la ha revisado. Si algo difiere de la página en inglés, confíe en la página en inglés.","Coordinator contacts: ":"Contactos de coordinación: ","{name}, archived {date}":"{name}, archivado el {date}","Twice exceptional page on the district website":"Página sobre estudiantes doblemente excepcionales en el sitio web del distrito","My child is gifted and also has a learning difference or disability (twice exceptional, or 2e)":"Mi hijo o hija es dotado y además tiene una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","I am gifted and also have a learning difference or disability (twice exceptional, or 2e)":"Soy dotado o dotada y además tengo una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","My child is gifted, has a learning difference or disability, and is also an English learner (3e)":"Mi hijo o hija es dotado, tiene una diferencia de aprendizaje o una discapacidad, y además es estudiante de inglés (3e)","I am gifted, have a learning difference or disability, and am also an English learner (3e)":"Soy dotado o dotada, tengo una diferencia de aprendizaje o una discapacidad, y además soy estudiante de inglés (3e)","English learner (3e)":"Estudiante de inglés (3e)","English learner page on the district website":"Página para estudiantes de inglés en el sitio web del distrito","Maryland State Department of Education guide to twice exceptional learners":"Guía del Departamento de Educación del Estado de Maryland sobre estudiantes doblemente excepcionales","Private schools in this area":"Escuelas privadas en esta zona","Private schools in this area ({n})":"Escuelas privadas en esta zona ({n})","Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests.":"Las reglas de Maryland sobre estudiantes dotados y talentosos se aplican solo a los sistemas escolares públicos. Una escuela privada fija sus propias admisiones y sus propios programas avanzados, así que pregunte a cada escuela qué ofrece y cómo evalúa.","From the AIMS member directory, December 2026. Only schools that belong to AIMS are listed, so other private schools are not shown.":"Del directorio de miembros de AIMS, diciembre de 2026. Solo se muestran las escuelas que pertenecen a AIMS, por lo que otras escuelas privadas no aparecen.","Grades {g}":"Grados {g}","Roman Catholic":"Católica romana","Quaker":"Cuáquera","Episcopal":"Episcopal","Jewish":"Judía","Lutheran":"Luterana","Christian":"Cristiana","Methodist":"Metodista","Girls":"Solo niñas","Boys":"Solo niños","Private schools":"Escuelas privadas"
+"This translation was made by a machine and has not been reviewed by a person. If anything differs from the English page, rely on the English page.":"Esta traducción la hizo una máquina y ninguna persona la ha revisado. Si algo difiere de la página en inglés, confíe en la página en inglés.","Coordinator contacts: ":"Contactos de coordinación: ","{name}, archived {date}":"{name}, archivado el {date}","Twice exceptional page on the district website":"Página sobre estudiantes doblemente excepcionales en el sitio web del distrito","My child is gifted and also has a learning difference or disability (twice exceptional, or 2e)":"Mi hijo o hija es dotado y además tiene una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","I am gifted and also have a learning difference or disability (twice exceptional, or 2e)":"Soy dotado o dotada y además tengo una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","My child is gifted, has a learning difference or disability, and is also an English learner (3e)":"Mi hijo o hija es dotado, tiene una diferencia de aprendizaje o una discapacidad, y además es estudiante de inglés (3e)","I am gifted, have a learning difference or disability, and am also an English learner (3e)":"Soy dotado o dotada, tengo una diferencia de aprendizaje o una discapacidad, y además soy estudiante de inglés (3e)","English learner (3e)":"Estudiante de inglés (3e)","English learner page on the district website":"Página para estudiantes de inglés en el sitio web del distrito","Maryland State Department of Education guide to twice exceptional learners":"Guía del Departamento de Educación del Estado de Maryland sobre estudiantes doblemente excepcionales","Private schools in this area":"Escuelas privadas en esta zona","Private schools in this area ({n})":"Escuelas privadas en esta zona ({n})","Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests.":"Las reglas de Maryland sobre estudiantes dotados y talentosos se aplican solo a los sistemas escolares públicos. Una escuela privada fija sus propias admisiones y sus propios programas avanzados, así que pregunte a cada escuela qué ofrece y cómo evalúa.","From the AIMS member directory, December 2026. Only schools that belong to AIMS are listed, so other private schools are not shown.":"Del directorio de miembros de AIMS, diciembre de 2026. Solo se muestran las escuelas que pertenecen a AIMS, por lo que otras escuelas privadas no aparecen.","Grades {g}":"Grados {g}","Roman Catholic":"Católica romana","Quaker":"Cuáquera","Episcopal":"Episcopal","Jewish":"Judía","Lutheran":"Luterana","Christian":"Cristiana","Methodist":"Metodista","Girls":"Solo niñas","Boys":"Solo niños","Private schools":"Escuelas privadas","Public school systems":"Sistemas escolares públicos","Private schools (AIMS members)":"Escuelas privadas (miembros de AIMS)","Private school":"Escuela privada","{d} area":"Zona de {d}","What to ask the school":"Qué preguntar a la escuela","Does the school have a gifted or advanced program, and which grades does it cover?":"¿Tiene la escuela un programa para estudiantes dotados o avanzados, y qué grados abarca?","How do you apply, and which tests or other measures does the school use?":"¿Cómo se solicita la admisión y qué pruebas u otras medidas usa la escuela?","Does the school consider testing or identification done by the public school system?":"¿Toma en cuenta la escuela las pruebas o la identificación hechas por el sistema escolar público?","What are the deadlines, the cost, and the financial aid?":"¿Cuáles son las fechas límite, el costo y la ayuda financiera?","See what {d} offers its public school students":"Vea lo que {d} ofrece a sus estudiantes de escuelas públicas","From the AIMS member directory, {m}. Only schools that belong to AIMS are listed, so other private schools are not shown.":"Del directorio de miembros de AIMS, {m}. Solo se muestran las escuelas que pertenecen a AIMS, por lo que otras escuelas privadas no aparecen.","December 2026":"diciembre de 2026"
 };
 /* Student wording for static text (translated in each language file) */
 const STU={
@@ -1577,7 +1577,33 @@ function buildSummaries(d,st,now,steps){
   setHTML(sumS,"<p>"+esc(steps[0]||"")+"</p>");
   return {sumC,sumD,sumS};
 }
+function privIndex(v){const m=/^p:(\d{1,3})$/.exec(v||"");return m&&+m[1]<PRIVATE.schools.length?+m[1]:-1;}
+function renderPrivateSchool(i){
+  /* A private school chosen in the dropdown: its facts and what to ask it, in the results area the empty state uses (no grade or status questions apply). */
+  const s=PRIVATE.schools[i],key=s[7]||ZIP_TO_KEY[s[1]],dd=own(D,key)?D[key]:null;
+  $("results").classList.add("empty");$("see-results").hidden=true;$("answers-line").hidden=true;
+  $("r-eyebrow").textContent=tr("Private school")+(dd?" · "+trf("{d} area",{d:dd.short}):"");
+  $("r-title").textContent=s[0];
+  const kind=[s[3],s[4]].filter(Boolean).map(x=>tr(x)).join(", ");
+  const bits=[esc(trf("Grades {g}",{g:s[2]}))].concat(kind?[esc(kind)]:[]);
+  if(s[5]) bits.push(linkifyContact("Phone",s[5]));
+  const u=safeUrl("https://"+s[6]);
+  if(u) bits.push('<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+esc(s[6].replace(/\/.*$/,""))+"</a>");
+  const box=document.createElement("div");
+  box.append(el("p","",bits.join(" · ")));
+  box.append(el("p","note",esc(tr("Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests."))));
+  box.append(el("h3","",esc(tr("What to ask the school"))));
+  const ol=el("ol","qs","");
+  ["Does the school have a gifted or advanced program, and which grades does it cover?","How do you apply, and which tests or other measures does the school use?","Does the school consider testing or identification done by the public school system?","What are the deadlines, the cost, and the financial aid?"].forEach(q=>ol.append(el("li","",esc(tr(q)))));
+  box.append(ol);
+  if(dd){const b=el("button","copy alt mt8",esc(trf("See what {d} offers its public school students",{d:dd.short})));b.type="button";
+    b.addEventListener("click",()=>{$("district").value=key;APP.touched=true;districtChanged(false);safeRender();window.scrollTo({top:0,behavior:"smooth"});});box.append(b);}
+  box.append(el("p","note",esc(trf("From the AIMS member directory, {m}. Only schools that belong to AIMS are listed, so other private schools are not shown.",{m:tr("December 2026")}))));
+  $("pick").replaceChildren(...box.childNodes);$("pick").hidden=false;
+  writeHash({d:"p:"+i});
+}
 function render(){
+  {const pi=privIndex($("district").value);if(pi>=0){renderPrivateSchool(pi);return;}}
   const st=state();
   const R=$("results"),empty=!own(D,st.d)||$("grade").value===""||!document.querySelector('input[name="status"]:checked');
   R.classList.toggle("empty",empty);$("pick").hidden=!empty;$("see-results").hidden=empty;
@@ -2046,7 +2072,7 @@ function setLanguage(l,keepAud){
   const a=$("audience");
   a.disabled=false;a.closest("label").hidden=false;if(!keepAud)APP.aud=a.value;
   applyDistrictLanguage(APP.lang);
-  buildGradeOptions();applyStatic();renderResources();renderAllIfOpen();
+  buildGradeOptions();applyStatic();labelGroups();renderResources();renderAllIfOpen();
   $("build").textContent=tr("District details checked")+" "+DATA_CHECKED+". "+
     tr("This page does not save or send what you select or type; the web address may record only your school system and language.")+" "+
     (ANALYTICS?tr("The site uses Cloudflare Web Analytics to count visits and measure page speed. Cloudflare says it sets no cookies and does not track individual visitors."):tr("It loads no outside fonts or scripts."))+
@@ -2060,7 +2086,7 @@ function setLanguage(l,keepAud){
 function syncControls(){
   const locked=!own(D,$("district").value);
   $("f").classList.toggle("locked",locked);
-  {const pg=$("progress");if(pg){const n=(locked?0:1)+(!locked&&$("grade").value?1:0)+(document.querySelector('input[name="status"]:checked')?1:0);pg.textContent=n&&n<3?trf("{n} of 3 questions answered",{n}):"";pg.hidden=!pg.textContent;}}
+  {const pg=$("progress");if(pg){const n=(locked?0:1)+(!locked&&$("grade").value?1:0)+(document.querySelector('input[name="status"]:checked')?1:0);pg.textContent=n&&n<3&&privIndex($("district").value)<0?trf("{n} of 3 questions answered",{n}):"";pg.hidden=!pg.textContent;}}
   $("f").querySelectorAll("input,select").forEach(i=>{if(i.id!=="district"&&i.id!=="zip"&&i.id!=="school")i.disabled=locked;});
   $("compare").disabled=locked;
   if(!locked&&$("school").disabled){$("school").disabled=false;}
@@ -2081,7 +2107,7 @@ function readHash(){
   const d=h.get("d"),g=h.get("g"),c=h.get("cmp"),l=h.get("l"),gr=h.get("gr");
   let any=false;
   const step=f=>{try{f();}catch(e){reportError("hash",e);}};
-  step(()=>{if(own(D,d)){$("district").value=d;any=true;}});
+  step(()=>{if(own(D,d)||privIndex(d)>=0){$("district").value=d;any=true;}});
   step(()=>{if(GRADE_LIST.includes(gr)){$("grade").value=gr;any=true;}else if(own(BAND_DEFAULT,g)){$("grade").value=BAND_DEFAULT[g];any=true;}});
   step(()=>{if(own(D,c)){$("compare").value=c;any=true;}});
   step(()=>{if(l&&l!=="en"&&LANG_LIST.some(x=>x[0]===l)){$("lang").value=l;APP.lang=l;}});
@@ -2122,14 +2148,19 @@ function zipLookup(){
   note.textContent=trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name});
   safeRender();
 }
+function labelGroups(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");}
 function populateControls(){
   const keys=Object.keys(D).sort((a,b)=>COLL.compare(D[a].name,D[b].name));
   const sel=$("district"),cmp=$("compare");
   const none=document.createElement("option");none.value="";none.textContent="No comparison";none.dataset.none="1";cmp.append(none);
+  const gPub=document.createElement("optgroup"),gPriv=document.createElement("optgroup");gPub.id="grp-pub";gPriv.id="grp-priv";sel.append(gPub);
   keys.forEach(k=>{
-    const o=document.createElement("option");o.value=k;o.textContent=D[k].name;sel.append(o);
+    const o=document.createElement("option");o.value=k;o.textContent=D[k].name;gPub.append(o);
     const c=document.createElement("option");c.value=k;c.textContent=D[k].name;cmp.append(c);CMP_OPTS[k]=c;
   });
+  sel.append(gPriv);
+  PRIVATE.schools.map((x,i)=>[x[0],i]).sort((a,b)=>COLL.compare(a[0],b[0])).forEach(([n,i])=>{const o=document.createElement("option");o.value="p:"+i;o.textContent=n;gPriv.append(o);});
+  labelGroups();
   sel.value="";
   buildGradeOptions();
   collectStatic();
