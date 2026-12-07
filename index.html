@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-qWy/aRtUz49sEIjVirqjimY3LHkupEPI8OyefrQFo3g=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-V5H9BzPJjI/6ilKkXgsBNBg9tQTGa0X7c0d+RdW7QoE=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -479,6 +479,7 @@ form.steps.locked>details.fold>.foldbody{opacity:.55}
       <div class="pick" id="pick" hidden></div>
       <nav class="jump" id="jump" aria-label="On this page">
         <a href="#z-options" data-go="z-options">Your options</a>
+        <a href="#private-block" data-go="private-block" id="jump-private" hidden>Private schools</a>
         <a href="#z-todo" data-go="z-todo">What to do</a>
         <a href="#z-more" data-go="z-more">Background</a>
         <a href="#all-block" data-go="all-block">All 24 systems</a>
@@ -502,6 +503,12 @@ form.steps.locked>details.fold>.foldbody{opacity:.55}
           <p class="note src" id="d-src" data-dyn></p>
         </section>
         <div id="extra" data-dyn></div>
+        <details class="block" id="private-block" hidden>
+          <summary id="private-sum" data-dyn>Private schools in this area</summary>
+          <p class="note">Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests.</p>
+          <ul class="resources" id="private-list" data-dyn></ul>
+          <p class="note">From the AIMS member directory, December 2026. Only schools that belong to AIMS are listed, so other private schools are not shown.</p>
+        </details>
       </div>
 
       <div class="zone" id="z-todo" tabindex="-1">
@@ -559,12 +566,6 @@ form.steps.locked>details.fold>.foldbody{opacity:.55}
       <details class="block" id="resources-block">
         <summary>More help for families</summary>
         <ul class="resources" id="resources-list" data-dyn></ul>
-      </details>
-      <details class="block" id="private-block" hidden>
-        <summary id="private-sum" data-dyn>Private schools in this area</summary>
-        <p class="note">Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests.</p>
-        <ul class="resources" id="private-list" data-dyn></ul>
-        <p class="note">From the AIMS member directory, December 2026. Only schools that belong to AIMS are listed, so other private schools are not shown.</p>
       </details>
         <details class="block" id="glossary-block">
           <summary>Words used on this page</summary>
@@ -687,7 +688,7 @@ function syncGradeLimit(){
 }
 const NEXT_BAND={k2:"35","35":"68","68":"912"};
 const TOOL_VERSION="2026.12.01.1";
-const BUILD_ID="a42bee9e07";
+const BUILD_ID="8a4a211b6d";
 const OFFICIAL_URL="https://gtac-info.pages.dev/";
 const DATA_CHECKED="September 2026";
 /* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
@@ -711,7 +712,7 @@ const LANG_DATA={};   /* a language pack is {dict:{English text:translation},ric
    It is a separate file (lang/xx.HASH.json), fetched the first time that language is chosen
    and checked against the sha256 this page was built with.
    Spanish UI text is ES and RICH.es; its pack adds the district details. */
-const LANG_PACKS={"am":["lang/am.e03c3b8c.json","e03c3b8cef544c4f167d85fb8c81c4ef6cc8d94bddf0bd55e516ecff303ed693"],"es":["lang/es.45f841a7.json","45f841a78eaaf0e31585510172a1d069c19c3805c5ae963fcb3ce51caa3ba3ac"],"fr":["lang/fr.756f74da.json","756f74da82ebf30f8ff194ebd256559d7426aa62b8ec99c030f83bd827799628"],"ko":["lang/ko.e19c500a.json","e19c500a4ee16c67774f2fc820be2973ea3bbaa152b644f4116bd7533c12d4bd"],"pt":["lang/pt.82eca9c4.json","82eca9c4be6a0ab11487a4f0052f7b109ea9948bb8e891a5a996c65f9570a897"],"vi":["lang/vi.f0ef7c77.json","f0ef7c77427464a27596c600aebe5e7fd4c18e3282f657cb7dc3a994310fe3a4"],"zh":["lang/zh.75acb9c5.json","75acb9c5aa84724e554e1d867a52fe84ea0a9aa7823469f2dd3a0687ff3c4477"]};   /* {code:[file,sha256]}, stamped in by the build */
+const LANG_PACKS={"am":["lang/am.2cf61b67.json","2cf61b673baba9817a8cf4f102a5695d5bb0fd3da21672692fdac9da2973fc20"],"es":["lang/es.8c5c3c39.json","8c5c3c39a3dce2cba763e5edce944c52bee6b9ee0d8e932a57c96e02cba9827a"],"fr":["lang/fr.52dca93d.json","52dca93dc0a0d436d9dbfcf586277e8217e2216a1f40c6aaf266e8de5fe63cbf"],"ko":["lang/ko.c42fcca9.json","c42fcca9062123b3166349ccfaca6219836334de64a8e4ba1066cd1d37a2766e"],"pt":["lang/pt.713c204d.json","713c204dd7027a870f3049067c45ff12cfce534b669a61a5a6132107728bd5c3"],"vi":["lang/vi.c2b19b26.json","c2b19b26b391c42deac257725bfbb246a07b253b90efd1abb0fde9940222c367"],"zh":["lang/zh.14f6ddad.json","14f6ddadbf29d481246174c1e24beaf1b4dccc52655437590c12c899d90acc5c"]};   /* {code:[file,sha256]}, stamped in by the build */
 const LANG_PENDING=new Set();   /* packs being fetched; the tests wait on these */
 function langPack(l){return own(LANG_DATA,l)?LANG_DATA[l]:null;}
 async function ensureLang(l){
@@ -922,7 +923,7 @@ const ES={"That did not work. Reload the page and try again. If it keeps happeni
 "Check with the GTAC subcommittee that you have the current version.":"Confirme con el subcomité GTAC que tiene la versión actual.",
 "Identification status":"Estado de identificación",
 "Letter text":"Texto de la carta",
-"This translation was made by a machine and has not been reviewed by a person. If anything differs from the English page, rely on the English page.":"Esta traducción la hizo una máquina y ninguna persona la ha revisado. Si algo difiere de la página en inglés, confíe en la página en inglés.","Coordinator contacts: ":"Contactos de coordinación: ","{name}, archived {date}":"{name}, archivado el {date}","Twice exceptional page on the district website":"Página sobre estudiantes doblemente excepcionales en el sitio web del distrito","My child is gifted and also has a learning difference or disability (twice exceptional, or 2e)":"Mi hijo o hija es dotado y además tiene una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","I am gifted and also have a learning difference or disability (twice exceptional, or 2e)":"Soy dotado o dotada y además tengo una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","My child is gifted, has a learning difference or disability, and is also an English learner (3e)":"Mi hijo o hija es dotado, tiene una diferencia de aprendizaje o una discapacidad, y además es estudiante de inglés (3e)","I am gifted, have a learning difference or disability, and am also an English learner (3e)":"Soy dotado o dotada, tengo una diferencia de aprendizaje o una discapacidad, y además soy estudiante de inglés (3e)","English learner (3e)":"Estudiante de inglés (3e)","English learner page on the district website":"Página para estudiantes de inglés en el sitio web del distrito","Maryland State Department of Education guide to twice exceptional learners":"Guía del Departamento de Educación del Estado de Maryland sobre estudiantes doblemente excepcionales","Private schools in this area":"Escuelas privadas en esta zona","Private schools in this area ({n})":"Escuelas privadas en esta zona ({n})","Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests.":"Las reglas de Maryland sobre estudiantes dotados y talentosos se aplican solo a los sistemas escolares públicos. Una escuela privada fija sus propias admisiones y sus propios programas avanzados, así que pregunte a cada escuela qué ofrece y cómo evalúa.","From the AIMS member directory, December 2026. Only schools that belong to AIMS are listed, so other private schools are not shown.":"Del directorio de miembros de AIMS, diciembre de 2026. Solo se muestran las escuelas que pertenecen a AIMS, por lo que otras escuelas privadas no aparecen.","Grades {g}":"Grados {g}","Roman Catholic":"Católica romana","Quaker":"Cuáquera","Episcopal":"Episcopal","Jewish":"Judía","Lutheran":"Luterana","Christian":"Cristiana","Methodist":"Metodista","Girls":"Solo niñas","Boys":"Solo niños"
+"This translation was made by a machine and has not been reviewed by a person. If anything differs from the English page, rely on the English page.":"Esta traducción la hizo una máquina y ninguna persona la ha revisado. Si algo difiere de la página en inglés, confíe en la página en inglés.","Coordinator contacts: ":"Contactos de coordinación: ","{name}, archived {date}":"{name}, archivado el {date}","Twice exceptional page on the district website":"Página sobre estudiantes doblemente excepcionales en el sitio web del distrito","My child is gifted and also has a learning difference or disability (twice exceptional, or 2e)":"Mi hijo o hija es dotado y además tiene una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","I am gifted and also have a learning difference or disability (twice exceptional, or 2e)":"Soy dotado o dotada y además tengo una diferencia de aprendizaje o una discapacidad (doblemente excepcional, o 2e)","My child is gifted, has a learning difference or disability, and is also an English learner (3e)":"Mi hijo o hija es dotado, tiene una diferencia de aprendizaje o una discapacidad, y además es estudiante de inglés (3e)","I am gifted, have a learning difference or disability, and am also an English learner (3e)":"Soy dotado o dotada, tengo una diferencia de aprendizaje o una discapacidad, y además soy estudiante de inglés (3e)","English learner (3e)":"Estudiante de inglés (3e)","English learner page on the district website":"Página para estudiantes de inglés en el sitio web del distrito","Maryland State Department of Education guide to twice exceptional learners":"Guía del Departamento de Educación del Estado de Maryland sobre estudiantes doblemente excepcionales","Private schools in this area":"Escuelas privadas en esta zona","Private schools in this area ({n})":"Escuelas privadas en esta zona ({n})","Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests.":"Las reglas de Maryland sobre estudiantes dotados y talentosos se aplican solo a los sistemas escolares públicos. Una escuela privada fija sus propias admisiones y sus propios programas avanzados, así que pregunte a cada escuela qué ofrece y cómo evalúa.","From the AIMS member directory, December 2026. Only schools that belong to AIMS are listed, so other private schools are not shown.":"Del directorio de miembros de AIMS, diciembre de 2026. Solo se muestran las escuelas que pertenecen a AIMS, por lo que otras escuelas privadas no aparecen.","Grades {g}":"Grados {g}","Roman Catholic":"Católica romana","Quaker":"Cuáquera","Episcopal":"Episcopal","Jewish":"Judía","Lutheran":"Luterana","Christian":"Cristiana","Methodist":"Metodista","Girls":"Solo niñas","Boys":"Solo niños","Private schools":"Escuelas privadas"
 };
 /* Student wording for static text (translated in each language file) */
 const STU={
@@ -1621,7 +1622,7 @@ function renderPrivate(key){
   /* AIMS member schools in the chosen school system, matched by ZIP code. Hidden when there are none. */
   const box=$("private-block"),ul=$("private-list"),sum=$("private-sum");
   const list=PRIVATE.schools.filter(s=>(s[7]||ZIP_TO_KEY[s[1]])===key).sort((a,b)=>a[0].localeCompare(b[0]));
-  box.hidden=!list.length;
+  box.hidden=!list.length;$("jump-private").hidden=!list.length;
   if(!list.length){ul.replaceChildren();return;}
   sum.textContent=trf("Private schools in this area ({n})",{n:list.length});
   ul.replaceChildren(...list.map(s=>{
