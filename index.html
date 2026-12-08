@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-/o3KhRpASAnfiHwSQ09ahtwL5k6R/5+qzRNu6hZbrB8=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-Qr+MXKRE7rTu1ij46WLNVM3eF4rd2VGV/3SI+9fDnQk=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -680,8 +680,8 @@ function syncGradeLimit(){
   if(!lim) refreshSchools();
 }
 const NEXT_BAND={k2:"35","35":"68","68":"912"};
-const TOOL_VERSION="2026.12.01.1";
-const BUILD_ID="dcfe32c6ca";
+const TOOL_VERSION="2026.12.07.2";
+const BUILD_ID="872b976116";
 const OFFICIAL_URL="https://gtac-info.pages.dev/";
 const DATA_CHECKED="September 2026";
 /* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
@@ -2125,7 +2125,9 @@ function zipLookup(){
   note.textContent=trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name});
   safeRender();
 }
-function labelGroups(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");}
+function labelGroups(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");
+  const d0=$("district").options[0];if(d0&&d0.value==="")d0.textContent=tr("Choose your school system");
+  const c0=$("compare").options[0];if(c0&&c0.value==="")c0.textContent=tr("No comparison");}
 function populateControls(){
   const keys=Object.keys(D).sort((a,b)=>COLL.compare(D[a].name,D[b].name));
   const sel=$("district"),cmp=$("compare");
