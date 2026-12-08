@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-KtckymEuwjZswX9IvnS0u0mMMKeHjeMyKJd700siGaE=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-tfNtuZF3KqQCshehIiSRL7Vep7reOgGf9s7bsXsOoQc=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests; frame-ancestors 'none'
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff

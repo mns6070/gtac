@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-KtckymEuwjZswX9IvnS0u0mMMKeHjeMyKJd700siGaE=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-tfNtuZF3KqQCshehIiSRL7Vep7reOgGf9s7bsXsOoQc=' https://static.cloudflareinsights.com; style-src 'sha256-uTe3CgtT9hnBCJhAP/am7uwtVWbwELbH1R8ahwfwQ3s='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -681,7 +681,7 @@ function syncGradeLimit(){
 }
 const NEXT_BAND={k2:"35","35":"68","68":"912"};
 const TOOL_VERSION="2026.12.07.2";
-const BUILD_ID="c2df3252cf";
+const BUILD_ID="a12c01829a";
 const OFFICIAL_URL="https://gtac-info.pages.dev/";
 const DATA_CHECKED="November 2026";
 /* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
@@ -705,7 +705,7 @@ const LANG_DATA={};   /* a language pack is {dict:{English text:translation},ric
    It is a separate file (lang/xx.HASH.json), fetched the first time that language is chosen
    and checked against the sha256 this page was built with.
    Spanish UI text is ES and RICH.es; its pack adds the district details. */
-const LANG_PACKS={"am":["lang/am.f05e38d9.json","f05e38d964da8a1084522239f499093d1a7c247febdbeb784df59618acd31542"],"es":["lang/es.beddcbc9.json","beddcbc9a94277ee5746e3099e3f3fe5a1be9b02ef08b48ef3b117833818d12e"],"fr":["lang/fr.8e43c1aa.json","8e43c1aafb72fc82682dc44c9af42b81402fb27b9ec77a3114e5dff835049049"],"ko":["lang/ko.1e1344ca.json","1e1344ca105a41de4e4565d30c410bb3e276381c3cf81dbaa36ab691ec73f223"],"pt":["lang/pt.18463010.json","184630108ce1a06b07712818bdff54358b3fb500ae65bee98ccd0d13d5ee4f13"],"vi":["lang/vi.d2d0f157.json","d2d0f1575ac70d7392e0cc3789e7fc0483a9435c12d188205c53730186c6fdaf"],"zh":["lang/zh.349da0cc.json","349da0ccd2ffde0c804f2fa11131cedda3a351f423133dd7a88ce20c5f7e0583"]};   /* {code:[file,sha256]}, stamped in by the build */
+const LANG_PACKS={"am":["lang/am.1a067343.json","1a0673430ca5acba127b31038b2abf55cb52cb838d80e72ae9c09d616126cf9a"],"es":["lang/es.453e650d.json","453e650d9a96b70a36fba47a6704a606750f1c911a98ef741c36cc066e2723e8"],"fr":["lang/fr.cd973580.json","cd97358041307982cfe9c1fabb81f31bcc6c4aa2852089c65fc0b38f86fcdae4"],"ko":["lang/ko.feeca8ef.json","feeca8ef0cab67e3ff095299260c96d93b55128878820e39b750af44a9f8b004"],"pt":["lang/pt.4efba348.json","4efba348eeabd06801f2037dbce2a7b7d7ed6c6e6ec6e62305f01e35a564f3e4"],"vi":["lang/vi.6ba1cb37.json","6ba1cb37437b06f5b422f60f4b9d67938e7438ba270a3755034403ead8868d74"],"zh":["lang/zh.ea703d5b.json","ea703d5b43cbbbaf9c459189999d874722d877c2fb28d0cb182ba478dea94e94"]};   /* {code:[file,sha256]}, stamped in by the build */
 const LANG_PENDING=new Set();   /* packs being fetched; the tests wait on these */
 function langPack(l){return own(LANG_DATA,l)?LANG_DATA[l]:null;}
 async function ensureLang(l){
