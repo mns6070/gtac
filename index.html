@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-YyVx80Vvxr+UOhOCEX8dkE3bwGE4TGux6pU6oPruYL0=' https://static.cloudflareinsights.com; style-src 'sha256-xeNEYCrp/+1UxpTfzUptNmzbtb9cia/ZOiZQTH+fr+Q='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-XGoVhxudyz00l8NrBzv0cJ0nOPdmoU7cySucQdxlyFM=' https://static.cloudflareinsights.com; style-src 'sha256-2Pky0/gFqaKYZsTyQVN9wOlA7cTRNPFBIPhGK0o0hq4='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -344,6 +344,31 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 .svc .scr-grades{color:var(--ink);font-size:var(--t-base);margin:0 0 6px}
 .svc ul.sl,.cmp-c ul.sl{margin:2px 0 6px;padding-left:1.2em;color:var(--muted);font-size:var(--t-sm)}
 .svc ul.sl li,.cmp-c ul.sl li{margin:0 0 5px;padding-left:2px}
+
+/* right to left languages (Arabic, Dari, Hebrew, Pashto, Urdu): mirror the rules that name a side */
+[dir=rtl] .proto.slim{border-left-width:1px;border-right-width:4px}
+[dir=rtl] .example{margin-left:0;margin-right:8px}
+[dir=rtl] .law ul,[dir=rtl] .block ul{padding-left:0;padding-right:20px}
+[dir=rtl] .tag::before{margin-right:0;margin-left:6px}
+[dir=rtl] ol.qs{padding-left:0;padding-right:22px}
+[dir=rtl] .toolbar select{margin-left:0;margin-right:4px}
+[dir=rtl] #all-table th,[dir=rtl] #all-table td,[dir=rtl] #all-table tbody th,[dir=rtl] #all-table th button,[dir=rtl] .menu-item{text-align:right}
+[dir=rtl] #all-table tbody th,[dir=rtl] #all-table thead th:first-child{left:auto;right:0}
+[dir=rtl] .card-list{padding-left:0;padding-right:18px}
+[dir=rtl] details.fold>summary::after{content:"\25C2";margin-left:0;margin-right:auto}
+[dir=rtl] .totop-row{text-align:left}
+[dir=rtl] .menu-list{right:auto;left:0}
+[dir=rtl] .pick li{padding-left:0;padding-right:26px}
+[dir=rtl] .pick li::before{left:auto;right:0}
+[dir=rtl] .summary>div+div{border-left:0;border-right:1px solid var(--line)}
+[dir=rtl] .summary>div:last-child{border-right:0}
+[dir=rtl] .svc ul.sl,[dir=rtl] .cmp-c ul.sl{padding-left:0;padding-right:1.2em}
+[dir=rtl] .svc ul.sl li,[dir=rtl] .cmp-c ul.sl li{padding-left:0;padding-right:2px}
+@media (max-width:640px){[dir=rtl] .toolbar select{margin-right:0}}
+@media (max-width:860px){[dir=rtl] .summary>div+div{border-right:0}}
+[dir=rtl] .skip{left:auto;right:-9999px}
+[dir=rtl] .skip:focus{left:auto;right:16px}
+[dir=rtl] input[type=email],[dir=rtl] input[type=tel],[dir=rtl] input[inputmode=numeric],[dir=rtl] #letter-text{direction:ltr;text-align:right}
 </style>
 <script>/* hide the page until the chosen language is drawn, so translated text never pushes the page around */try{if(/[#&]l=(?!en(?:&|$))/.test(location.hash)){var h=document.documentElement;h.className="pend";setTimeout(function(){h.className=""},3000);}}catch(e){}</script>
 
@@ -363,7 +388,25 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
       <option value="zh" lang="zh-Hans" data-nt>中文（简体）</option>
       <option value="ko" lang="ko" data-nt>한국어</option>
       <option value="am" lang="am" data-nt>አማርኛ</option>
-      <option value="pt" lang="pt" data-nt>Português</option></select></label>
+      <option value="pt" lang="pt" data-nt>Português</option>
+      <option value="ar" lang="ar" dir="rtl" data-nt>العربية</option>
+      <option value="bn" lang="bn" data-nt>বাংলা</option>
+      <option value="my" lang="my" data-nt>မြန်မာ</option>
+      <option value="zh-Hant" lang="zh-Hant" data-nt>中文（繁體）</option>
+      <option value="prs" lang="fa-AF" dir="rtl" data-nt>دری</option>
+      <option value="gu" lang="gu" data-nt>ગુજરાતી</option>
+      <option value="ht" lang="ht" data-nt>Kreyòl ayisyen</option>
+      <option value="he" lang="he" dir="rtl" data-nt>עברית</option>
+      <option value="hi" lang="hi" data-nt>हिन्दी</option>
+      <option value="ja" lang="ja" data-nt>日本語</option>
+      <option value="ne" lang="ne" data-nt>नेपाली</option>
+      <option value="ps" lang="ps" dir="rtl" data-nt>پښتو</option>
+      <option value="pl" lang="pl" data-nt>Polski</option>
+      <option value="ru" lang="ru" data-nt>Русский</option>
+      <option value="tl" lang="tl" data-nt>Tagalog</option>
+      <option value="tr" lang="tr" data-nt>Türkçe</option>
+      <option value="ur" lang="ur" dir="rtl" data-nt>اردو</option>
+      <option value="yo" lang="yo" data-nt>Yorùbá</option></select></label>
     <label><span class="lbl">I am a</span> <select id="audience" aria-label="I am a"><option value="parent">parent or guardian</option><option value="student">student</option></select></label>
   </div>
   </div>
@@ -539,7 +582,7 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
           <option value="acceleration">Ask for an acceleration review</option>
         </select>
         <p id="letter-stale" class="note" role="status" hidden>You edited this letter for a different school system, grade, or set of choices, so it may no longer match your results. <button type="button" class="copy alt" id="letter-regen">Replace it with a new letter</button></p>
-        <textarea id="letter-text" data-dyn lang="en" maxlength="6000" rows="16" aria-label="Letter text"></textarea>
+        <textarea id="letter-text" data-dyn lang="en" dir="ltr" maxlength="6000" rows="16" aria-label="Letter text"></textarea>
         <div class="btns btns-left"><button type="button" class="copy" id="letter-copy">Copy letter</button><button type="button" class="copy alt" id="letter-download">Download letter</button></div>
       </details>
       </div>
@@ -706,12 +749,13 @@ const RESOURCES=[
 ];
 /* All state that changes while the page is used lives here (the form itself holds the rest). */
 const APP={lang:"en",aud:"parent",touched:false,letterDirty:false,letterFor:"",errors:[],busy:{},sortKey:"name",sortDir:1,tableStale:true,toastTimer:null};
-const LANG_LIST=[["en","English","en","en-US"],["es","Español","es","es-US"],["fr","Français","fr","fr-FR"],["vi","Tiếng Việt","vi","vi-VN"],["zh","中文（简体）","zh-Hans","zh-CN"],["ko","한국어","ko","ko-KR"],["am","አማርኛ","am","am-ET"],["pt","Português","pt","pt-BR"]];
+const LANG_LIST=[["en","English","en","en-US"],["es","Español","es","es-US"],["fr","Français","fr","fr-FR"],["vi","Tiếng Việt","vi","vi-VN"],["zh","中文（简体）","zh-Hans","zh-CN"],["ko","한국어","ko","ko-KR"],["am","አማርኛ","am","am-ET"],["pt","Português","pt","pt-BR"],["ar","العربية","ar","ar-u-nu-latn"],["bn","বাংলা","bn","bn-BD-u-nu-latn"],["my","မြန်မာ","my","my-MM-u-nu-latn"],["zh-Hant","中文（繁體）","zh-Hant","zh-TW"],["prs","دری","fa-AF","fa-AF-u-ca-gregory-nu-latn"],["gu","ગુજરાતી","gu","gu-IN"],["ht","Kreyòl ayisyen","ht","ht-HT"],["he","עברית","he","he-IL"],["hi","हिन्दी","hi","hi-IN"],["ja","日本語","ja","ja-JP"],["ne","नेपाली","ne","ne-NP-u-nu-latn"],["ps","پښتو","ps","ps-AF-u-ca-gregory-nu-latn"],["pl","Polski","pl","pl-PL"],["ru","Русский","ru","ru-RU"],["tl","Tagalog","tl","fil-PH"],["tr","Türkçe","tr","tr-TR"],["ur","اردو","ur","ur-PK"],["yo","Yorùbá","yo","yo-NG"]];
+const RTL_LANGS=new Set(["ar", "prs", "he", "ps", "ur"]);   /* languages written right to left */
 const LANG_DATA={};   /* a language pack is {dict:{English text:translation},rich:{key:html}}.
    It is a separate file (lang/xx.HASH.json), fetched the first time that language is chosen
    and checked against the sha256 this page was built with.
    Spanish UI text is ES and RICH.es; its pack adds the district details. */
-const LANG_PACKS={"am":["lang/am.c4e2ace5.json","c4e2ace5b86d7724113fe3c5d42449b781608df94c7a1630ccce3c654de217b3"],"es":["lang/es.e123877f.json","e123877ff68d10ceda5cc17a930e1da6566bcffeda2f76bcaa73eb58d261095e"],"fr":["lang/fr.7a109133.json","7a109133aa576be1a5ff9d27d1716488e635c18a5ddd380be72aae5e7aa774ae"],"ko":["lang/ko.c868acbe.json","c868acbe1830e3d2544658f437f04c221696f59ba4d28baa55ce68d74ac339ab"],"pt":["lang/pt.2a718e85.json","2a718e85ed810efbc297e444fd9f0e0c9f74ba96887b9f2f1b5f85042ea1b827"],"vi":["lang/vi.91694031.json","916940312c0cc903a3409c04aa6a18a5e77a67af2fd6f5053fd4c536afe783db"],"zh":["lang/zh.2c4d4b87.json","2c4d4b874f4781000bfb964b4b73fed76884c0c92f609ab3fa5057e0c982f62c"]};   /* {code:[file,sha256]}, stamped in by the build */
+const LANG_PACKS={"am":["lang/am.c4e2ace5.json","c4e2ace5b86d7724113fe3c5d42449b781608df94c7a1630ccce3c654de217b3"],"es":["lang/es.e123877f.json","e123877ff68d10ceda5cc17a930e1da6566bcffeda2f76bcaa73eb58d261095e"],"fr":["lang/fr.7a109133.json","7a109133aa576be1a5ff9d27d1716488e635c18a5ddd380be72aae5e7aa774ae"],"ko":["lang/ko.c868acbe.json","c868acbe1830e3d2544658f437f04c221696f59ba4d28baa55ce68d74ac339ab"],"pt":["lang/pt.2a718e85.json","2a718e85ed810efbc297e444fd9f0e0c9f74ba96887b9f2f1b5f85042ea1b827"],"vi":["lang/vi.91694031.json","916940312c0cc903a3409c04aa6a18a5e77a67af2fd6f5053fd4c536afe783db"],"zh":["lang/zh.2c4d4b87.json","2c4d4b874f4781000bfb964b4b73fed76884c0c92f609ab3fa5057e0c982f62c"],"ar":["lang/ar.9d6dd5e8.json","9d6dd5e8411e98c211c95c1795d9d727688efda1c485048530d88306193d9cfe"],"bn":["lang/bn.7b28e693.json","7b28e693a53c3756e2ae2ecb438a0d3baf32780e2e775bf4f08f3ac40560ff45"],"my":["lang/my.5b630f3c.json","5b630f3c501a456cc7681cdc0f963c23e64028e47e69ced09535d068c6cbe795"],"zh-Hant":["lang/zh-Hant.a3638984.json","a3638984b982e7eb88bae8b288d22627a938d0ae34a276065f6a01e230c22e1a"],"prs":["lang/prs.fee3ac40.json","fee3ac40169adbc738608de515ffeccc0c73d729494d35708603fad383a7a033"],"gu":["lang/gu.23567dbf.json","23567dbf12a9d8abf7b5db4cdd0071c9971b911324a2fa5f3a4b9f8fe3918abd"],"ht":["lang/ht.d7d7814e.json","d7d7814ead322363c3b6015d93b4f2cefec59566c4312021a4440433d9969d8e"],"he":["lang/he.f3bbef10.json","f3bbef1077c3f44c96fc1087a250a280568fce7a1d5a33c22498e6ed66c8fca2"],"hi":["lang/hi.15a65334.json","15a65334945c8d9f21b5c66641cda2c1723adfd0cf3a256e3f0c1280e77bc611"],"ja":["lang/ja.f7c00e95.json","f7c00e956473549aef981b1b2a035aba4c40527d7225bd9f04e3a926b9721bdb"],"ne":["lang/ne.eef0390c.json","eef0390cd56694add97db6fdeb1cfd99304f37904b623f117159adbf3ee9b2f1"],"ps":["lang/ps.23133705.json","23133705efb919e3d97c477295df13e9b704b1243b7d8b0e8a7d92030104e04d"],"pl":["lang/pl.853fa4fe.json","853fa4fe6ee9fd288d6504860ea00f05d8d030261513218702d930c8f939b556"],"ru":["lang/ru.ed4ebdde.json","ed4ebdde9afd6b0c213f92df391648a173e12c17255d7c6352c8680d00b036a6"],"tl":["lang/tl.382175f4.json","382175f4cbb3bdbd98b1f7ecb1676697e4bf072e24de431b50f72b6f1edaa5fb"],"tr":["lang/tr.5e29def5.json","5e29def580ec736c0d42500c62efbf80b0c4760ed17bb5b0f922948c3a106002"],"ur":["lang/ur.2aa9b5da.json","2aa9b5da52cd35c383a79d94dc12ce603813352f52c1b7b1e1041d205c5d08d9"],"yo":["lang/yo.7f24d72e.json","7f24d72e2cd5e0c92c5783a39d7843ad835baeacf52b0847fdf22da460099d77"]};   /* {code:[file,sha256]}, stamped in by the build */
 const LANG_PENDING=new Set();   /* packs being fetched; the tests wait on these */
 function langPack(l){return own(LANG_DATA,l)?LANG_DATA[l]:null;}
 async function ensureLang(l){
@@ -1867,7 +1911,7 @@ function applyStatic(){
     const k=e.dataset.rich,sk=k+"_student",stu=studentMode();
     setHTML(e,(stu&&(isLocal()?richOf(APP.lang,sk):RICH.en[sk]))||richOf(APP.lang,k)||RICH.en[k]);
   });
-  document.documentElement.lang=langInfo(APP.lang)[2];
+  document.documentElement.lang=langInfo(APP.lang)[2];document.documentElement.dir=RTL_LANGS.has(APP.lang)?"rtl":"ltr";
   {const mt=$("mt-note");if(mt){mt.hidden=!isLocal();mt.textContent=isLocal()?tr("This translation was made by a machine and has not been reviewed by a person. If anything differs from the English page, rely on the English page."):"";}}
 }
 function renderResources(){
