@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-MK3gHKBRG2Ugbsvs8i5fRVtpHXGpaiJYl7Rz9kF1yZs=' https://static.cloudflareinsights.com; style-src 'sha256-2Pky0/gFqaKYZsTyQVN9wOlA7cTRNPFBIPhGK0o0hq4='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-i3jGwsz7PhNPa1N0fN7UPRGbZfGjHb6f4es0XIYgfPg=' https://static.cloudflareinsights.com; style-src 'sha256-2Pky0/gFqaKYZsTyQVN9wOlA7cTRNPFBIPhGK0o0hq4='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -1064,7 +1064,7 @@ validateData();
    D_EN keeps the English records. For another language, every translatable string in a record is looked up in that
    language's dictionary (the English text is the key) and left in English when there is no entry. Names, links, emails,
    phone numbers and dates in the data are never looked up. Letters and the printed summary always read D_EN. */
-const LOC_SKIP=new Set(["page","first","last","addr","screening","url","docUrl","essa","email","phone","name","short","level","start","end","g","unit","es","essaYear","id","contactSource","kind"]);
+const LOC_SKIP=new Set(["fullTimeStatus","page","first","last","addr","screening","url","docUrl","essa","email","phone","name","short","level","start","end","g","unit","es","essaYear","id","contactSource","kind"]);
 const EMAIL_ONE=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const EMAIL_ANY=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
