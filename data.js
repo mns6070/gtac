@@ -1870,6 +1870,12 @@ const D={
     "urlLabel":"Advanced Academics facilitator list"
    },
    {
+    "name":"Milford Mill Academy",
+    "note":"Advanced Academics facilitator: Robert Childs & Ken Berlett, rchilds@bcps.org, kberlett@bcps.org. From the BCPS facilitator list, checked December 2026.",
+    "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/secondary_advanced_academics_facilitators",
+    "urlLabel":"Advanced Academics facilitator list"
+   },
+   {
     "name":"New Town Elementary",
     "note":"Advanced Academics facilitator: Christine Cave, ccave@bcps.org. From the BCPS facilitator list, checked September 2026.",
     "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/elementary_advanced_academics_facilitators",
@@ -2131,6 +2137,12 @@ const D={
     "name":"Sparks Elementary",
     "note":"Advanced Academics facilitator: Coralea Tarlton, ctarlton@bcps.org. From the BCPS facilitator list, checked September 2026.",
     "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/elementary_advanced_academics_facilitators",
+    "urlLabel":"Advanced Academics facilitator list"
+   },
+   {
+    "name":"Sparrows Point High",
+    "note":"Advanced Academics facilitator: Melissa Hummel, mhummel2@bcps.org. From the BCPS facilitator list, checked December 2026.",
+    "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/secondary_advanced_academics_facilitators",
     "urlLabel":"Advanced Academics facilitator list"
    },
    {
@@ -7218,29 +7230,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.a3bc9c9a.json","a3bc9c9a6b1e6f487c549d7b0874bb4ebb91b9078df53865e1896cc896d792d5"],
- "es":["lang/es.b0e3b7d4.json","b0e3b7d49d1ea89f9c7eed3834a4d9bc7c9fefb87a8ae72468a5c23685b652ca"],
- "fr":["lang/fr.9d2d9d58.json","9d2d9d586fb72a39c4c361096d58c7e8199bd90ce4ee9ab901179b2d47ce8fe2"],
- "ko":["lang/ko.1b34005b.json","1b34005be0c07da34687c313a73fa67ba9ecf1321859676af6b3eea9736e86e3"],
- "pt":["lang/pt.dd0d678a.json","dd0d678a31d7b16036cd51e97c168b50ae8cd161de2f81dc91a11c97100322c3"],
- "vi":["lang/vi.8fe1ea7c.json","8fe1ea7c47816abdfdb58b8830be3e611da239e034e5bba017cf498dabf30e37"],
- "zh":["lang/zh.56334706.json","563347066c0f7b0997f23b883e44a040424a3aa70b9c06a60a243c0d579ba7b6"],
- "ar":["lang/ar.8cffc318.json","8cffc3189723e802246c50186f5c7b5a42a8b24b43865ad485d3805c4a576f76"],
- "bn":["lang/bn.59ade875.json","59ade87562a337d198fceb5fdc3f20eae97df18a5b68b8d02b67567f4e449807"],
- "my":["lang/my.bb74fc6a.json","bb74fc6ae2e87d7b7f6b404ddc9f46c5b70ccafe5aeeb413618c84c08fe67cda"],
- "zh-Hant":["lang/zh-Hant.73818e35.json","73818e3552cc589550e0bd0ed99a8e108d859793c38053eeeee817bd5b41e1eb"],
- "prs":["lang/prs.3154e8d3.json","3154e8d31056ba6f142d07a82c780bb64459a5bfaa74a2d3881b19574c3101c9"],
- "gu":["lang/gu.b6294cd5.json","b6294cd54b56c0623a2684774f75a12111ddd9aad8f4867d122d3c4b0de6c217"],
- "ht":["lang/ht.8c70af1a.json","8c70af1abc970333f164a1289502a7a89db614d94f966ca7aaecc03e8b6e191b"],
- "he":["lang/he.63a8cfd3.json","63a8cfd3c40b15f4badf79ce9e041d93306407c49bc8d56a12af248b4091c2c3"],
- "hi":["lang/hi.5cb306ff.json","5cb306ff905e663b329b25a4e93053e1062d32962de954148fd08ae1198c74ad"],
- "ja":["lang/ja.84b67462.json","84b6746240e8a2eb5283536ac30b3c762b30dbd0b337f7a107416e04890312dc"],
- "ne":["lang/ne.a6837d3b.json","a6837d3b08d29b3842d296205e28f3e86ecffd639e4f7babd096ba1f7d560dcf"],
- "ps":["lang/ps.1984bce0.json","1984bce0d9b6f12d6d744dc211652bb60913b5d7527f53a1e0851356938de5d5"],
- "pl":["lang/pl.868c901a.json","868c901ac8fd10210c9101865c85e7c43648770e2a2c042af321751f9f49defa"],
- "ru":["lang/ru.578a15e3.json","578a15e3f8ec052ee1322a8babca4c967fd5fa2516dba2f0b83544007fa21476"],
- "tl":["lang/tl.08aa5548.json","08aa55488ef3398bb2b6956782968883b083185c6d6e4121a59616f7bb01a3b5"],
- "tr":["lang/tr.c98e71fc.json","c98e71fc22a83e986a4065f975bb3cf29fa95d45824e4e321494a5f440913b23"],
- "ur":["lang/ur.6b5f764a.json","6b5f764a949b2d063a649c70213a1ecfc4440bbdbda4f59d11ddde71442f2743"],
- "yo":["lang/yo.8cb5b052.json","8cb5b052133f327dde0fe6482c152394882cd576322096b153c4d1fb3230a236"]
+ "am":["lang/am.98bee465.json","98bee465149d860d8f4ff39b7591bbd8fbb8e1a131a2df423c054ddfc19f8d01"],
+ "es":["lang/es.1af83f12.json","1af83f12660f090fb1afe47d98d42dc97886457bde32ef7b7f8238612ef59a73"],
+ "fr":["lang/fr.8113d859.json","8113d8591e1a84957be83900531bcb5bada238555a61b1029ca138bb8cebe22b"],
+ "ko":["lang/ko.884e8e63.json","884e8e63a1dab3f19888f0b02db7a9c7746aef67fb17620043425ceac052cae6"],
+ "pt":["lang/pt.bb41471a.json","bb41471a5d35d468ff4dd462075428d214d0f8fe6162d580c6861eb69dc16b4d"],
+ "vi":["lang/vi.44fba10f.json","44fba10ff9825b64bcd3f97a513dead8f5d09a56d56c4099f5bc0ac192a77911"],
+ "zh":["lang/zh.a78b0b2f.json","a78b0b2f041287da89d2e3afe3301a28d22826d362be25a07b53ac3d157fe639"],
+ "ar":["lang/ar.f95d82cb.json","f95d82cb4b5b147a030f6cf4bd52aa2faa013587be443d22ff729d8450765371"],
+ "bn":["lang/bn.f186c121.json","f186c1217346f4e23ace1724c26e50f481a70736a93e35eeedeb5fb95839820c"],
+ "my":["lang/my.43c015a8.json","43c015a87683966e8e6591c67c6ecf942e4a0f32090d164d58be08b0b759d27d"],
+ "zh-Hant":["lang/zh-Hant.da5cf04f.json","da5cf04fd1229f1be42e8e0cf3d7a4f7139f100ab1af68a70e1793fd7cae1f87"],
+ "prs":["lang/prs.8ab2eea4.json","8ab2eea463c4a8059b5e876206878f1dba7d5e91975390715315572ba8d7aef5"],
+ "gu":["lang/gu.88ec2699.json","88ec269970c7a0fd1b983cbd98886d282c84d84d866cdfe0fe737cd4e4d3ee4c"],
+ "ht":["lang/ht.710f0ca0.json","710f0ca080bbecc9633a27c4e82a4caea4f5d8e6f0820c7f119381100ab68cc5"],
+ "he":["lang/he.6f099ee7.json","6f099ee77ebc68b06c975fa4fbd472110a5f8527a5d259a31afd907f841c7ed2"],
+ "hi":["lang/hi.2cfc7a1f.json","2cfc7a1f61dd15429d272dbc3f79f1ca408bfb9300254a860658091e49e22c56"],
+ "ja":["lang/ja.6863a36f.json","6863a36f9d9933c78380acb4825c833c2482990c81cd62c9b8284bd215dfb74c"],
+ "ne":["lang/ne.2b9189ad.json","2b9189ad348f4343e2d09119403b3eab4593d52de977b2967a5acf48d06f09b0"],
+ "ps":["lang/ps.9eb59449.json","9eb594498583b529c7c5171544a7969a2b89f47fbaaff02b427e5e145a04169c"],
+ "pl":["lang/pl.9bb0534c.json","9bb0534c2a6f89eb01d15d9dc6e652d64819b4014907ff952ab6c18e97460ef4"],
+ "ru":["lang/ru.bf57837f.json","bf57837f0ae61798f086166e02bc1da0211cfc5d6af2640fa9ada60660507ea7"],
+ "tl":["lang/tl.b475a8e0.json","b475a8e0ac9ad1ffc0ce5cbeb6cb6e36c17f9a879bdf30640e9465d51655fa78"],
+ "tr":["lang/tr.78c07e9e.json","78c07e9e0d6d84329496ddfed1508c8020d4c4bde6f42b469afaa151158c999d"],
+ "ur":["lang/ur.b4390423.json","b43904233b474c25bddd19dac0a692f8c127f443122090c393edabf217926376"],
+ "yo":["lang/yo.0d8d99b6.json","0d8d99b6bf7bdc6744aa6d4ec49868e7c39d7797de6b72fb18a601489b2b0983"]
 };

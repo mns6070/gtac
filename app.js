@@ -515,7 +515,9 @@ function screenBullets(list){
   return ul;
 }
 function appealsGap(d){return !d.appeal;}   /* no appeal steps in the record: none was found on the pages reviewed */
-function fmtDate(dt){return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
+/* Browsers have no Haitian Creole dates and would print an English one, so its months are kept here. */
+const HT_MONTHS=["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"];
+function fmtDate(dt){if(APP.lang==="ht")return (dt.getDate()===1?"1ye":dt.getDate())+" "+HT_MONTHS[dt.getMonth()]+" "+dt.getFullYear();return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
 function dateEntry(x,now){const e=dateWords(x,now);return [e[0],e[1].replace(/\.\.(?=\s|$)/g,".")];}   /* one period after "1 p.m." */
 function dateWords(x,now){
   const s=x.start?new Date(x.start):null,e=x.end?new Date(x.end):null;
@@ -1324,7 +1326,7 @@ function setLanguage(l,keepAud){
   a.disabled=false;a.closest("label").hidden=false;if(!keepAud)APP.aud=a.value;
   applyDistrictLanguage(APP.lang);
   buildGradeOptions();applyStatic();syncDropdownLabels();renderResources();renderAllIfOpen();
-  $("build").textContent=tr("District details checked")+" "+tr(DATA_CHECKED)+". "+
+  $("build").textContent=(tr("District details checked")+" "+tr(DATA_CHECKED)+".").replace("..",".")+" "+
     tr("This page does not save or send what you select or type; the web address may record only your school system and language.")+" "+
     (ANALYTICS?tr("The site uses Cloudflare Web Analytics to count visits and measure page speed. Cloudflare says it sets no cookies and does not track individual visitors."):tr("It loads no outside fonts or scripts."))+
     " "+(OFFICIAL_URL?tr("Official copy:")+" "+OFFICIAL_URL:tr("Check with the GTAC subcommittee that you have the current version."));
@@ -1429,7 +1431,11 @@ function populateControls(){
   syncControls();
 }
 function wireForm(){
+  /* The school and ZIP boxes refresh the results on every keystroke, and the browser sends one more "change" when the box loses focus.
+     Drawing the results again then would replace the link a family is pressing and lose that press, so a value already shown is skipped. */
+  const shown={};
   $("f").addEventListener("change",guard("form",e=>{
+    if(e.target&&shown[e.target.id]===e.target.value) return;
     APP.touched=true;
     if(e.target&&e.target.id==="district") districtChanged(false);
     if(e.target&&e.target.id==="school")syncGradeLimit();
@@ -1437,7 +1443,13 @@ function wireForm(){
     syncControls();safeRender();
   }));
   $("compare").addEventListener("change",guard("compare",()=>{APP.touched=true;syncControls();safeRender();}));   /* the compare box lives with the background section, outside the form */
-  $("f").addEventListener("input",guard("form",e=>{if(e.target&&e.target.id==="zip")zipLookup();if(e.target&&(e.target.id==="school")){APP.touched=true;syncGradeLimit();safeRender();}}));
+  $("f").addEventListener("input",guard("form",e=>{
+    const id=e.target&&e.target.id;
+    if(id==="zip") zipLookup();
+    else if(id==="school"){APP.touched=true;syncGradeLimit();syncControls();safeRender();}
+    else return;
+    shown[id]=e.target.value;
+  }));
   $("f").addEventListener("submit",e=>e.preventDefault());
   /* the address bar can be edited by hand or with Back and Forward; the page follows it (replaceState in writeHash does not fire this) */
   window.addEventListener("hashchange",guard("hash",()=>{readHash();districtChanged(true);const after=()=>{buildGradeOptions();syncControls();safeRender();};if($("lang").value!==APP.lang||APP.applied!==APP.lang)return switchLanguage(APP.lang).then(after);after();}));
