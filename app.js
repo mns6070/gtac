@@ -76,6 +76,7 @@ const NEXT_BAND={k2:"35","35":"68","68":"912"};
 const TOOL_VERSION="2026.12.26";
 const OFFICIAL_URL="https://gtac-info.pages.dev/";
 const DATA_CHECKED="December 2026";
+const ALL_CHECKED="November and December 2026";   /* the footer covers every system; each entry shows its own month */
 /* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
 const CORRECTIONS_EMAIL="";
 const ANALYTICS=true;   /* true when the hosted site counts visits with Cloudflare Web Analytics. The page text must say so. */
@@ -1212,7 +1213,7 @@ function downloadCalendar(){
 function reportMessage(){
   const st=state(),d=currentDistrict();
   return {subject:"GT Pathways Finder correction"+(d?": "+d.name:""),body:["District: "+(d?d.name:"(not chosen yet)"),"Grade: "+gradeLabel(st.gr,"en"),"Tool version: "+TOOL_VERSION,
-    "Details checked: "+(d?d.checked:DATA_CHECKED),"","What is wrong or missing:","[describe it]","","Where the correct information is (link):","[link]","",
+    "Details checked: "+(d?d.checked:ALL_CHECKED),"","What is wrong or missing:","[describe it]","","Where the correct information is (link):","[link]","",
     "Please do not include your child's name or other personal details."].join("\n")};
 }
 function reportCorrection(){
@@ -1329,7 +1330,7 @@ function setLanguage(l,keepAud){
   a.disabled=false;a.closest("label").hidden=false;if(!keepAud)APP.aud=a.value;
   applyDistrictLanguage(APP.lang);
   buildGradeOptions();applyStatic();syncDropdownLabels();renderResources();renderAllIfOpen();
-  $("build").textContent=onePeriod(tr("District details checked")+" "+tr(DATA_CHECKED)+".")+" "+
+  $("build").textContent=onePeriod(tr("District details checked")+" "+tr(ALL_CHECKED)+".")+" "+
     tr("This page does not save or send what you select or type; the web address may record only your school system and language.")+" "+
     (ANALYTICS?tr("The site uses Cloudflare Web Analytics to count visits and measure page speed. Cloudflare says it sets no cookies and does not track individual visitors."):tr("It loads no outside fonts or scripts."))+
     " "+(OFFICIAL_URL?tr("Official copy:")+" "+OFFICIAL_URL:tr("Check with the GTAC subcommittee that you have the current version."));
