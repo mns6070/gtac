@@ -1251,7 +1251,7 @@ function renderAll(){
     b.addEventListener("click",()=>{if(APP.sortKey===key)APP.sortDir=-APP.sortDir;else{APP.sortKey=key;APP.sortDir=1;}renderAll();});
     th.append(b);head.append(th);});
   const ss=$("f-sort");ss.replaceChildren();cols.forEach(([key,label])=>{const o=el("option");o.value=key;o.textContent=tr(label);ss.append(o);});ss.value=APP.sortKey;ss.setAttribute("aria-label",trf("Sort by {c}",{c:tr((cols.find(c=>c[0]===APP.sortKey)||cols[0])[1])}));
-  head.append(el("th","",'<span class="sr-only">'+esc(tr("Open"))+'</span>'));
+  {const th=el("th","",'<span class="sr-only">'+esc(tr("Open"))+'</span>');th.setAttribute("scope","col");head.append(th);}
   const thead=el("thead");thead.append(head);t.append(thead);
   let rows=Object.keys(D).map(rowInfo);
   if($("f-ft").checked) rows=rows.filter(r=>r.d.fullTimeStatus!=="no");
