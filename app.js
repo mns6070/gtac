@@ -224,7 +224,8 @@ function tr(s){
     if(APP.aud==="student"&&own(STU,s)){const d=dictOf(APP.lang),t=STU[s];if(d&&own(d,t))return d[t];}
     return trIn(APP.lang,s);
   }if(APP.aud==="student"&&own(STU,s))return STU[s];return s;}
-function trf(s,vars){let o=tr(s);if(typeof o!=="string")o=String(o==null?"":o);Object.keys(vars||{}).forEach(k=>{o=o.split("{"+k+"}").join(String(vars[k]==null?"":vars[k]));});return o;}
+function trf(s,vars){let o=tr(s);if(typeof o!=="string")o=String(o==null?"":o);Object.keys(vars||{}).forEach(k=>{o=o.split("{"+k+"}").join(String(vars[k]==null?"":vars[k]));});return onePeriod(o);}
+function onePeriod(s){return s.replace(/(^|[^.])\.\.(?=[\s)]|$)/g,"$1.");}   /* a value may end in its own period, as in "1 p.m." or the Russian "2026 г." */
 
 /* ---------- contact linking: one pass over the raw text ---------- */
 const EMAIL_RE="[A-Za-z0-9._%+&'-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}";
@@ -517,9 +518,11 @@ function screenBullets(list){
 function appealsGap(d){return !d.appeal;}   /* no appeal steps in the record: none was found on the pages reviewed */
 /* Browsers have no Haitian Creole dates and would print an English one, so its months are kept here. */
 const HT_MONTHS=["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"];
+/* A day that comes every year, without a year. Taking the year out of a full date leaves words behind in some languages. */
+function fmtMonthDay(dt){return APP.lang==="ht"?fmtDate(dt).replace(/ \d+$/,""):dt.toLocaleDateString(langInfo(APP.lang)[3],{month:"long",day:"numeric"});}
+const LIST_COMMA={ar:"، ",prs:"، ",ps:"، ",ur:"، ",am:"፣ ",my:"၊ ",ja:"、",zh:"、","zh-Hant":"、"};
 function fmtDate(dt){if(APP.lang==="ht")return (dt.getDate()===1?"1ye":dt.getDate())+" "+HT_MONTHS[dt.getMonth()]+" "+dt.getFullYear();return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
-function dateEntry(x,now){const e=dateWords(x,now);return [e[0],e[1].replace(/\.\.(?=\s|$)/g,".")];}   /* one period after "1 p.m." */
-function dateWords(x,now){
+function dateEntry(x,now){
   const s=x.start?new Date(x.start):null,e=x.end?new Date(x.end):null;
   const sT=x.startText||x.start,eT=x.endText||x.end;
   if(e&&now>e) return ["Closed",trf("{label}: closed {when}. Check the district page for the next cycle.",{label:x.label,when:eT})];
@@ -542,7 +545,7 @@ function appealDeadline(a,dateStr,now){
     all.sort((p,q)=>p-q);
     const next=all.find(x=>x>=today)||all[all.length-1];
     const n=daysBetween(today,next);
-    const list=a.recurring.map(md=>{const [m,dd]=md.split("-").map(Number);return fmtDate(new Date(2000,m-1,dd)).replace(/,?\s*2000/,"");}).join(", ");
+    const list=a.recurring.map(md=>{const [m,dd]=md.split("-").map(Number);return fmtMonthDay(new Date(2000,m-1,dd));}).join(LIST_COMMA[APP.lang]||", ");
     return {date:next,text:trf("Next filing date: {date} ({left}). Dates each year: {list}.",{date:fmtDate(next),left:n===0?tr("today"):trf("in {n} days",{n}),list})};
   }
   if(a.days){
@@ -1326,7 +1329,7 @@ function setLanguage(l,keepAud){
   a.disabled=false;a.closest("label").hidden=false;if(!keepAud)APP.aud=a.value;
   applyDistrictLanguage(APP.lang);
   buildGradeOptions();applyStatic();syncDropdownLabels();renderResources();renderAllIfOpen();
-  $("build").textContent=(tr("District details checked")+" "+tr(DATA_CHECKED)+".").replace("..",".")+" "+
+  $("build").textContent=onePeriod(tr("District details checked")+" "+tr(DATA_CHECKED)+".")+" "+
     tr("This page does not save or send what you select or type; the web address may record only your school system and language.")+" "+
     (ANALYTICS?tr("The site uses Cloudflare Web Analytics to count visits and measure page speed. Cloudflare says it sets no cookies and does not track individual visitors."):tr("It loads no outside fonts or scripts."))+
     " "+(OFFICIAL_URL?tr("Official copy:")+" "+OFFICIAL_URL:tr("Check with the GTAC subcommittee that you have the current version."));
