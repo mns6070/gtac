@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-mNqWuAsOMu0jePz9qXofFzBgccl+syS6WyjUYUsj/2U=' https://static.cloudflareinsights.com; style-src 'sha256-iwlL2UatNg2v0pjvjX21ragi6KiT5sailvCacmQ0l6A='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-idECiE5cZKOltE12HVpV26Xv5M08HKwyenkH59ky9xc=' https://static.cloudflareinsights.com; style-src 'sha256-iwlL2UatNg2v0pjvjX21ragi6KiT5sailvCacmQ0l6A='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -938,8 +938,8 @@ function contactPlain(v){
   if(v&&typeof v==="object") return [v.name,v.role,v.phone,v.email].filter(Boolean).join(", ");
   return typeof v==="string"?v.replace(/\s+/g," ").trim():"";
 }
-function contactHTML(label,v){
-  if(Array.isArray(v)) return v.map(x=>contactHTML(label,x)).join("");
+function contactHTML(label,v,labelEn){   /* labelEn: the English label, when label is translated */
+  if(Array.isArray(v)) return v.map(x=>contactHTML(label,x,labelEn)).join("");
   if(v&&typeof v==="object"){
     const parts=[];
     if(v.name) parts.push('<span class="line"><b>'+esc(v.name)+'</b></span>');
@@ -950,7 +950,7 @@ function contactHTML(label,v){
   }
   if(isAddress(v)) return addressHTML(v);
   if(typeof v==="string"){const nr=nameRoleHTML(v);if(nr) return nr;}   /* "Name, Job title": name in bold, title under it, like every structured contact */
-  return linkifyContact(label,v);
+  return linkifyContact(labelEn||label,v);
 }
 function isAddress(v){return typeof v==="string"&&/\bMD \d{5}\b/.test(v)&&!v.includes("@");}
 function addressHTML(v){return '<span class="ltr">'+esc(v)+"</span>";}   /* an English address keeps its order inside right to left text */
@@ -1111,10 +1111,13 @@ function locVal(v,key,look){
   return v;
 }
 function locDistrict(d,look,sep){
-  const o=locVal(d,"",look); o.en=d;
+  const o=locVal(d,"",look); o.en=d; o.sep=sep==null?" ":sep;
   if(o&&Array.isArray(o.screeningS)) o.screening=o.screeningS.join(sep==null?" ":sep);   /* the sentences were translated one by one; Chinese runs them together without spaces */
   return o;
 }
+/* Code that has to read the wording of a record (grades, subjects, labels) reads the English one. The translation is only for showing. */
+function enOf(d){return d.en||d;}
+function inEnglish(f){const l=APP.lang;APP.lang="en";try{return f();}finally{APP.lang=l;}}
 let D_EN=null;const D_LOC={};
 function applyDistrictLanguage(l){
   if(!D_EN){D_EN={};Object.keys(D).forEach(k=>{D_EN[k]=D[k];});}
@@ -1157,10 +1160,23 @@ function screeningParts(text,g){
   splitSentences(text).forEach(s=>{const gs=gradesIn(s);if(!gs.size||[...gs].some(n=>band.has(n)))rel.push(s);else oth.push(s);});
   return {rel:rel.join(" "),oth:oth.join(" "),relList:rel,othList:oth};
 }
+const CONTINUES=/^(Also|This|These|Those|They|It|Its|Their|Such|Both|Schools must also)\b/;
+/* The screening text of a record, sorted by grade. A translated record is sorted and joined by its English sentences. */
+function screenFor(d,g){
+  const en=enOf(d),e=en.screeningS,t=d.screeningS;
+  if(en===d||!e||!t||e.length!==t.length) return screeningParts(d.screening,g);
+  const rel=[],oth=[],relList=[];
+  e.forEach((x,i)=>{
+    if(!screeningParts(x,g).rel){oth.push(t[i]);return;}
+    if(relList.length&&CONTINUES.test(x))relList[relList.length-1]+=d.sep+t[i];else relList.push(t[i]);
+    rel.push(t[i]);
+  });
+  return {rel:rel.join(d.sep),oth:oth.join(d.sep),relList};
+}
 /* Sentences that only continue the one before them stay attached to it, so each bullet is one whole point. */
 function bulletSentences(list){
   const out=[];
-  list.forEach(x=>{if(out.length&&/^(Also|This|These|Those|They|It|Its|Their|Such|Both|Schools must also)\b/.test(x))out[out.length-1]+=" "+x;else out.push(x);});
+  list.forEach(x=>{if(out.length&&CONTINUES.test(x))out[out.length-1]+=" "+x;else out.push(x);});
   return out;
 }
 function screenBullets(list){
@@ -1168,14 +1184,10 @@ function screenBullets(list){
   bulletSentences(list).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li);});
   return ul;
 }
-function appealsGap(d){
-  d=d.en||d;
-  const t=d.screening+" "+JSON.stringify(d.grades)+" "+(d.appeal?"appeal":"");
-  if(!/appeal/i.test(t)) return true;
-  return /\bno\b[^.]*appeals?[^.]*(published|described)|describes no local appeal|appeals?\b[^.]*\bnot\b[^.]*published/i.test(d.screening)&&!d.appeal;
-}
+function appealsGap(d){return !d.appeal;}   /* no appeal steps in the record: none was found on the pages reviewed */
 function fmtDate(dt){return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
-function dateEntry(x,now){
+function dateEntry(x,now){const e=dateWords(x,now);return [e[0],e[1].replace(/\.\.(?=\s|$)/g,".")];}   /* one period after "1 p.m." */
+function dateWords(x,now){
   const s=x.start?new Date(x.start):null,e=x.end?new Date(x.end):null;
   const sT=x.startText||x.start,eT=x.endText||x.end;
   if(e&&now>e) return ["Closed",trf("{label}: closed {when}. Check the district page for the next cycle.",{label:x.label,when:eT})];
@@ -1205,9 +1217,9 @@ function appealDeadline(a,dateStr,now){
     const valid=/^\d{4}-\d{2}-\d{2}$/.test(dateStr||"")&&!isNaN(Date.parse(dateStr));
     if(valid){
       const dt=new Date(dateStr+"T00:00:00"); dt.setDate(dt.getDate()+a.days);
-      return {date:dt,text:trf("{date} ({n} {unit} from {from}). {left}",{date:fmtDate(dt),n:a.days,unit:a.unit||"days",from:a.from||"the decision",left:leftText(dt,now)})};
+      return {date:dt,text:trf("{date} ({n} {unit} from {from}). {left}",{date:fmtDate(dt),n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision"),left:leftText(dt,now)})};
     }
-    return {date:null,text:trf("{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:a.unit||"days",from:a.from||"the decision"})};
+    return {date:null,text:trf("{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")})};
   }
   return {date:null,text:tr("No deadline is published. Ask for it in writing.")};
 }
@@ -1274,7 +1286,7 @@ function ftLabel(d){return d.fullTimeStatus==="yes"?tr("GT center or magnet prog
 function compareCol(d,g,gn){
   /* One entry per row of the side by side grid, so the two systems line up row by row. */
   const {items,generic}=offers(d,g);
-  const sp=screeningParts(d.screening,typeof gn==="number"?gn:g);
+  const sp=screenFor(d,typeof gn==="number"?gn:g);
   const c0=d.contact[0]?(Array.isArray(d.contact[0][1])?d.contact[0][1][0]:d.contact[0][1]):null;
   const first=d.contact[0]?(nameRoleHTML(c0)||contactHTML(d.contact[0][0],d.contact[0][1])):"";
   const svc=generic?"<p>"+esc(tr("Nothing published for this grade band"))+"</p>"
@@ -1292,7 +1304,7 @@ function compareCol(d,g,gn){
 }
 function compareHTML(d1,d2,g,gn){
   const A=compareCol(d1,g,gn),B=compareCol(d2,g,gn);
-  let out='<div class="cmp-h" aria-hidden="true"></div><h4>'+esc(d1.name)+'</h4><h4>'+esc(d2.name)+'</h4>';
+  let out='<div class="cmp-h"></div><h4>'+esc(d1.name)+'</h4><h4>'+esc(d2.name)+'</h4>';
   A.forEach((row,i)=>{
     out+='<div class="cmp-k">'+esc(tr(row[0]))+'</div>'
       +'<div class="cmp-c"><span class="who">'+esc(d1.short||d1.name)+'</span>'+row[1]+'</div>'
@@ -1300,10 +1312,10 @@ function compareHTML(d1,d2,g,gn){
   });
   const box=document.createElement("div");setHTML(box,out);
   const slots=box.querySelectorAll(".slot");let si=0;
-  [d1,d2].forEach(d=>{const sp=screeningParts(d.screening,typeof gn==="number"?gn:g);if(sp.relList&&sp.relList.length){const sl=slots[si++];if(sl)sl.replaceWith(screenBullets(sp.relList));}});
+  [d1,d2].forEach(d=>{const sp=screenFor(d,typeof gn==="number"?gn:g);if(sp.relList&&sp.relList.length){const sl=slots[si++];if(sl)sl.replaceWith(screenBullets(sp.relList));}});
   return box;
 }
-function matchList(items,re){return items.filter(([t,b,p])=>re.test(b+" "+p)).map(([t,b])=>b);}
+function matchList(items,re,en){return items.filter((x,i)=>{const y=en&&en[i]||x;return re.test(y[1]+" "+y[2]);}).map(([t,b])=>b);}   /* en: the same list in English */
 function reportCardLink(d){   /* the state's own school results: a link only, no ratings or scores */
   const u=safeUrl(d.reportCard); if(!u) return "";
   return '<a href="'+esc(u)+'" target="_blank" '+REL+'>'+esc(trf("{d} schools on the Maryland School Report Card",{d:d.short}))+'</a> '+esc(tr("(overall school results, not GT services)"));
@@ -1400,14 +1412,14 @@ function buildOffer(d,st,now){
   const off=document.createElement("div");
   /* The options are grouped by what the family is trying to do: svc = services the child can use, ident = getting identified or recognized, dts = dates, ahead = the next level. */
   const svc=document.createElement("div"),ident=document.createElement("div"),dts=document.createElement("div"),ahead=document.createElement("div");
-  const {items,generic}=offers(d,st.g);
+  const {items,generic}=offers(d,st.g),itemsEn=offers(enOf(d),st.g).items;
   if(generic) off.append(el("p","notice",esc(tr("This school system's public pages do not describe services for this grade band. The items below are general questions every family can raise, not information from the district."))));
   const sch=schoolInfo(d,st); if(sch) svc.append(svcRow("yes",tr("Your school"),sch));
   const areas=st.c.filter(k=>STRENGTH_RE[k]);
   if(areas.length){
     const groups={};
     areas.forEach(k=>{
-      const m=generic?[]:matchList(items,STRENGTH_RE[k]);
+      const m=generic?[]:matchList(items,STRENGTH_RE[k],itemsEn);
       const key=m.length?"y:"+m.join("; "):"n";
       (groups[key]=groups[key]||{m,names:[]}).names.push(tr(STRENGTH_LABEL[k]));
     });
@@ -1417,7 +1429,7 @@ function buildOffer(d,st,now){
   if(st.c.includes("gt2e")&&!generic&&d.twoe){
     svc.append(detailRow("Twice exceptional",d.twoe,"Twice exceptional page on the district website"));
   } else if(st.c.includes("twoe")||st.c.includes("gt2e")){
-    const m=generic?[]:matchList(items,TWOE_RE);
+    const m=generic?[]:matchList(items,TWOE_RE,itemsEn);
     svc.append(svcRow("ask",tr("Twice exceptional"),"<p>"+esc(m.length?trf("Listed services that mention it: {list}.",
       {list:m.join("; ")}):tr("This school system's public pages do not describe services for twice exceptional students. Ask who coordinates between special education and GT staff."))+"</p><p><a href=\""+
       MSDE_2E+"\" target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">"+esc(tr("Maryland State Department of Education guide to twice exceptional learners"))+"</a></p>"));
@@ -1429,7 +1441,7 @@ function buildOffer(d,st,now){
   items.forEach(([t,b,p])=>{
     svc.append(svcRow(generic?"ask":t,generic?tr("General question"):(t==="yes"?tr("Offered"):tr("Ask about")),"<b>"+esc(b)+"</b>"+(generic?"<p>"+esc(tr("General question, not information from the district."))+"</p>":(p?"<p>"+esc(p)+"</p>":""))));
   });
-  const sp=screeningParts(d.screening,st.gn);
+  const sp=screenFor(d,st.gn);
   ident.append(svcRow("ask",tr("Screening"),(d.scr?'<p class="scr-grades"><b>'+esc(tr("Grades screened:"))+"</b> "+esc(scrText(d))+"</p>":"")+(sp.relList.length?'<div class="slot"></div>':"<p>"+
     esc(tr("No screening details for this grade band were published."))+"</p>")+(sp.oth?'<p class="other-grades scr-sub"><b>'+esc(tr("Other grades:"))+'</b> '+esc(sp.oth)+"</p>":"")));
   {const slot=ident.querySelector(".slot");if(slot&&sp.relList.length)slot.replaceWith(screenBullets(sp.relList));}
@@ -1445,7 +1457,7 @@ function buildOffer(d,st,now){
   if(st.c.includes("transition")&&NEXT_BAND[st.g]){
     const nb=NEXT_BAND[st.g], nxt=offers(d,nb);
     nxt.items.slice(0,4).forEach(([t,b,p])=>ahead.append(svcRow("ask",tr("Next level: ")+tr(GRADE_LABEL[nb]),"<b>"+esc(b)+"</b>"+(nxt.generic?"<p>"+esc(tr("General question, not information from the district."))+"</p>":(p?"<p>"+esc(p)+"</p>":"")))));
-    const nsp=screeningParts(d.screening,nb);
+    const nsp=screenFor(d,nb);
     if(nsp.rel) ahead.append(svcRow("ask",tr("Screening then"),"<p>"+esc(nsp.rel)+"</p>"));
   }
   const grp=(title,box)=>{ if(!box.childNodes.length) return; const g=el("section","grp"); g.append(el("h4","grp-h",esc(tr(title)))); g.append(...box.childNodes); off.append(g); };
@@ -1457,23 +1469,31 @@ function buildContacts(d,st){
   const c=document.createElement("div");
   const sh=schoolContactHTML(schoolHit(d,st));
   const groups=[];
-  d.contact.forEach(([k,v])=>{if(sh&&k==="At your school")return;if(/^(phone|email|fax|website)$/i.test(k)&&groups.length){groups[groups.length-1].x.push([k,v]);return;}groups.push({k,v,x:[]});});
-  const seenEm={};
-  groups.forEach(g=>{if(/^(AP|IB) coordinators$/i.test(g.k))return;(JSON.stringify([g.v,g.x])||"").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,m=>{seenEm[m.toLowerCase()]=1;});});
-  groups.forEach(g=>{if(/^(AP|IB) coordinators$/i.test(g.k)&&Array.isArray(g.v)){g.v=g.v.filter(x=>!(x&&typeof x==="object"&&x.email&&seenEm[String(x.email).toLowerCase()]));}});
-  groups.forEach(g=>{const html=contactHTML(g.k,g.v);if(!html)return;const extra=g.x.map(([k2,v2])=>contactHTML(k2,v2)).filter(Boolean).map(h=>'<div class="cx">'+h+'</div>').join("");const w=el("div");w.append(el("div","k",esc(g.k)));w.append(el("div","v",html+extra));c.append(w);});
+  d.contact.forEach(([k,v],i)=>{const e=enOf(d).contact[i][0];if(sh&&e==="At your school")return;if(/^(phone|email|fax|website)$/i.test(e)&&groups.length){groups[groups.length-1].x.push([k,v,e]);return;}groups.push({k,v,e,x:[]});});
+  const seenEm={},APIB=/^(AP|IB) coordinators$/i;
+  groups.forEach(g=>{if(APIB.test(g.e))return;(JSON.stringify([g.v,g.x])||"").replace(EMAIL_ANY,m=>{seenEm[m.toLowerCase()]=1;});});
+  groups.forEach(g=>{if(APIB.test(g.e)&&Array.isArray(g.v)){g.v=g.v.filter(x=>!(x&&typeof x==="object"&&x.email&&seenEm[String(x.email).toLowerCase()]));}});
+  groups.forEach(g=>{const html=contactHTML(g.k,g.v,g.e);if(!html)return;const extra=g.x.map(([k2,v2,e2])=>contactHTML(k2,v2,e2)).filter(Boolean).map(h=>'<div class="cx">'+h+'</div>').join("");const w=el("div");w.append(el("div","k",esc(g.k)));w.append(el("div","v",html+extra));c.append(w);});
   if(d.msde&&d.msde.supt){const lab=tr("Superintendent"),w=el("div");w.append(el("div","k",esc(lab)));
     w.append(el("div","v",contactHTML(lab,d.msde.supt)+(d.msde.addr?'<div class="cx">'+addressHTML(d.msde.addr)+"</div>":"")));c.append(w);}
   return c;
 }
+/* A school's note without its last sentence, the one that names the source. */
+function shortNote(d,hit){
+  const i=d.schools.indexOf(hit),en=((enOf(d).schools||[])[i]||hit).note||"",m=en.match(/\s*From the school staff directory, checked [^.]*\.\s*$/);
+  if(!m) return hit.note;
+  if(!d.en) return en.slice(0,m.index);
+  const t=locNote(m[0].trim(),s=>{const x=trIn(APP.lang,s);return x===s?null:x;});
+  return hit.note.endsWith(t)?hit.note.slice(0,-t.length).trim():hit.note;
+}
 function buildSummaries(d,st,now,steps){
   const sumC=document.createElement("div"),sumD=document.createElement("div"),sumS=document.createElement("div");
   const hit0=schoolHit(d,st);
-  if(hit0&&hit0.note) setHTML(sumC,"<b>"+esc(hit0.name)+"</b><p>"+linkifyContact("",hit0.note.replace(/\s*From the school staff directory, checked [^.]*\.\s*$/,""))+"</p>");   /* the band is a short pointer: the source note and directory link stay in the school card below */
+  if(hit0&&hit0.note) setHTML(sumC,"<b>"+esc(hit0.name)+"</b><p>"+linkifyContact("",shortNote(d,hit0))+"</p>");   /* the band is a short pointer: the source note and directory link stay in the school card below */
   else if(d.contact[0]){let v0=d.contact[0][1];if(Array.isArray(v0))v0=v0[0];
     let body=contactHTML(d.contact[0][0],v0);
     if(typeof v0==="string"){const nr=nameRoleHTML(v0);if(nr) body=nr;}   /* name first, job title under it */
-    const ph=d.contact.find(c=>/^phone$/i.test(c[0])&&typeof c[1]==="string");
+    const ph=d.contact.find((c,i)=>/^phone$/i.test(enOf(d).contact[i][0])&&typeof c[1]==="string");
     if(ph&&typeof v0==="string") body+='<span class="person"><span class="line">'+linkifyContact("Phone",ph[1])+"</span></span>";
     setHTML(sumC,'<span class="role">'+esc(d.contact[0][0])+"</span>"+body);}
   const dd=d.dates.map(x=>({x,e:dateEntry(x,now)})), t0=o=>new Date(o).getTime();
@@ -1573,8 +1593,28 @@ function studentizeDom(){
     while((n=w.nextNode())){const v=stuWords(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}
   });
 }
+/* The plan in another language, made only from words the page already has in that language. */
+function summaryLocal(st){
+  const {d,qs,steps}=build(st),{items,generic}=offers(d,st.g),now=new Date(),h=t=>tr(t).trim()+":",L=["GT Pathways Finder",
+    [d.name,gradeLabel(st.gr),st.school].filter(Boolean).join(" · "),fmtDate(now)+" · "+trf("Details checked {c}.",{c:d.checked}),$("proto-text").textContent,$("mt-note").textContent,"",
+    h("What Maryland requires of every school system"),...[...document.querySelectorAll("#law-list li")].map(x=>"- "+x.textContent.trim()),"",
+    trf("What {d} offers at this grade",{d:d.short})+":",...items.map(([t,b,p])=>"- "+(generic?tr("General question")+": ":t==="ask"?tr("Ask about: "):"")+tr(b)+(p?": "+tr(p):"")),"- "+tr("Screening")+": "+d.screening];
+  if(d.appeal){const a=d.appeal;L.push("- "+tr("Appealing a decision")+": "+[a.to,a.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(a,st.appealDate,now).text);}
+  else L.push("- "+tr("Appeals")+": "+tr("Maryland requires a written appeals process. We did not find one on the pages we reviewed for this school system. Ask the school or the GT coordinator for it in writing."));
+  d.dates.forEach(x=>L.push("- "+dateEntry(x,now)[1]));
+  if(d.msde) L.push("- "+trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(d.msde.first)),last:fmtDate(ymdLocal(d.msde.last))})+" "+tr("School calendars can change. Check your school system's calendar for closings and breaks."));
+  L.push("",h("Questions to ask"),...qs.map((x,i)=>(i+1)+". "+x),"",h("Next steps"),...steps.map((x,i)=>(i+1)+". "+x),"",h("Who to contact"));
+  d.contact.forEach(([k,v])=>{const t=contactPlain(v);if(t)L.push("- "+k+": "+t);});
+  if(d.msde&&d.msde.supt) L.push("- "+tr("Superintendent")+": "+[contactPlain(d.msde.supt),d.msde.addr].filter(Boolean).join(", "));
+  L.push("");
+  if(d.url) L.push("- "+trf("{d} GT page",{d:d.short})+": "+d.url);
+  if(d.msde) L.push("- "+trf("{d} school system page on the MSDE website",{d:d.short})+": "+d.msde.page);
+  if(d.essa) L.push("- "+trf("{d} ESSA Consolidated Strategic Plan",{d:d.short})+": "+d.essa+(d.essaPage?"#page="+d.essaPage:""));
+  return L.join("\n");
+}
 function summary(){
-  const st=state(); const {d,qs,steps}=build(st);
+  const st=state(); if(isLocal()) return summaryLocal(st);
+  const {d,qs,steps}=build(st);
   const {items,generic}=offers(d,st.g);
   const off=items.map(([t,b,p])=>"- "+(generic?"General question: ":(t==="ask"?"Ask about: ":""))+b+(p?": "+p:""));
   const lines=[
@@ -1622,6 +1662,13 @@ function fillLetterNames(t){
   if(contact) t=t.split("[phone number or email]").join(contact);
   return t;
 }
+function possessive(n){return /s$/.test(n)?n+(/'s$/.test(n)?"":"'"):n+"'s";}   /* Prince George's stays as it is; Charles takes only the mark */
+/* Who an appeal letter greets: the office or title alone, or a blank to fill in when the district names only itself or the school. */
+function appealGreeting(to){
+  const t=String(to||"").replace(/\s*[(,][\s\S]*$/,"").replace(/^(the|your (?:child|school)'s)\s+/i,"").trim();
+  if(!t||/^(district|school)$/i.test(t)) return "[name]";
+  return /^(school )?principal$/i.test(t)?"Principal":t;
+}
 function letterText(type,st,d){
   const now=new Date();
   const school=st.school||"[School name]";
@@ -1639,19 +1686,19 @@ function letterText(type,st,d){
       "I am writing to ask that [child's name], currently in "+gl+", be considered for gifted and talented identification.",
       "At home and in class I am seeing: [two or three specific examples].","",
       "Maryland's rules (COMAR 13A.04.07) call for identification using multiple measures and for results to be shared in writing. Please tell me:",
-      "1. Which screening or referral steps apply to my child, and by what dates?","2. Which measures will be used?","3. When I can expect the results in writing?",
+      "1. Which screening or referral steps apply to my child, and by what dates?","2. Which measures will be used?","3. When can I expect the results in writing?",
       ...(openDateSentence(d,now)?["","Your public dates say: "+openDateSentence(d,now)]:[]),
-      ...(screeningParts(d.screening,st.gn).rel?["","Your public materials say: "+screeningParts(d.screening,st.gn).rel]:[]),
+      ...(screenFor(d,st.gn).rel?["","Your public materials say: "+screenFor(d,st.gn).rel]:[]),
       "","If a parent referral form is needed, please send it to me. I would also like to know who at "+d.short+" I can contact with questions ("+who+" is listed as the district GT coordinator)."];
   }else if(type==="appeal"){
     const a=d.appeal||{}, dl=d.appeal?appealDeadline(a,st.appealDate,now):null;
-    body=["Subject: Appeal of the GT identification decision for [child's name]","","Dear "+(a.to?a.to.replace(/^the /,"the "):"[name]")+",","",
+    body=["Subject: Appeal of the GT identification decision for [child's name]","","Dear "+appealGreeting(a.to)+",","",
       "I am appealing the decision about [child's name], in "+gl+", dated [date of decision letter or meeting].",
-      ...(d.appeal?["Under "+d.short+"'s process, appeals go to "+(a.to||"the school")+(a.how?", "+a.how:"")+"."+(dl&&dl.date&&a.days?" I understand the deadline is "+fmtDate(dl.date)+
-        ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision")+".":"")]:["I could not find "+d.short+
-        "'s appeals steps online, so please tell me in writing how to appeal and by what date."]),
-      "I am including "+(a.include||"[new information such as work samples or outside testing]")+".","",
-      "Please also send me in writing:","1. The measures and scores that were used.","2. The reason for the decision.","3. The next step and its deadline."+(a.next?" ("+a.next+")":"")];
+      ...(d.appeal?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days?" I understand the deadline is "+fmtDate(dl.date)+
+        ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision")+".":"")]:["I could not find "+possessive(d.short)+
+        " appeals steps online, so please tell me in writing how to appeal and by what date."]),
+      "I am including "+(a.include?a.include.replace(/, but not .*$/,""):"[new information such as work samples or outside testing]")+".","",
+      "Please also send me in writing:","1. The measures and scores that were used.","2. The reason for the decision.","3. The next step and its deadline."];
   }else if(type==="records"){
     body=["Subject: Request for GT records and transfer of identification for [child's name]","","Dear "+salut+",","",
       "[Child's name] was identified or served as gifted and talented at [previous school, district, or state] and is now in "+gl+" at "+school+".",
@@ -1675,7 +1722,7 @@ function refreshLetter(force){
   const ta=$("letter-text"),st=state(),key=letterKey(st);
   if(APP.letterDirty&&!force){$("letter-stale").hidden=(key===APP.letterFor);return;}
   if(!own(D,st.d)) return;   /* no school system chosen, or it was left out of the data: there is no letter to write yet */
-  ta.value=letterText($("letter-type").value,st,(D_EN&&D_EN[st.d])||D[st.d]);
+  ta.value=inEnglish(()=>letterText($("letter-type").value,st,enOf(D[st.d])));
   APP.letterDirty=false; APP.letterFor=key; $("letter-stale").hidden=true;
 }
 function nameFieldsChanged(){
@@ -1777,19 +1824,20 @@ function zipStore(files){
   return out;
 }
 function xmlEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");}
-function docxParagraph(line,first){
-  const run=(t,b,sz)=>'<w:r><w:rPr>'+(b?'<w:b/>':'')+(sz?'<w:sz w:val="'+sz+'"/>':'')+'</w:rPr><w:t xml:space="preserve">'+xmlEsc(t)+'</w:t></w:r>';
+function docxParagraph(line,first,plan){   /* plan: headings are any line that ends in a colon, and a right to left language runs right to left */
+  const rtl=plan&&RTL_LANGS.has(APP.lang),bidi=rtl?"<w:bidi/>":"";
+  const run=(t,b,sz)=>'<w:r><w:rPr>'+(b?'<w:b/>'+(rtl?'<w:bCs/>':''):'')+(sz?'<w:sz w:val="'+sz+'"/>'+(rtl?'<w:szCs w:val="'+sz+'"/>':''):'')+(rtl?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+xmlEsc(t)+'</w:t></w:r>';
   if(!line.trim()) return '<w:p/>';
-  if(first) return '<w:p><w:pPr><w:spacing w:after="120"/></w:pPr>'+run(line,true,32)+'</w:p>';
+  if(first) return '<w:p><w:pPr>'+bidi+'<w:spacing w:after="120"/></w:pPr>'+run(line,true,32)+'</w:p>';
   const m=line.match(/^(- |\d+\. )(.*)$/);
   if(m){const label=m[1]==="- "?"•":m[1].trim();
-    return '<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs><w:ind w:left="360" w:hanging="360"/><w:spacing w:after="60"/></w:pPr>'+run(label)+'<w:r><w:tab/></w:r>'+run(m[2])+'</w:p>';}
-  if(/^[A-Z][^.!?]{0,58}:$/.test(line.trim())) return '<w:p><w:pPr><w:keepNext/><w:spacing w:before="160" w:after="60"/></w:pPr>'+run(line,true)+'</w:p>';
-  return '<w:p><w:pPr><w:spacing w:after="120"/></w:pPr>'+run(line)+'</w:p>';
+    return '<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs>'+bidi+'<w:spacing w:after="60"/><w:ind w:left="360" w:hanging="360"/></w:pPr>'+run(label)+'<w:r><w:tab/></w:r>'+run(m[2])+'</w:p>';}
+  if((plan?/^.{2,120}:$/:/^[A-Z][^.!?]{0,58}:$/).test(line.trim())) return '<w:p><w:pPr><w:keepNext/>'+bidi+'<w:spacing w:before="160" w:after="60"/></w:pPr>'+run(line,true)+'</w:p>';
+  return '<w:p><w:pPr>'+bidi+'<w:spacing w:after="120"/></w:pPr>'+run(line)+'</w:p>';
 }
 function makeDocx(text,titled){
   const lines=String(text).replace(/\r\n?/g,"\n").split("\n");
-  const body=lines.map((l,i)=>docxParagraph(l,titled&&i===0)).join("");
+  const body=lines.map((l,i)=>docxParagraph(l,titled&&i===0,titled)).join("");
   const ns='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
   const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   return zipStore([
@@ -1829,12 +1877,12 @@ async function downloadDocx(name,text,titled){
 function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r\n?|\n/g,"\\n");}
 function ymd(dt){return dt.getFullYear()+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0");}
 function calendarEvents(st){
-  const d=D[st.d],now=new Date(),ev=[];
+  const d=D[st.d],now=new Date(),ev=[],loc=isLocal();
   d.dates.forEach(x=>{
-    if(x.end&&new Date(x.end)>=now) ev.push({date:new Date(x.end),title:d.short+": "+x.label+" closes",note:x.endText||""});
-    if(x.start&&new Date(x.start)>=now) ev.push({date:new Date(x.start),title:d.short+": "+x.label+" opens",note:x.startText||""});
+    if(x.end&&new Date(x.end)>=now) ev.push({date:new Date(x.end),title:d.short+": "+x.label+(loc?"":" closes"),note:loc?dateEntry(x,now)[1]:x.endText||""});
+    if(x.start&&new Date(x.start)>=now) ev.push({date:new Date(x.start),title:d.short+": "+x.label+(loc?"":" opens"),note:loc?dateEntry(x,now)[1]:x.startText||""});
   });
-  if(d.appeal){const dl=appealDeadline(d.appeal,st.appealDate,now);if(dl.date&&dl.date>=startOfDay(now))ev.push({date:dl.date,title:d.short+": appeal deadline",note:dl.text});}
+  if(d.appeal){const dl=appealDeadline(d.appeal,st.appealDate,now);if(dl.date&&dl.date>=startOfDay(now))ev.push({date:dl.date,title:d.short+": "+(loc?tr("Appealing a decision"):"appeal deadline"),note:dl.text});}
   return ev;
 }
 function makeICS(events){
@@ -1843,7 +1891,7 @@ function makeICS(events){
   events.forEach((e,i)=>{
     const end=new Date(e.date.getFullYear(),e.date.getMonth(),e.date.getDate()+1);
     lines.push("BEGIN:VEVENT","UID:gt-pathways-"+ymd(e.date)+"-"+i+"@gtac.local","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+ymd(e.date),"DTEND;VALUE=DATE:"+ymd(end),"SUMMARY:"+icsEscape(e.title),
-      "DESCRIPTION:"+icsEscape(e.note+" Check the district page to confirm."),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(e.title),"TRIGGER:-P7D","END:VALARM","END:VEVENT");
+      "DESCRIPTION:"+icsEscape(e.note+(isLocal()?"":" Check the district page to confirm.")),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(e.title),"TRIGGER:-P7D","END:VALARM","END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   return lines.join("\r\n")+"\r\n";
@@ -1873,7 +1921,7 @@ function reportCorrection(){
 function appealCell(d){
   const a=d.appeal;
   if(appealsGap(d)) return tr("Not found");
-  const acc=a&&/acceleration/i.test(a.to||"");
+  const acc=a&&/acceleration/i.test(enOf(d).appeal.to||"");
   let t;
   if(a&&a.days) t=trf("Yes, {n} {u}",{n:a.days,u:a.unit?tr(a.unit):tr("days")});
   else if(a&&a.recurring) t=tr("Yes, set dates each year");
@@ -1881,7 +1929,7 @@ function appealCell(d){
   return acc?t+" "+tr("(acceleration only)"):t;
 }
 function hasDeadline(d){const a=d.appeal;return !!(a&&(a.days||a.recurring)&&!appealsGap(d));}
-function hasSchoolContacts(d){return (d.schools||[]).some(x=>x&&x.note&&/contact|lead|teacher|coordinator|facilitator|liaison/i.test(x.note));}
+function hasSchoolContacts(d){return (enOf(d).schools||[]).some(x=>x&&x.note&&/contact|lead|teacher|coordinator|facilitator|liaison/i.test(x.note));}
 const LEVEL_RANK={detailed:0,partial:1,limited:2};
 function rowInfo(k){
   const d=D[k];
@@ -2022,7 +2070,7 @@ function refreshSchools(){
   sc.placeholder=tr(has?"School name":"Choose a school system first");
   const d=has?D[$("district").value]:null;
   const gv=$("grade").value,gn=gv===""?null:gradeNum(gv);
-  ((d&&d.schools)||[]).filter(x=>{if(gn===null)return true;const c=LV_CODE[x.level];return !c||LEVEL_GRADES[c].includes(gv==="pk"?"pk":gv==="k"?"k":String(gn));}).forEach(x=>{const o=document.createElement("option");o.value=x.name;if(x.level)o.label=x.level;dl.append(o);});
+  ((d&&d.schools)||[]).filter(x=>{if(gn===null)return true;const c=LV_CODE[x.level];return !c||LEVEL_GRADES[c].includes(gv==="pk"?"pk":gv==="k"?"k":String(gn));}).forEach(x=>{const o=document.createElement("option");o.value=x.name;if(x.level)o.label=tr(x.level);dl.append(o);});
 }
 function updateCounts(){
   document.querySelectorAll("details.fold").forEach(f=>{
