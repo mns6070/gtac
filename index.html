@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-QaflZXZuCLac4FUDtZGsosglVTn8NFpRrTCwQBVe1jY=' https://static.cloudflareinsights.com; style-src 'sha256-iwlL2UatNg2v0pjvjX21ragi6KiT5sailvCacmQ0l6A='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-mNqWuAsOMu0jePz9qXofFzBgccl+syS6WyjUYUsj/2U=' https://static.cloudflareinsights.com; style-src 'sha256-iwlL2UatNg2v0pjvjX21ragi6KiT5sailvCacmQ0l6A='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -1100,7 +1100,7 @@ function locNote(s,look){
 }
 function locVal(v,key,look){
   if(typeof v==="string"){
-    if(LOC_SKIP.has(key)||!/[A-Za-z]{2}/.test(v)||/^(?:https?:|mailto:|tel:)/.test(v)||EMAIL_ONE.test(v)||/^[\d\s().+\-]+(?:\s*(?:ext|x)\.?\s*\d+)?$/i.test(v)) return v;
+    if(v==="yes"||v==="ask"||LOC_SKIP.has(key)||!/[A-Za-z]{2}/.test(v)||/^(?:https?:|mailto:|tel:)/.test(v)||EMAIL_ONE.test(v)||/^[\d\s().+\-]+(?:\s*(?:ext|x)\.?\s*\d+)?$/i.test(v)) return v;
     if(key==="note") return locNote(v,look);
     const my=v.match(new RegExp("^("+MONTHS_EN.join("|")+") (\\d{4})$"));
     if(my) return monthYearText(my[1],my[2]);
@@ -1111,7 +1111,7 @@ function locVal(v,key,look){
   return v;
 }
 function locDistrict(d,look,sep){
-  const o=locVal(d,"",look);
+  const o=locVal(d,"",look); o.en=d;
   if(o&&Array.isArray(o.screeningS)) o.screening=o.screeningS.join(sep==null?" ":sep);   /* the sentences were translated one by one; Chinese runs them together without spaces */
   return o;
 }
@@ -1169,6 +1169,7 @@ function screenBullets(list){
   return ul;
 }
 function appealsGap(d){
+  d=d.en||d;
   const t=d.screening+" "+JSON.stringify(d.grades)+" "+(d.appeal?"appeal":"");
   if(!/appeal/i.test(t)) return true;
   return /\bno\b[^.]*appeals?[^.]*(published|described)|describes no local appeal|appeals?\b[^.]*\bnot\b[^.]*published/i.test(d.screening)&&!d.appeal;
