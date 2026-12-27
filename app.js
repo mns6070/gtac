@@ -75,7 +75,7 @@ function syncGradeLimit(){
 const NEXT_BAND={k2:"35","35":"68","68":"912"};
 const TOOL_VERSION="2026.12.26";
 const OFFICIAL_URL="https://gtac-info.pages.dev/";
-const DATA_CHECKED="November 2026";
+const DATA_CHECKED="December 2026";
 /* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
 const CORRECTIONS_EMAIL="";
 const ANALYTICS=true;   /* true when the hosted site counts visits with Cloudflare Web Analytics. The page text must say so. */
@@ -1406,7 +1406,8 @@ function zipNote(){   /* writes the line under the ZIP box and returns the schoo
   const z=$("zip").value, note=$("zip-note");
   if(z.length<5){note.textContent="";return "";}
   const k=own(ZIP_TO_KEY,z)&&own(D,ZIP_TO_KEY[z])?ZIP_TO_KEY[z]:"";
-  note.textContent=k?trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name}):tr("That ZIP code is not in our Maryland list.");
+  const more=k&&own(ZIP_ALSO,z)?ZIP_ALSO[z].filter(x=>own(D,x)).map(x=>D[x].name):[];
+  note.textContent=more.length?trf("ZIP {z} is in {n}, but part of it is in {m}. Confirm which school system serves your address.",{z,n:D[k].name,m:more.join(LIST_COMMA[APP.lang]||", ")}):k?trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name}):tr("That ZIP code is not in our Maryland list.");
   return k;
 }
 function syncDropdownLabels(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");

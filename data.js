@@ -63,7 +63,7 @@ const D={
     ["yes","Academic competitions and county events",""]
    ],
    "912":[
-    ["yes","Honors and Advanced Placement","Open enrollment, with 23 AP courses across six subject areas."],
+    ["yes","Honors and Advanced Placement","Open enrollment, across six subject areas."],
     [
      "yes",
      "Maryland AP Option",
@@ -107,6 +107,13 @@ const D={
   "level":"detailed",
   "dates":[
    {
+    "label":"Associate Pathway application for current 7th grade GT students (take the English Accuplacer by January 31 too)",
+    "start":"2027-01-04T00:00:00",
+    "startText":"January 4, 2027",
+    "end":"2027-01-31T23:59:00",
+    "endText":"January 31, 2027"
+   },
+   {
     "label":"Information sessions for the Associate Pathway for 7th grade GT students (October 13 or 14)",
     "start":"2026-10-13T00:00:00",
     "startText":"October 13, 2026",
@@ -125,8 +132,8 @@ const D={
    "days":60,
    "unit":"days",
    "from":"the date on the GT identification notice",
-   "to":"the Coordinator of Advanced Learning",
-   "how":"in writing",
+   "to":"the Advanced Learner Programs Office",
+   "how":"using the online appeal form, after telling the principal",
    "next":"Late submissions are not accepted. A further appeal goes in writing to the Coordinator within 10 business days. To leave ALPs, start by talking with the teacher. The school and the ALPs Office review the request and try 4 to 6 weeks of supports, and an exit decision can be appealed the same way."
   },
   "url":"https://www.aacps.org/page/advanced-learning-gt-alpsadvanced-placement",
@@ -233,7 +240,7 @@ const D={
     [
      "yes",
      "Associate Pathway for 7th grade GT students (new)",
-     "Current 7th graders identified Gifted (not Advanced) with a cumulative unweighted GPA of 3.0 or higher can start AACC courses the summer after grade 7 and work toward an associate degree alongside the diploma. Families attend an information session on October 13 or 14, then apply. Students must meet AACC's under 16 criteria, including the English Accuplacer."
+     "Current 7th graders identified Gifted (not Advanced) with a cumulative unweighted GPA of 3.0 or higher can start AACC courses the summer after grade 7 and work toward an associate degree alongside the diploma. The application is emailed to families on January 4 and closes on January 31, 2027. If you missed the October session, write to ecap@aacps.org. Students must meet AACC's under 16 criteria, including the English Accuplacer."
     ],
     [
      "yes",
@@ -271,6 +278,7 @@ const D={
   "locator":{"url":"https://aacps-transpo.maps.arcgis.com/apps/instant/lookup/index.html?appid=ae0e61779b23489a86f49a4699b78bb0","kind":"addr"}
  },
  "baltcity":{
+  "checked":"November 2026",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/baltimore-city",
    "first":"2026-08-24",
@@ -1330,6 +1338,7 @@ const D={
   "contactSource":"msde-coordinators"
  },
  "baltcounty":{
+  "checked":"November 2026",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/baltimore-county",
    "first":"2026-08-31",
@@ -2313,7 +2322,7 @@ const D={
    "who":"Students who apply to magnet programs at elementary, middle, and high schools. These are not GT classrooms.",
    "where":"Ask the magnet office at 443-809-4127 for the list of schools.",
    "how":"Central application. High school programs include assessments.",
-   "transport":"Not stated on the pages we reviewed. Ask."
+   "transport":"Only inside each program's transportation zone, from pickup points at schools."
   },
   "dates":[
    {
@@ -2404,7 +2413,7 @@ const D={
   "level":"detailed",
   "appeal":{"to":"the Director of System and Instructional Performance, then the Superintendent","how":"in writing"},
   "identified":{"pct":26,"scope":"grade 3 students","year":"2022 ESSA plan"},
-  "srcDocs":"Procedure 2350.1 (2022) and the 2022 ESSA plan",
+  "srcDocs":"Procedure 2350.1 (December 2026) and the 2022 ESSA plan",
   "essa":"https://resources.finalsite.net/images/v1692815046/calvertnetk12mdus/dmsphzt2umtwhv6jwgmk/ESSA-Strategic-Plan-Calvert-County-2022.pdf",
   "essaYear":"2022",
   "url":"https://www.calvertnet.k12.md.us/departments/instruction/programs/gate-stem",
@@ -2436,7 +2445,7 @@ const D={
     [
      "yes",
      "Gifted and Advanced Learning Services",
-     "Two full-time GT resource teachers, cluster grouping in grades 4 and 5, curriculum compacting, Junior Great Books, Awesome Math, and Renzulli Learning."
+     "Cluster grouping in grades 4 and 5, curriculum compacting, Junior Great Books, Awesome Math, and Renzulli Learning."
     ],
     ["yes","STEM DAZE","Districtwide STEM enrichment."],
     ["yes","GT Liaison afterschool enrichment",""],
@@ -2459,6 +2468,7 @@ const D={
   "locator":{"url":"https://calvert.mybusplanner.com/Default","kind":"addr"}
  },
  "caroline":{
+  "checked":"November 2026",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/caroline-county",
    "first":"2026-08-26",
@@ -2966,7 +2976,7 @@ const D={
    "include":"a reason and new evidence such as work samples or letters from teachers or professionals",
    "next":"The principal and Learning Resource Teacher hold a review meeting. Further appeals go to the Chief of Teaching and Learning or the Board of Education."
   },
-  "transfer":"Students identified elsewhere should contact the school's Learning Resource Teacher, since records may not transfer.",
+  "transfer":"Students identified elsewhere should contact the school's Learning Resource Teacher.",
   "url":"https://www.ccboe.com/page/gifted-and-talented-education-services",
   "screening":[
    "Schools screen grades 2 to 8 for Gifted and Talented Services or Talent Development Services in reading and math.",
@@ -2974,7 +2984,7 @@ const D={
    "A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.",
    "Parents, teachers, staff, or the student can refer a child year round, and referrals turned in to the school Learning Resource Teacher by December 1 are screened that school year.",
    "Parents can appeal in writing to the principal with new evidence, then to the Chief of Teaching and Learning or the Board of Education.",
-   "Students identified elsewhere should contact the school's Learning Resource Teacher, since records may not transfer.",
+   "Students identified elsewhere should contact the school's Learning Resource Teacher.",
    "Acceleration requests are accepted year round, and end of year requests are due May 1.",
    "The process takes about 8 weeks.",
    "Families are notified at the end of the school year, and an appeal received after the school year ends is reviewed in August or September."
@@ -2990,7 +3000,7 @@ const D={
   "grades":{
    "35":[
     ["yes","Gifted reading","Cluster grouped, with shared inquiry discussion, Socratic dialogue, advanced vocabulary, and novel study."],
-    ["yes","Gifted math","Mentoring Minds tasks in grades 3 and 4; accelerated math a half year to a year above grade level from grade 5."],
+    ["yes","Advanced Math (Tier II)","At least three times a week."],
     ["yes","Summer enrichment programs",""],
     ["ask","Subject or grade acceleration","For highly gifted learners."]
    ],
@@ -3000,16 +3010,17 @@ const D={
     ["yes","Scholars Course of Study","Recognizes a 3.2 or higher GPA in five of seven advanced courses in grade 8."],
     ["yes","Learning Resource Teacher at each middle school",""]
    ],
-   "912":[["ask","Honors, AP, and dual enrollment","Ask which advanced courses and college credit options your child's high school offers."]],
+   "912":[["yes","AP, dual enrollment, and Early College with the College of Southern Maryland",""]],
    "k2":[
     ["yes","Learning Resource Teacher (LRT)","Every elementary school has one to support advanced learners."],
-    ["ask","Screening begins late in grade 2",""],
-    ["ask","Parent nomination","During the spring screening window."]
+    ["yes","Talent Development Reading and Enrichment Math in grades 1 and 2",""],
+    ["ask","Parent nomination","For grades 2 to 8, at any time of year. Referrals turned in to the Learning Resource Teacher by December 1 are screened that school year."]
    ]
   },
   "contactSource":"msde-coordinators"
  },
  "dorchester":{
+  "checked":"November 2026",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/dorchester-county",
    "first":"2026-08-24",
@@ -4098,7 +4109,7 @@ const D={
   "short":"Montgomery",
   "twoe":{
    "note":"Montgomery County offers twice exceptional (2e) services through Special Education from kindergarten through Grade 12, for students with strong ability in at least one area who often struggle with written expression or other production tasks. Services range from supports at the local school to magnet or choice programs and special education services. The services page lists program locations at Barnsley Elementary School, Roberto Clemente, North Bethesda, and Odessa Shannon Middle Schools, and Walter Johnson, Watkins Mill, and Northwood High Schools (Northwood serves Grades 9 and 10 only). The district's gifted and talented guidance describes students who are intellectually gifted, with a standard score of 120 or above on a cognitive test such as the WISC, and who have an educational disability affecting reading, writing, or math. A consultation with the district's twice exceptional specialist is not required before placement, and parents can suggest that the team request one. An IEP team placement can override an invitation to a magnet or choice program. Intensive behavioral or emotional supports are not part of this service model. To start, a parent can ask the school team to schedule a meeting to consider an IEP or 504 plan. Details checked November 2026.",
-   "url":"https://www.montgomeryschoolsmd.org/departments/special-education/twice-exceptional-2e-services/",
+   "url":"https://www.montgomeryschoolsmd.org/curriculum/enriched/gtld/faq",
    "contact":{"name":"Sarah P. Jackson","role":"Twice exceptional instructional specialist","phone":"240-740-3110","email":"Sarah_P_Jackson@mcpsmd.org"}
   },
   "el3e":{
@@ -4108,20 +4119,27 @@ const D={
   },
   "level":"detailed",
   "dates":[
-   {"label":"Grade 2 CogAT screening","start":"2026-12-07T00:00:00","startText":"December 7, 2026","end":"2026-12-09T23:59:00","endText":"December 9, 2026"},
+   {"label":"Grade 2 CogAT screening","start":"2026-12-14T00:00:00","startText":"December 14, 2026","end":"2026-12-17T23:59:00","endText":"December 17, 2026"},
    {
     "label":"Grade 4 CogAT screening (students not already identified)",
-    "start":"2026-12-14T00:00:00",
-    "startText":"December 14, 2026",
-    "end":"2026-12-16T23:59:00",
-    "endText":"December 16, 2026"
+    "start":"2026-12-07T00:00:00",
+    "startText":"December 7, 2026",
+    "end":"2026-12-10T23:59:00",
+    "endText":"December 10, 2026"
+   },
+   {
+    "label":"Round 2 applications for high school programs, grades 9 to 11 (results in mid March 2027)",
+    "start":"2026-12-07T00:00:00",
+    "startText":"December 7, 2026",
+    "end":"2027-02-12T23:59:00",
+    "endText":"February 12, 2027"
    },
    {
     "label":"Grade 8 high school program applications, including Poolesville and Blair magnets (results last week of January 2027, acceptance and Level I appeal deadline February 12, 2027)",
-    "start":"2026-10-05T00:00:00",
-    "startText":"about October 5, 2026",
-    "end":"2026-11-06T23:59:00",
-    "endText":"November 6, 2026"
+    "start":"2026-10-09T00:00:00",
+    "startText":"October 9, 2026",
+    "end":"2026-11-13T23:59:00",
+    "endText":"November 13, 2026"
    }
   ],
   "fullTimeStatus":"yes",
@@ -4129,7 +4147,7 @@ const D={
    "who":"Students in grades 4 and 5",
    "where":"Centers for Enriched Studies: nine regional centers and four local centers",
    "how":"Every January MCPS reviews all grade 3 students automatically, using grades, reading level, and winter MAP-R. Students who meet the criteria join a candidate pool, and invitations are by lottery. GT designation is not required. Current MCPS students do not apply.",
-   "transport":"Not stated on the pages we reviewed. Ask."
+   "transport":"MCPS runs buses from central stops."
   },
   "schools":[
    {"name":"Lucy V. Barnsley Elementary","note":"Twice exceptional (GT and learning disability) services are offered here"},
@@ -4221,7 +4239,7 @@ const D={
     [
      "yes",
      "Magnet and choice programs",
-     "Grade 8 applications open about October 5 and close November 6, 2026. Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027."
+     "Grade 8 applications closed on November 13, 2026. Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027. Round 2, for grades 9 to 11, is open until February 12, 2027."
     ],
     ["yes","Twice-exceptional (GT/LD) services","At your home school, or at Walter Johnson, Northwood, or Watkins Mill High Schools."]
    ],
@@ -4289,7 +4307,7 @@ const D={
    },
    {
     "name":"Heather Hills Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: Tracey Thisse, Tracey.Thisse@pgcps.org, 301-805-2730. From the school faculty directory, checked September 2026.",
+    "note":"TAG Center, lottery placement. TAG coordinator: Tracey Thisse, Tracey.Thisse@pgcps.org, 301-805-2730. From the school faculty directory, checked September 2026. The district lists this job as vacant, so confirm with the school.",
     "url":"https://www.pgcps.org/schools/heather-hills-elementary/faculty-directory-page",
     "urlLabel":"School faculty directory"
    },
@@ -4458,7 +4476,7 @@ const D={
     ["yes","TAG Centers","Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill middle schools."]
    ],
    "k2":[
-    ["ask","Universal screening in grade 1","Otis-Lennon School Ability Test in November."],
+    ["ask","Universal screening in grade 1","Otis-Lennon School Ability Test, from mid October to early November."],
     ["ask","Parent nomination","Submit by January 15 to the school TAG coordinator."],
     ["ask","TAG Centers begin in grade 2","Lottery placement for TAG-identified students."]
    ]
@@ -4883,6 +4901,7 @@ const D={
   "appeal":{"to":"the Office of Advanced Programs","how":"by email to advancedprograms@wcps.k12.md.us","next":"The decision uses the data available at that time."}
  },
  "wicomico":{
+  "checked":"November 2026",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/wicomico-county",
    "first":"2026-09-01",
@@ -6651,6 +6670,94 @@ const SCHOOLS={
   "r":"https://reportcard.msde.maryland.gov/SchoolsList/Index?l=23"
  }
 };
+/* ZIP codes that also cover part of another school system: 2020 Census ZIP areas on the Maryland Department of Planning county maps */
+const ZIP_ALSO={
+ "20601":["princegeorges"],
+ "20607":["charles"],
+ "20613":["charles"],
+ "20622":["charles"],
+ "20637":["princegeorges"],
+ "20659":["charles"],
+ "20701":["annearundel"],
+ "20705":["montgomery"],
+ "20707":["montgomery"],
+ "20714":["annearundel"],
+ "20736":["annearundel"],
+ "20754":["annearundel"],
+ "20758":["calvert"],
+ "20777":["montgomery"],
+ "20794":["annearundel"],
+ "20833":["howard"],
+ "20842":["frederick"],
+ "20871":["frederick"],
+ "20903":["princegeorges"],
+ "20904":["princegeorges"],
+ "20912":["princegeorges"],
+ "21013":["harford"],
+ "21043":["baltcounty"],
+ "21047":["baltcounty"],
+ "21074":["baltcounty"],
+ "21076":["howard"],
+ "21082":["harford"],
+ "21085":["baltcounty"],
+ "21087":["harford"],
+ "21102":["baltcounty"],
+ "21104":["howard","baltcounty"],
+ "21111":["harford"],
+ "21136":["carroll"],
+ "21155":["carroll"],
+ "21161":["baltcounty"],
+ "21163":["baltcounty"],
+ "21206":["baltcounty"],
+ "21207":["baltcity"],
+ "21208":["baltcity"],
+ "21209":["baltcounty"],
+ "21210":["baltcounty"],
+ "21212":["baltcounty"],
+ "21215":["baltcounty"],
+ "21222":["baltcity"],
+ "21224":["baltcounty"],
+ "21225":["annearundel"],
+ "21226":["baltcity"],
+ "21227":["baltcity"],
+ "21228":["baltcity"],
+ "21229":["baltcounty"],
+ "21234":["baltcity"],
+ "21236":["baltcity"],
+ "21237":["baltcity"],
+ "21239":["baltcounty"],
+ "21521":["garrett"],
+ "21532":["garrett"],
+ "21539":["garrett"],
+ "21562":["garrett"],
+ "21617":["caroline"],
+ "21620":["queenannes"],
+ "21625":["caroline"],
+ "21629":["talbot"],
+ "21632":["dorchester"],
+ "21640":["queenannes"],
+ "21649":["queenannes"],
+ "21651":["queenannes"],
+ "21655":["talbot"],
+ "21657":["caroline","talbot"],
+ "21679":["queenannes"],
+ "21719":["frederick"],
+ "21757":["frederick"],
+ "21758":["washington"],
+ "21769":["washington"],
+ "21771":["howard","montgomery","carroll"],
+ "21776":["frederick"],
+ "21780":["washington"],
+ "21783":["frederick"],
+ "21784":["howard"],
+ "21787":["frederick"],
+ "21791":["frederick"],
+ "21797":["montgomery","carroll"],
+ "21804":["worcester"],
+ "21822":["wicomico","somerset"],
+ "21851":["somerset"],
+ "21903":["harford"]
+};
 const ZIPS={
  "allegany":[
   "21501",
@@ -7129,61 +7236,61 @@ const PRIVATE={
   ["Baltimore Lab School","21218","1-12","","","410-261-5500","www.baltimorelabschool.org"],
   ["Concordia Preparatory School","21286","6-12","Lutheran","","410-825-2323","concordiaprepschool.org"],
   ["Chesapeake Montessori School","21409","PK-8","","","410-757-4740","chesapeake-montessori.com"],
-  ["Friends Community School","20740","K-8","Quaker","","","friendscommunityschool.org"],
+  ["Friends Community School","20740","K-8","Quaker","","301-441-2100","friendscommunityschool.org"],
   ["Christ Episcopal School","20850","PK-8","Episcopal","","301-424-6550","cesrockville.org"],
   ["Friends Meeting School","21754","K-12","Quaker","","301-798-0288","friendsmeetingschool.org"],
-  ["Beth Tfiloh Dahan Community School","21208","PK-12","Jewish","","410-486-1905","bethtfiloh.com/school"],
+  ["Beth Tfiloh Dahan Community School","21208","PK-12","Jewish","","410-486-1900","bethtfiloh.com/school"],
   ["Barnesville School of Arts & Sciences","20838","PK-8","","","301-972-0341","barnesvilleschool.org"],
   ["Connelly School of the Holy Child","20854","6-12","Roman Catholic","Girls","301-365-0955","holychild.org"],
   ["Archbishop Spalding High School","21144","9-12","","","410-969-9105","archbishopspalding.org"],
   ["Bullis School","20854","K-12","","","301-299-8500","bullis.org"],
-  ["Charles E. Smith Jewish Day School","20852","PK-12","Jewish","","","cesjds.org"],
+  ["Charles E. Smith Jewish Day School","20852","PK-12","Jewish","","301-881-1400","cesjds.org"],
   ["Alef Bet Montessori School","20852","PK-6","","","301-556-5010","alefbetmontessori.org"],
   ["Calvert Hall College High School","21286","9-12","","Boys","410-825-4266","calverthall.com"],
   ["Calvert School","21210","K-8","","","410-243-6054","calvertschoolmd.org"],
   ["Concord Hill School","20815","PK-3","","","301-654-2626","concordhill.org"],
   ["Cambridge School","21212","K-8","Christian","","410-486-3686","cambridgeschool.org"],
-  ["Evergreen School","20902","PK-3","","","301-942-5979","evergreenschool.com"],
+  ["Evergreen School","20901","PK-3","","","301-942-5979","evergreenschool.com"],
   ["Harford Day School","21014","PK-8","","","410-838-4848","harfordday.org"],
   ["Kent School","21620","PK-8","","","410-778-4100","kentschool.org"],
-  ["Grace Episcopal Day School","20895","PK-5","Episcopal","","","geds.org"],
+  ["Grace Episcopal Day School","20895","PK-5","Episcopal","","301-949-5860","geds.org"],
   ["Holton-Arms School","20817","3-12","","Girls","301-365-5300","www.holton-arms.edu"],
   ["Georgetown Preparatory School","20852","9-12","Roman Catholic","Boys","301-493-5000","gprep.org"],
-  ["Lucy School","21769","PK-8","","","","lucyschool.org"],
-  ["Loyola Blakefield","21204","6-12","Roman Catholic","Boys","443-841-3336","loyolablakefield.org"],
+  ["Lucy School","21769","PK-8","","","301-293-1163","lucyschool.org"],
+  ["Loyola Blakefield","21204","6-12","Roman Catholic","Boys","410-823-0601","loyolablakefield.org"],
   ["Green Acres School","20852","PK-8","","","301-881-4100","greenacres.org"],
   ["Gilman School","21210","PK-12","","Boys","410-323-3800","www.gilman.edu"],
   ["Garrison Forest School","21117","PK-12","","Girls","410-363-1500","gfs.org"],
   ["Maryvale Preparatory School","21093","6-12","Roman Catholic","Girls","410-252-3366","maryvale.com"],
   ["Gerstell Academy","21048","PK-12","","","410-861-3000","gerstell.org"],
   ["Jemicy School","21117","1-12","","","410-653-2700","jemicyschool.org"],
-  ["Glenelg Country School","21042","PK-12","","","","glenelg.org"],
+  ["Glenelg Country School","21042","PK-12","","","410-531-8600","glenelg.org"],
   ["Holy Trinity Episcopal Day School","20769","PK-8","Episcopal","","301-464-3215","htrinity.org"],
   ["Greenspring Montessori School","21093","PK-8","","","410-321-8555","greenspringmontessori.org"],
   ["Landon School","20817","3-12","","Boys","301-320-3200","landon.net"],
   ["Friends School of Baltimore","21210","PK-12","Quaker","","410-649-3200","friendsbalt.org"],
   ["Krieger Schechter Day School","21208","K-8","Jewish","","410-486-8640","ksds.edu"],
-  ["Indian Creek School","21032","PK-12","","","","indiancreekschool.org"],
+  ["Indian Creek School","21032","PK-12","","","410-923-3660","indiancreekschool.org"],
   ["Norwood School","20817","PK-8","","","301-365-2595","norwoodschool.org"],
-  ["Mount de Sales Academy","21228","9-12","","Girls","","mountdesalesacademy.org"],
+  ["Mount de Sales Academy","21228","9-12","","Girls","410-744-8498","mountdesalesacademy.org"],
   ["Mount Saint Joseph High School","21229","9-12","","Boys","410-644-3300","msjnet.edu"],
-  ["Melvin J. Berman Hebrew Academy","20853","PK-12","","","","bermanhebrewacademy.org"],
+  ["Melvin J. Berman Hebrew Academy","20853","PK-12","","","301-962-9400","bermanhebrewacademy.org"],
   ["Our Lady of Good Counsel High School","20832","9-12","Roman Catholic","","240-283-3200","olgchs.org"],
   ["Radcliffe Creek School","21620","K-8","","","410-778-8150","radcliffecreekschool.org"],
   ["Mater Dei School","20817","1-8","Roman Catholic","Boys","301-365-2700","materdeischool.net"],
   ["Naval Academy Primary & Secondary School","21402","PK-8","","","410-757-3090","napschool.org"],
   ["Montessori School of Westminster","21158","PK-9","","","410-848-6283","montessorischoolofwestminster.org"],
-  ["Rochambeau, The French International School","20814","PK-12","","","","rochambeau.org"],
+  ["Rochambeau, The French International School","20814","PK-12","","","301-530-8260","rochambeau.org"],
   ["Notre Dame Preparatory School","21286","6-12","Roman Catholic","Girls","410-825-6202","notredameprep.com"],
-  ["Ohr Chadash Academy","21208","PK-8","","","","ohrchadashbaltimore.org"],
+  ["Ohr Chadash Academy","21208","PK-8","","","410-999-2200","ohrchadashbaltimore.org"],
   ["Mother Seton Academy","21218","6-8","Roman Catholic","","410-563-2833","mothersetonacademy.org"],
   ["Mercy High School","21239","9-12","Roman Catholic","Girls","410-433-8880","mercyhighschool.com"],
-  ["McDonogh School","21117","PK-12","","","443-544-7000","mcdonogh.org"],
+  ["McDonogh School","21117","PK-12","","","410-363-0600","mcdonogh.org"],
   ["Oldfields School","21152","8-12","","Girls","410-472-4800","oldfieldsschool.org"],
-  ["Montessori International Children's House","21409","PK-6","","","","www.montessoriinternational.org"],
+  ["Montessori International Children's House","21409","PK-6","","","410-757-7789","www.montessoriinternational.org"],
   ["McLean School","20854","K-12","","","301-299-8277","mcleanschool.org"],
   ["Roland Park Country School","21210","PK-12","","Girls","410-323-5500","rpcs.org"],
-  ["Sisters Academy of Baltimore","21227","5-8","Roman Catholic","Girls","","sistersacademy.org"],
+  ["Sisters Academy of Baltimore","21227","5-8","Roman Catholic","Girls","410-242-1212","sistersacademy.org"],
   ["St. Andrew's Episcopal School","20854","PK-12","Episcopal","","301-983-5200","saes.org"],
   ["Seneca Academy","20874","PK-5","","","301-869-3728","senecaacademy.org"],
   ["St. John's Episcopal School","20832","PK-8","Episcopal","","301-774-6804","stjes.org"],
@@ -7194,30 +7301,30 @@ const PRIVATE={
   ["St. John's Parish Day School","21042","PK-5","Episcopal","","410-465-7644","stjohnspds.org"],
   ["Severn School","21146","PK-12","","","410-647-7700","severnschool.com"],
   ["St. Anne's School of Annapolis","21403","PK-8","Episcopal","","410-263-8650","stannesschool.org"],
-  ["The Academy of the Holy Cross","20895","9-12","","Girls","","academyoftheholycross.org"],
+  ["The Academy of the Holy Cross","20895","9-12","","Girls","301-942-2100","academyoftheholycross.org"],
   ["St. Martin's in-the-Field Episcopal School","21146","PK-8","Episcopal","","410-647-7055","stmartinsmd.org"],
   ["Saint Andrew's United Methodist Day School","21037","PK-8","Methodist","","410-266-0952","school.standrewsum.org"],
   ["Sandy Spring Friends School","20860","PK-12","Quaker","","301-774-7455","ssfs.org"],
-  ["St. Paul's Schools","21022","PK-12","Episcopal","","","stpaulsmd.org"],
-  ["Tarbiyah Academy","21075","K-8","","","","tarbiyahacademy.org"],
-  ["St. Timothy's School","21153","9-12","Episcopal","Girls","","stt.org"],
+  ["St. Paul's Schools","21022","PK-12","Episcopal","","410-825-4400","stpaulsmd.org"],
+  ["Tarbiyah Academy","21075","PK-8","","","844-827-2492","tarbiyahacademy.com"],
+  ["St. Timothy's School","21153","9-12","Episcopal","Girls","410-486-7400","stt.org"],
   ["St. Vincent Pallotti High School","20707","9-12","Roman Catholic","","301-725-3228","pallottihs.org"],
   ["The GreenMount School","21211","K-8","","","410-235-6295","greenmountschool.org"],
-  ["The Highlands School","21015","K-8","","","410-836-1415","hsmd.org"],
-  ["The Woods Academy","20817","PK-8","Roman Catholic","","","woodsacademy.org"],
+  ["The Highlands School","21015","K-8","","","410-836-1415","highlandsschool.net"],
+  ["The Woods Academy","20817","PK-8","Roman Catholic","","301-365-3080","woodsacademy.org"],
   ["The Primary Day School","20817","PK-2","","","301-365-4355","theprimarydayschool.org"],
   ["The Country School","21601","PK-8","","","410-822-1935","www.countryschool.org"],
   ["The Key School","21403","PK-12","","","410-263-9231","keyschool.org"],
   ["The Harbor School","20854","PK-3","","","301-365-1100","theharborschool.org"],
-  ["The Summit School","21037","1-8","","","","thesummitschool.org"],
+  ["The Summit School","21037","1-8","","","410-798-0005","thesummitschool.org"],
   ["The John Carroll School","21014","9-12","Roman Catholic","","410-838-8333","johncarroll.org"],
-  ["The Nora School","20910","9-12","","","","noraschool.org"],
+  ["The Nora School","20910","9-12","","","301-495-6672","noraschool.org"],
   ["The Gunston School","21617","9-12","","","410-758-0620","gunston.org"],
-  ["The Salisbury School","21804","PK-12","","","","thesalisburyschool.org"],
+  ["The Salisbury School","21804","PK-12","","","410-742-4464","thesalisburyschool.org"],
   ["The Boys' Latin School of Maryland","21210","PK-12","","Boys","410-377-5192","boyslatinmd.com"],
   ["The Calverton School","20639","PK-12","","","410-535-0216","calvertonschool.org"],
   ["Trinity School, Inc.","21043","PK-8","Roman Catholic","","410-744-1524","trinityschoolmd.org"],
-  ["The Bryn Mawr School","21210","PK-12","","Girls","","brynmawrschool.org"],
+  ["The Bryn Mawr School","21210","PK-12","","Girls","410-323-8800","brynmawrschool.org"],
   ["The Catholic High School of Baltimore","21213","9-12","Roman Catholic","Girls","410-732-6200","thecatholichighschool.org"],
   ["The Park School of Baltimore","21208","PK-12","","","410-339-7070","parkschool.net"],
   ["The Odyssey School","21093","K-8","","","410-580-5551","theodysseyschool.org"],
@@ -7230,29 +7337,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.98bee465.json","98bee465149d860d8f4ff39b7591bbd8fbb8e1a131a2df423c054ddfc19f8d01"],
- "es":["lang/es.1af83f12.json","1af83f12660f090fb1afe47d98d42dc97886457bde32ef7b7f8238612ef59a73"],
- "fr":["lang/fr.8113d859.json","8113d8591e1a84957be83900531bcb5bada238555a61b1029ca138bb8cebe22b"],
- "ko":["lang/ko.884e8e63.json","884e8e63a1dab3f19888f0b02db7a9c7746aef67fb17620043425ceac052cae6"],
- "pt":["lang/pt.bb41471a.json","bb41471a5d35d468ff4dd462075428d214d0f8fe6162d580c6861eb69dc16b4d"],
- "vi":["lang/vi.44fba10f.json","44fba10ff9825b64bcd3f97a513dead8f5d09a56d56c4099f5bc0ac192a77911"],
- "zh":["lang/zh.a78b0b2f.json","a78b0b2f041287da89d2e3afe3301a28d22826d362be25a07b53ac3d157fe639"],
- "ar":["lang/ar.f95d82cb.json","f95d82cb4b5b147a030f6cf4bd52aa2faa013587be443d22ff729d8450765371"],
- "bn":["lang/bn.f186c121.json","f186c1217346f4e23ace1724c26e50f481a70736a93e35eeedeb5fb95839820c"],
- "my":["lang/my.43c015a8.json","43c015a87683966e8e6591c67c6ecf942e4a0f32090d164d58be08b0b759d27d"],
- "zh-Hant":["lang/zh-Hant.da5cf04f.json","da5cf04fd1229f1be42e8e0cf3d7a4f7139f100ab1af68a70e1793fd7cae1f87"],
- "prs":["lang/prs.8ab2eea4.json","8ab2eea463c4a8059b5e876206878f1dba7d5e91975390715315572ba8d7aef5"],
- "gu":["lang/gu.88ec2699.json","88ec269970c7a0fd1b983cbd98886d282c84d84d866cdfe0fe737cd4e4d3ee4c"],
- "ht":["lang/ht.710f0ca0.json","710f0ca080bbecc9633a27c4e82a4caea4f5d8e6f0820c7f119381100ab68cc5"],
- "he":["lang/he.6f099ee7.json","6f099ee77ebc68b06c975fa4fbd472110a5f8527a5d259a31afd907f841c7ed2"],
- "hi":["lang/hi.2cfc7a1f.json","2cfc7a1f61dd15429d272dbc3f79f1ca408bfb9300254a860658091e49e22c56"],
- "ja":["lang/ja.6863a36f.json","6863a36f9d9933c78380acb4825c833c2482990c81cd62c9b8284bd215dfb74c"],
- "ne":["lang/ne.2b9189ad.json","2b9189ad348f4343e2d09119403b3eab4593d52de977b2967a5acf48d06f09b0"],
- "ps":["lang/ps.9eb59449.json","9eb594498583b529c7c5171544a7969a2b89f47fbaaff02b427e5e145a04169c"],
- "pl":["lang/pl.9bb0534c.json","9bb0534c2a6f89eb01d15d9dc6e652d64819b4014907ff952ab6c18e97460ef4"],
- "ru":["lang/ru.bf57837f.json","bf57837f0ae61798f086166e02bc1da0211cfc5d6af2640fa9ada60660507ea7"],
- "tl":["lang/tl.b475a8e0.json","b475a8e0ac9ad1ffc0ce5cbeb6cb6e36c17f9a879bdf30640e9465d51655fa78"],
- "tr":["lang/tr.78c07e9e.json","78c07e9e0d6d84329496ddfed1508c8020d4c4bde6f42b469afaa151158c999d"],
- "ur":["lang/ur.b4390423.json","b43904233b474c25bddd19dac0a692f8c127f443122090c393edabf217926376"],
- "yo":["lang/yo.0d8d99b6.json","0d8d99b6bf7bdc6744aa6d4ec49868e7c39d7797de6b72fb18a601489b2b0983"]
+ "am":["lang/am.c1c77ffd.json","c1c77ffd0c264a6bcdc9469bb9e8afe5f1eeaec2957018bee1fda6bbb409dfdd"],
+ "es":["lang/es.2f8ec06b.json","2f8ec06b08edbd85fb55cac05b0d779182cd967fb5074ad962fc851066f8266c"],
+ "fr":["lang/fr.5633e6e2.json","5633e6e24480d7d7d39a7bc3f322fbdef4834f19af8c8b63efaba5cea4281c94"],
+ "ko":["lang/ko.5f496fab.json","5f496fabe6b171abf47f4bbad3c321cace90fe10527cb2e63e25eca46ad900fb"],
+ "pt":["lang/pt.4fdeedce.json","4fdeedce10f010362ca91693df4bdb8113131db6c2104ee4ef01b4a4de7ac710"],
+ "vi":["lang/vi.1288560d.json","1288560dc46fd2302a7aa6ab8e6228ccf8713b2fdb2881dde475d12caa708ed9"],
+ "zh":["lang/zh.9424382c.json","9424382c3d138fb2687aa817870790a21d2de054394ba65e60bbf812347e3467"],
+ "ar":["lang/ar.8e38da63.json","8e38da63ce8419f9997b49a84fca80fd6e0652c1bc0db9bb420fb46c370ab6fc"],
+ "bn":["lang/bn.e6de7fe3.json","e6de7fe307441f4dfd4f7dfb98af25f543035c5535e56842899c35d56a105eb8"],
+ "my":["lang/my.7d3954a4.json","7d3954a42eb35bf16022982aefc952a77df79d3cc85e61fcea4ab5530301c904"],
+ "zh-Hant":["lang/zh-Hant.b27188bd.json","b27188bdd99d442cda132c2c5e58c69a5500c1687dac873447609685b9b60158"],
+ "prs":["lang/prs.3b1750d1.json","3b1750d1dcfe65530e6de36b47638d878a34ef7e848ecba9faefdca8e176382d"],
+ "gu":["lang/gu.21dbe6dc.json","21dbe6dc5e18686369128e5e3db9813059a8aa6b420181bc8affda700534c426"],
+ "ht":["lang/ht.8aa1a0fc.json","8aa1a0fc4d83bfc83d50a3035cb6a7de5ad990f0978cec9b89718c4d5974b105"],
+ "he":["lang/he.7f266cfe.json","7f266cfe1c0a7f03522998e365067b5a01b736a5db6956fd8109a7cf3e4e8927"],
+ "hi":["lang/hi.3a343240.json","3a343240622db9bf06299e34f3be9830db92f31cd8f135b0cd03e60e83095f26"],
+ "ja":["lang/ja.3356ec75.json","3356ec7514a1ea2bff77e1f466de58b41a2dd00f2067f1989393d5d520e59a99"],
+ "ne":["lang/ne.9dcae908.json","9dcae908b0db3730ce1977f71383edde0ffc3cd63330542ccdba986df7e989fc"],
+ "ps":["lang/ps.eac67cb9.json","eac67cb9609f737059b81745fa605064ac870a503bf7a6b6d4036d9b4d6e5b83"],
+ "pl":["lang/pl.2971ea2f.json","2971ea2f197005fc1ebefeaf93d299f43fbde70c9ef7b1001a42408a3f898e06"],
+ "ru":["lang/ru.5eb0b4b1.json","5eb0b4b156e00a4039cae0ba288497ea0b6d49af8ec79586cc64761075910173"],
+ "tl":["lang/tl.bce13802.json","bce13802da1237acf24cbb6ec9badf90153e7da26e8afc6d6b3e8f9e753b4e40"],
+ "tr":["lang/tr.743e8f69.json","743e8f69a9087660023226d85d6476ab263e38c6f48d4702869c891f2515ca60"],
+ "ur":["lang/ur.94c9ea5f.json","94c9ea5f7252c348f7bbb50649ceb072f30335f15c43d004243749cfb2f3259f"],
+ "yo":["lang/yo.b668259e.json","b668259e1d7778bce7930f92b6dc0d890de84bf0aa12e8eaf1a33a15e1ca6b50"]
 };
