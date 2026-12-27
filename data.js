@@ -3488,7 +3488,6 @@ const D={
     "url":"https://wjes.hcpsschools.org/staff"
    }
   ],
-  "identified":{"pct":8.3,"scope":"students","year":"plan year not confirmed"},
   "essa":"https://www.hcps.org/BOE/masterplan.aspx",
   "url":"https://www.hcps.org/departments/InstructionalSupport/GiftedEducation.aspx",
   "screening":[
