@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-KP40zL7ZcDySayBFd7PGuNPCpZBVNLeXQzm9VGqnPfQ=' https://static.cloudflareinsights.com; style-src 'sha256-G1g2k8g3cWE5c3NrL7Lq+fALc1pL1qEKlkKFbSjXzfY='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-KP40zL7ZcDySayBFd7PGuNPCpZBVNLeXQzm9VGqnPfQ=' https://static.cloudflareinsights.com; style-src 'sha256-BIC9d8xsLjbXuTJNWuPk0+90E4poefQXdeysXkgvVvg='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -350,6 +350,9 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 /* right to left languages (Arabic, Dari, Hebrew, Pashto, Urdu): mirror the rules that name a side */
 [dir=rtl] .proto.slim{border-left-width:1px;border-right-width:4px}
 [dir=rtl] .example{margin-left:0;margin-right:8px}
+[dir=rtl] fieldset{padding:0 44px 0 0}
+[dir=rtl] fieldset:not(:last-of-type)::before{left:auto;right:13px}
+[dir=rtl] legend .n{left:auto;right:0}
 [dir=rtl] .law ul,[dir=rtl] .block ul{padding-left:0;padding-right:20px}
 [dir=rtl] .tag::before{margin-right:0;margin-left:6px}
 [dir=rtl] ol.qs{padding-left:0;padding-right:22px}
