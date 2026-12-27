@@ -1,0 +1,1504 @@
+/* GT Pathways Finder: how the page works. The facts are in data.js, the look is in site.css, the translations are in lang/.
+   Rule for new code: anything that has to read the wording of a record (a grade, a subject, a label) uses enOf(d), the English
+   record. The translated record is only for showing. */
+if(typeof D==="undefined"||typeof LANG_PACKS==="undefined"){   /* data.js did not arrive: say so in place of an empty page */
+  const n=document.createElement("p"),w=document.querySelector(".wrap");n.className="notice";n.setAttribute("role","alert");
+  n.textContent="The school system details could not be loaded. Check your connection and reload the page.";if(w)w.prepend(n);document.documentElement.className="";
+  throw new Error("data.js did not load");
+}
+const OWN=Object.prototype.hasOwnProperty;
+function own(o,k){return typeof k==="string"&&o!==null&&typeof o==="object"&&OWN.call(o,k);}
+function safeUrl(u){try{const x=new URL(String(u));return x.protocol==="https:"&&!x.username&&!x.password?x.href:"";}catch(e){return "";}}
+function domainOf(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(e){return "";}}
+/* Every outside link: a new tab, with no word to the other site about this page. text is markup that is already escaped. */
+function extLink(url,text){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+text+"</a>";}
+const MAXLEN={school:120,name:80,letter:6000};
+const GEN = {
+  k2:[["ask","Primary talent development","Maryland expects every school system to document early advanced learning behaviors in PreK to grade 2. Ask how your school does this."]],
+  "35":[["ask","GT identification and services","Ask which GT services your child's school offers and how students are identified."]],
+  "68":[["ask","Advanced or accelerated courses","Ask about advanced ELA and math placement and subject acceleration."]],
+  "912":[["ask","Honors, AP, and dual enrollment","Ask which advanced courses and college credit options your child's high school offers."]]
+};
+const NOTLISTED="Not listed on the school system's public GT page. Ask the GT contact.";
+const LEVEL={detailed:["detailed","Detailed public info"],partial:["partial","Partial public info"],limited:["limited","Limited public info"]};
+const LEVEL_NOTE={partial:"This school system publishes only some details online. Items marked \"Ask about\" are general questions every family can raise.",
+  limited:"This school system publishes little about GT services online. The items below are general questions every family can raise with the GT contact."};
+const GRADE_LABEL={k2:"PreK to grade 2","35":"Grades 3 to 5","68":"Grades 6 to 8","912":"Grades 9 to 12"};
+const BANDS=["k2","35","68","912"];
+const BAND_GRADES={k2:[0,1,2],"35":[3,4,5],"68":[6,7,8],"912":[9,10,11,12]};
+const GRADE_LIST=["pk","k","1","2","3","4","5","6","7","8","9","10","11","12"];
+const BAND_DEFAULT={k2:"1","35":"4","68":"7","912":"10"};
+function gradeNum(v){return v==="pk"||v==="k"?0:(+v||0);}
+function bandOf(n){return n<=2?"k2":n<=5?"35":n<=8?"68":"912";}
+function gradeLabel(v,lang){const l=lang||APP.lang;if(v==="pk")return trIn(l,"PreK");if(v==="k")return trIn(l,"Kindergarten");return trIn(l,"Grade {n}").split("{n}").join(v);}
+const LEVEL_GRADES={R:["pk"],Y:["8","9","10","11","12"],X:["6","7","8","9","10","11","12"],W:["k","1","2","3","4","5","6","7","8","9","10","11","12"],E:["pk","k","1","2","3","4","5"],M:["6","7","8"],
+  H:["9","10","11","12"],K:["pk","k","1","2","3","4","5","6","7","8"],F:["4","5","6","7","8"],G:["5","6","7","8"],P:["pk","k","1","2","3","4","5","6"],Q:["k","1","2","3","4","5","6","7","8"],S:["3","4",
+  "5","6","7","8"],T:["1","2","3","4","5","6","7","8"],U:["1","2","3","4","5","6","7","8","9","10","11","12"],V:["pk","k","1","2","3","4","5","6","7","8","9","10","11","12"]};
+const LV_CODE={Elementary:"E",Middle:"M",High:"H","PreK only":"R","Grades 6 to 12":"X","Grades 8 to 12":"Y","Kindergarten to 12":"W","PreK to 8":"K","Grades 4 to 8":"F","Grades 5 to 8":"G",
+  "PreK to 6":"P","Kindergarten to 8":"Q","Grades 3 to 8":"S","Grades 1 to 8":"T","Grades 1 to 12":"U","PreK to 12":"V"};
+function gradeLimit(){
+  const sc=($("school").value||"").trim().toLowerCase(), d=D[$("district").value];
+  if(!sc||!d||!d.schools) return null;
+  const hit=d.schools.find(x=>x.name.toLowerCase()===sc);
+  const code=hit&&LV_CODE[hit.level];
+  return code?LEVEL_GRADES[code]:null;
+}
+const CMP_OPTS={};
+function syncCompare(){
+  const cmp=$("compare"),cur=$("district").value,keep=cmp.value===cur?"":cmp.value;
+  const none=cmp.querySelector("option[data-none]");
+  while(cmp.firstChild) cmp.removeChild(cmp.firstChild);
+  cmp.append(none);
+  Object.keys(CMP_OPTS).forEach(k=>{if(k!==cur)cmp.append(CMP_OPTS[k]);});
+  cmp.value=keep;
+}
+function buildGradeOptions(){
+  const sel=$("grade"),cur=sel.value||"",lim=gradeLimit(),list=lim||GRADE_LIST;let snapped="";
+  sel.replaceChildren();sel.setAttribute("aria-label",tr("Grade"));
+  {const o0=document.createElement("option");o0.value="";o0.textContent=tr("Choose a grade");sel.append(o0);}
+  list.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=gradeLabel(v);sel.append(o);});
+  if(cur==="") sel.value="";
+  else if(list.includes(cur)) sel.value=cur;
+  else{const n=gradeNum(cur);sel.value=list.reduce((b,v)=>Math.abs(gradeNum(v)-n)<Math.abs(gradeNum(b)-n)?v:b,list[0]);snapped=cur;}
+  const note=$("grade-note");
+  if(note) note.textContent=(lim?tr("Showing only the grades this school serves. Clear the school box to see every grade."):"")+(snapped?" "+
+    trf("{from} is not served by this school, so the grade was changed to {to}. Choose another grade if that is not right.",{from:gradeLabel(snapped),to:gradeLabel(sel.value)}):"");
+}
+function syncGradeLimit(){
+  const lim=gradeLimit(),sel=$("grade");
+  const sig=lim?lim.join(","):"";
+  if(sig===(sel.dataset.lim||"")) return;
+  sel.dataset.lim=sig; buildGradeOptions();
+  /* Rebuilding the suggestion list while the browser is showing it keeps the popup on screen after a pick, so a chosen school leaves the list alone. */
+  if(!lim) refreshSchools();
+}
+const NEXT_BAND={k2:"35","35":"68","68":"912"};
+const TOOL_VERSION="2026.12.26";
+const OFFICIAL_URL="https://gtac-info.pages.dev/";
+const DATA_CHECKED="November 2026";
+/* Set this to the address that should receive correction reports. When empty, the button copies a ready made message instead. */
+const CORRECTIONS_EMAIL="";
+const ANALYTICS=true;   /* true when the hosted site counts visits with Cloudflare Web Analytics. The page text must say so. */
+const ZIP_TO_KEY={};Object.keys(ZIPS).forEach(k=>ZIPS[k].forEach(z=>{ZIP_TO_KEY[z]=k;}));
+const RESOURCES=[
+  ["MSDE Gifted and Talented FAQ","https://msde.maryland.gov/media/20691","State answers on how students are identified and where to find your local contact. MSDE is updating its website, so some of its other pages have moved."],
+  ["MCGATE, the Maryland gifted education organization","https://www.mdgifted.org/","Parent articles on gifted characteristics and identification, twice exceptional resources, and policy information."],
+  ["NAGC, the National Association for Gifted Children","https://www.nagc.org/","Family tip sheets, a resource directory, and webinars."],
+  ["Johns Hopkins Center for Talented Youth","https://cty.jhu.edu/","Day, summer, and online programs for advanced learners. These are separate from your school system and may have fees."],
+  ["EGATE, the Excellence in Gifted and Talented Education Award","https://sites.google.com/view/mdgtacawards/egate","Recognizes Maryland schools with strong identification and services for gifted learners. From the MDGTAC Awards site, an independent advisory group."],
+  ["COMAR 13A.04.07.02, the state identification rules","https://regs.maryland.gov/us/md/exec/comar/13A.04.07.02","The exact text of Maryland's identification requirements."]
+];
+/* All state that changes while the page is used lives here (the form itself holds the rest). */
+const APP={lang:"en",aud:"parent",touched:false,letterDirty:false,letterFor:"",errors:[],busy:{},sortKey:"name",sortDir:1,tableStale:true,toastTimer:null};
+const LANG_LIST=[["en","English","en","en-US"],["es","Español","es","es-US"],["fr","Français","fr","fr-FR"],["vi","Tiếng Việt","vi","vi-VN"],["zh","中文（简体）","zh-Hans","zh-CN"],["ko","한국어","ko","ko-KR"],["am","አማርኛ","am","am-ET"],["pt","Português","pt","pt-BR"],["ar","العربية","ar","ar-u-nu-latn"],["bn","বাংলা","bn","bn-BD-u-nu-latn"],["my","မြန်မာ","my","my-MM-u-nu-latn"],["zh-Hant","中文（繁體）","zh-Hant","zh-TW"],["prs","دری","fa-AF","fa-AF-u-ca-gregory-nu-latn"],["gu","ગુજરાતી","gu","gu-IN"],["ht","Kreyòl ayisyen","ht","ht-HT"],["he","עברית","he","he-IL"],["hi","हिन्दी","hi","hi-IN"],["ja","日本語","ja","ja-JP"],["ne","नेपाली","ne","ne-NP-u-nu-latn"],["ps","پښتو","ps","ps-AF-u-ca-gregory-nu-latn"],["pl","Polski","pl","pl-PL"],["ru","Русский","ru","ru-RU"],["tl","Tagalog","tl","fil-PH"],["tr","Türkçe","tr","tr-TR"],["ur","اردو","ur","ur-PK"],["yo","Yorùbá","yo","yo-NG"]];
+const RTL_LANGS=new Set(["ar", "prs", "he", "ps", "ur"]);   /* languages written right to left */
+const LANG_DATA={};   /* a language pack is {dict:{English text:translation},rich:{key:html}}.
+   It is a separate file (lang/xx.HASH.json), fetched the first time that language is chosen
+   and checked against its SHA-256 fingerprint in LANG_PACKS (data.js). */
+const LANG_PENDING=new Set();   /* packs being fetched; the tests wait on these */
+function langPack(l){return own(LANG_DATA,l)?LANG_DATA[l]:null;}
+async function ensureLang(l){
+  /* true when the language can be drawn now (English always can). Any failure leaves that language unavailable and the page in English. */
+  if(l==="en") return true;
+  if(own(LANG_DATA,l)) return !!LANG_DATA[l];
+  if(!own(LANG_PACKS,l)) return false;
+  const job=(async()=>{
+    try{
+      const [path,sha]=LANG_PACKS[l];
+      const res=await fetch(path,{credentials:"omit",referrerPolicy:"no-referrer",cache:"force-cache"});
+      if(!res.ok) throw new Error("language file status "+res.status);
+      const buf=await res.arrayBuffer();
+      const hex=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buf)),b=>b.toString(16).padStart(2,"0")).join("");
+      if(hex!==sha) throw new Error("language file does not match this version of the page");
+      const p=JSON.parse(new TextDecoder().decode(buf));
+      if(!p||typeof p!=="object"||!p.dict||typeof p.dict!=="object") throw new Error("language file has no dictionary");
+      LANG_DATA[l]=p;
+    }catch(e){LANG_DATA[l]=null;reportError("language "+l,e);}
+  })();
+  LANG_PENDING.add(job);
+  try{await job;}finally{LANG_PENDING.delete(job);}
+  return !!LANG_DATA[l];
+}
+function richOf(l,k){const p=langPack(l);return p&&p.rich?p.rich[k]:undefined;}
+const langInfo=l=>LANG_LIST.find(x=>x[0]===l)||LANG_LIST[0];
+const isLocal=()=>APP.lang!=="en";
+function dictOf(l){const p=langPack(l);return p?p.dict:null;}
+function trIn(l,s){if(l==="en")return s;const d=dictOf(l);return d&&own(d,s)?d[s]:s;}
+const studentMode=()=>APP.aud==="student";
+
+/* ---------- Spanish. Keys are the exact English strings. The district details are in data/lang/es.json. ---------- */
+/* Student wording for static text (translated in each language file) */
+const STU={
+"Choose your school system, your child's grade, and whether your child has been identified as GT. Then you will see:":"Choose your school system, your grade, and whether you have been identified as GT. Then you will see:",
+"Find the right gifted and talented path for your child":"Find the right gifted and talented path for you",
+"Has your child been identified as GT?":"Have you been identified as GT?",
+"My child is bored or already knows the material":"I am bored or already know the material",
+"Far ahead in one subject, like math or reading":"I am far ahead in one subject, like math or reading",
+"Shows advanced ability but hasn't been identified":"I show advanced ability but haven't been identified",
+"Current services don't match my child's needs":"My current classes and services don't match what I need",
+"My child has an IEP or 504 plan":"I have an IEP or 504 plan",
+"My child is gifted and also has a learning difference or disability (twice exceptional, or 2e)":"I am gifted and also have a learning difference or disability (twice exceptional, or 2e)",
+"My child is gifted, has a learning difference or disability, and is also an English learner (3e)":"I am gifted, have a learning difference or disability, and am also an English learner (3e)",
+"My child is in a private school, homeschool, or charter school":"I am in a private school, homeschool, or charter school",
+"My child was identified or served in another district or state":"I was identified or served in another district or state",
+"My child moves up to a new school level next year":"I move up to a new school level next year",
+"Your child's options":"Your options","Your name (optional)":"Parent or guardian's name (optional)","Your child's name (optional)":"Your name (optional)","Your phone or email (optional)":"Parent or guardian's phone or email (optional)","More help for families":"More help for students and families",
+"Strengths (optional)":"Your strengths (optional)",
+"Date of the decision letter or review meeting":"Date of the decision letter or review meeting (a parent or guardian may have it)"
+};
+const RICH={"en":{
+ "proto":"Not an official MSDE or school system tool. Nothing you select is saved or sent.",
+ "intro":"Answer a few questions to see what your school system offers at your child's grade, who to contact, and what to ask.",
+ "intro_student":"Answer a few questions to see what your school system offers at your grade, who to contact, and what to ask a teacher or counselor.",
+ "law":"<li>Identify gifted students as early as possible, and <b>no later than grade 3</b>, with more identification points in grades 3 to 5 and 6 to 9.</li><li>Use <b>multiple measures</b> from MSDE's approved list, and keep screening results in writing in your child's record.</li><li>Publish a written identification policy that <b>includes an appeals process</b>.</li><li>Use <b>universal screening</b> to identify a significant number of students in every school and <b>at least 10 percent</b> in each school system.</li><li>Provide a <b>continuum of services</b> beyond the regular program. The state model lists options from pull-out and cluster grouping to subject acceleration, grade skipping, and full-time classrooms.</li><li>Report its GT identification process, programs and services, and goals to MSDE every year in its <b>Local ESSA Consolidated Strategic Plan</b>. This is a public document, and you can ask your school system for its GT section.</li><li>The state model recommends that school systems <b>publish deadlines</b> for screening, extra testing, appeals, and parent notification. This is a recommendation, not a requirement.</li><li>A superintendent may <b>exempt a specific school</b> from identifying a significant number of students, but must give MSDE the reason.</li><li>MSDE says that once a student is identified as gifted and talented, <b>that identification cannot be taken away</b>.</li><li>MSDE best practice: <b>no single measure</b>, such as one test score or one teacher recommendation, should keep a student from being considered for GT programs or services.</li><li>MSDE best practice: each school system should review and publicly report its identification <b>timeline, tests, and criteria</b> every year, so you can ask to see them.</li>",
+ "law_student":"<li>Identify gifted students as early as possible, and <b>no later than grade 3</b>, with more identification points in grades 3 to 5 and 6 to 9.</li><li>Use <b>multiple measures</b> from MSDE's approved list, and keep screening results in writing in your record.</li><li>Publish a written identification policy that <b>includes an appeals process</b>.</li><li>Use <b>universal screening</b> to identify a significant number of students in every school and <b>at least 10 percent</b> in each school system.</li><li>Provide a <b>continuum of services</b> beyond the regular program. The state model lists options from pull-out and cluster grouping to subject acceleration, grade skipping, and full-time classrooms.</li><li>Report its GT identification process, programs and services, and goals to MSDE every year in its <b>Local ESSA Consolidated Strategic Plan</b>. This is a public document, and you can ask your school system for its GT section.</li><li>The state model recommends that school systems <b>publish deadlines</b> for screening, extra testing, appeals, and parent notification. This is a recommendation, not a requirement.</li><li>A superintendent may <b>exempt a specific school</b> from identifying a significant number of students, but must give MSDE the reason.</li><li>MSDE says that once a student is identified as gifted and talented, <b>that identification cannot be taken away</b>.</li><li>MSDE best practice: <b>no single measure</b>, such as one test score or one teacher recommendation, should keep a student from being considered for GT programs or services.</li><li>MSDE best practice: each school system should review and publicly report its identification <b>timeline, tests, and criteria</b> every year, so you can ask to see them.</li>",
+ "footer1":"District details were taken from each school system's public website and may be incomplete. District GT coordinators come from MSDE's list of local GT coordinators, as checked on December 25, 2026. School level contacts come from district websites. School systems have not reviewed these entries, so confirm anything important with your school system.",
+ "footer2":"Sources: <a href=\"https://msde.maryland.gov/media/20698\" target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">Maryland Model</a> · <a href=\"https://regs.maryland.gov/us/md/exec/comar/13A.04.07.02\" target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\">COMAR 13A.04.07.02</a> · each school system's GT page, linked in its results"
+}};
+
+if(ANALYTICS)RICH.en.proto+=" Visits are counted, without cookies.";
+
+
+/* ---------- questions and steps: parent (p) and student (s) wording ---------- */
+const Q={"base":{"p":["What GT services does my child receive right now, and how many minutes a week?","How are services reviewed from year to year?","Where can I read the Gifted and Talented section of the district's most recent Local ESSA Consolidated Strategic Plan?"],"s":["What GT services do I get right now, and how much time each week?","How will my services be reviewed from year to year?","Where can I read the GT section of the district's newest Local ESSA Consolidated Strategic Plan?"]},"notid":{"p":["When was my child last screened, and can I see the results in writing?","How do I make a parent referral, and what happens next?"],"s":["When was I last screened, and can I see my results?","How do I ask to be considered for GT, and what happens next?"]},"unsure":{"p":["Has my child ever been screened or identified as gifted and talented, and can I see any results in writing?","If my child was not identified, when is the next screening, and how do I make a parent referral?"],"s":["Have I ever been screened or identified as gifted and talented?","If not, when is the next screening, and how can I ask to be considered?"]},"nonpublic":{"p":["My child is not enrolled in one of the district's public schools. Can my child be screened for GT services, who runs that process, and what is the deadline?","If my child attends a charter school, does the charter school or the district handle GT identification and services?"],"s":["I don't go to one of the district's public schools. Can I still be screened, and who do I ask?","If I go to a charter school, who handles GT: my school or the district?"]},"transfer":{"p":["My child was identified as GT in another district or state. Will that identification carry over, and which records do you need?","Who can review my child's records, so services can start without a gap?"],"s":["I was identified as GT somewhere else. Will that count here, and what records are needed?","Who can look at my records, so I don't lose time?"]},"transition":{"p":["What screening or placement decisions happen when my child moves to the next school level, and what is the deadline?"],"s":["What happens with screening or class placement when I move up to the next school, and when is the deadline?"]},"missed":{"p":["Where is the written identification policy, and how do I appeal a decision?"],"s":["Where is the written identification policy, and how do I ask for a second look?"]},"bored":{"p":["Could curriculum compacting be used, so my child isn't repeating material they already know?"],"s":["Could I skip work I already know and get harder work instead?"]},"subject":{"p":["Is subject acceleration available, and what evidence do you need to consider it?"],"s":["Can I move ahead in one subject, and what would I need to show?"]},"math":{"p":["Is math acceleration available, and what evidence do you need to consider it?"],"s":["Can I move ahead in math, and what would I need to show?"]},"ela":{"p":["Are there advanced reading and writing options, and how do students qualify?"],"s":["Are there advanced reading and writing classes, and how do I qualify?"]},"science":{"p":["Are there advanced science, engineering, or research options, and how do students qualify?"],"s":["Are there advanced science, engineering, or research options, and how do I qualify?"]},"arts":{"p":["Does the district offer gifted programming in visual or performing arts, and how are students identified for it?"],"s":["Is there gifted programming in visual or performing arts, and how do I get considered?"]},"leadership":{"p":["Does the district recognize leadership or creative talent, and how would my child be considered?"],"s":["Does the district recognize leadership or creative talent, and how would I be considered?"]},"mismatch":{"p":["What other services on the district's list could fit my child better?"],"s":["What other services on the district's list could fit me better?"]},"twoe":{"p":["Can GT services be written into my child's IEP or 504 plan?","Who coordinates between special education and GT staff?"],"s":["Can my GT services be written into my IEP or 504 plan?","Who works with both my special education and GT teachers?"]},"fulltime":{"p":["Does the district offer a GT center, magnet, or other selective program at this grade? If not, what is the most intensive service available?"],"s":["Is there a GT center, magnet, or selective program for my grade? If not, what is the most challenging option?"]}};
+const STEPS={
+ notid:{p:"Ask the school for your child's screening results in writing.",s:"Ask your teacher or counselor for your screening results."},
+ unsure:{p:"Ask the school whether your child has ever been screened or identified as GT, and ask for the answer in writing.",s:"Ask your teacher or counselor whether you were ever screened or identified for GT."},
+ missed:{p:"Request the written identification policy and appeals process.",s:"Ask for the written identification policy and how to ask for a second look."},
+ examples:{p:"Write down two or three specific examples of what you are seeing at home and in school work.",s:"Write down two or three examples of work that felt too easy and things you would like to learn."},
+ meeting:{p:"Request a meeting with the classroom teacher and the school's GT contact.",s:"Ask a parent or guardian to help you set up a meeting with your teacher and the school's GT contact."},
+ letter:{p:"Use the letter template below to put your request in writing.",s:"Ask a parent or guardian to use the letter template below to put a request in writing."},
+ twoe:{p:"Bring your child's IEP or 504 team into the conversation.",s:"Ask your IEP or 504 team to join the conversation."},
+ nonpublic:{p:"Contact the district GT coordinator first, since screening for students outside a district public school may run through the district office.",
+   s:"Ask a parent or guardian to contact the district GT coordinator first, since screening for students outside a district public school may run through the district office."},
+ transfer:{p:"Gather records from the previous school, such as identification letters and test results, before you meet.",s:"Ask a parent or guardian to gather records from your last school, such as identification letters and test results."},
+ appeal:{p:"If you disagree with a decision, see the appeals details above, then use the letter template below.",s:"If you disagree with a decision, ask a parent or guardian to read the appeals details above and use the letter template below."},
+ essa:{p:"Ask for the GT section of the district's Local ESSA Consolidated Strategic Plan to see its identification process, services, and goals.",s:"Ask for the GT section of the district's Local ESSA Consolidated Strategic Plan to see its identification process, services, and goals."},
+ language:{p:"If English is not your first language, ask for an interpreter or translated documents for any meeting or letter.",s:"If English is not your first language, ask for an interpreter or translated documents for any meeting or letter."},
+ final:{p:"If the school can't help, contact the district GT coordinator listed below.",s:"If the school can't help, ask a parent or guardian to contact the district GT coordinator listed below."}
+};
+const STRENGTH_LABEL={math:"Math",ela:"Reading and writing",science:"Science and engineering",arts:"Visual or performing arts",leadership:"Leadership or creative thinking"};
+const STRENGTH_RE={math:/math|algebra|geometry|calculus|mentoring mathematical|project m\d/i,
+  ela:/\bela\b|english|reading|literature|literary|writing|william and mary|novel|great books/i,
+  science:/science|stem|engineering|research|mesa|lab\b/i,
+  arts:/\barts?\b|music|band\b|choir|jazz|drama|theat|creative|performing|visual|imagination/i,
+  leadership:/leader|debate|service|creative/i};
+const TWOE_RE=/twice|2e\b|GT\/LD|\bIEP\b|\b504\b|special education|learning disab/i;
+
+const $=id=>document.getElementById(id);
+/* ---------- the one place HTML is written ----------
+   Every write of markup goes through setHTML (or el, which calls it). setHTML parses the markup in an inert
+   template and keeps only the tags, attributes, and link types this page really uses, so a builder that forgets
+   esc() still cannot add a script, image, form, style, or non https/mailto/tel link. build.py and the tests fail
+   if any other code assigns innerHTML. Use H`...` to build markup: it escapes every value unless the value is
+   itself H output or raw(). Anything the sanitizer removes is reported through warn(). */
+class Safe{constructor(s){this.s=String(s)}toString(){return this.s}}
+function raw(s){return new Safe(s)}
+function H(strs,...vals){let o=strs[0];vals.forEach((v,i)=>{o+=(v instanceof Safe?v.s:Array.isArray(v)?v.map(x=>x instanceof Safe?x.s:esc(x)).join(""):esc(v))+strs[i+1];});return new Safe(o);}
+const ALLOWED_HTML={A:["href","rel","target","referrerpolicy","title"],B:[],DD:[],DIV:["class"],DL:["class"],DT:[],H4:[],LI:[],P:["class"],SPAN:["class"]};
+const ALLOWED_PROTOCOLS=["https:","mailto:","tel:"];
+function setHTML(node,html){
+  /*SINK-START*/
+  const t=document.createElement("template"); t.innerHTML=String(html==null?"":html);
+  /*SINK-END*/
+  const bad=[];
+  [...t.content.querySelectorAll("*")].forEach(n=>{
+    const allow=ALLOWED_HTML[n.tagName];
+    if(!allow){bad.push("<"+n.tagName.toLowerCase()+">");n.replaceWith(document.createTextNode(n.textContent));return;}
+    [...n.attributes].forEach(at=>{if(!allow.includes(at.name)){bad.push(n.tagName.toLowerCase()+" "+at.name);n.removeAttribute(at.name);}});
+    if(n.tagName==="A"&&n.hasAttribute("href")){
+      const h=n.getAttribute("href").trim(); let ok=false; try{ok=ALLOWED_PROTOCOLS.includes(new URL(h,"https://x.invalid/").protocol)&&/^(https:|mailto:|tel:)/i.test(h);}catch(e){}
+      if(!ok){bad.push("link "+h.slice(0,30));n.removeAttribute("href");}
+      if(n.getAttribute("target")==="_blank"){n.setAttribute("rel","noopener noreferrer");n.setAttribute("referrerpolicy","no-referrer");n.setAttribute("aria-describedby","desc-newtab");}
+    }
+  });
+  if(bad.length) warn("blocked markup: "+bad.slice(0,5).join(", "));
+  node.replaceChildren(t.content);
+  return node;
+}
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)setHTML(e,html);return e}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function tr(s){
+  if(isLocal()){
+    /* a student sees the student wording of a sentence when the language has it, and the family wording when it does not */
+    if(APP.aud==="student"&&own(STU,s)){const d=dictOf(APP.lang),t=STU[s];if(d&&own(d,t))return d[t];}
+    return trIn(APP.lang,s);
+  }if(APP.aud==="student"&&own(STU,s))return STU[s];return s;}
+function trf(s,vars){let o=tr(s);if(typeof o!=="string")o=String(o==null?"":o);Object.keys(vars||{}).forEach(k=>{o=o.split("{"+k+"}").join(String(vars[k]==null?"":vars[k]));});return o;}
+
+/* ---------- contact linking: one pass over the raw text ---------- */
+const EMAIL_RE="[A-Za-z0-9._%+&'-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}";
+const PHONE_RE="(?<![\\w@.+-])(?:\\+\\d{1,3}(?:[\\s.-]{0,2}\\d{1,4}){2,5}|(?:1[\\s.-]{1,2})?(?:\\(\\d{3}\\)\\s?|\\d{3}[\\s.-]{0,2})?\\d{3}[\\s.-]{0,2}\\d{4})(?![\\w-])";
+const EXT_RE="(?:[\\s,;]*(?:ext\\.?|extension|x)\\s*:?\\s*(?<ext>\\d{1,6})(?!\\w))?";
+const CONTACT_RE=new RegExp("(?<email>"+EMAIL_RE+")|(?<phone>"+PHONE_RE+")"+EXT_RE,"gi");
+const NON_VOICE_LABEL=/\b(fax|case|grant|award|policy|id)\b/i;
+function telHref(phone,ext){
+  const digits=phone.replace(/\D/g,"");
+  let n;
+  if(phone.trim().startsWith("+")) n="+"+digits;
+  else if(digits.length===10) n="+1"+digits;
+  else if(digits.length===11&&digits[0]==="1") n="+"+digits;
+  else n=digits;
+  return "tel:"+n+(ext?","+ext:"");
+}
+function linkifyContact(label,value){
+  if(typeof value!=="string") return "";
+  const text=value.replace(/[\s\u00a0]+/g," ").trim();
+  if(!text) return "";
+  const phonesOK=!NON_VOICE_LABEL.test(String(label==null?"":label));
+  let out="",last=0,m;
+  CONTACT_RE.lastIndex=0;
+  while((m=CONTACT_RE.exec(text))!==null){
+    if(m[0]===""){CONTACT_RE.lastIndex++;continue;}
+    out+=esc(text.slice(last,m.index));
+    const g=m.groups;
+    if(g.email){
+      out+='<a href="mailto:'+esc(g.email)+'">'+esc(m[0])+'</a>';
+    }else if(phonesOK){
+      const note=g.ext?' title="Dials the main line, then the extension after a short pause"':'';
+      out+='<a href="'+esc(telHref(g.phone,g.ext))+'"'+note+'>'+esc(m[0])+'</a>';
+    }else{
+      out+=esc(m[0]);
+    }
+    last=m.index+m[0].length;
+  }
+  return out+esc(text.slice(last));
+}
+function contactPlain(v){
+  if(Array.isArray(v)) return v.map(contactPlain).filter(Boolean).join("; ");
+  if(v&&typeof v==="object") return [v.name,v.role,v.phone,v.email].filter(Boolean).join(", ");
+  return typeof v==="string"?v.replace(/\s+/g," ").trim():"";
+}
+function contactHTML(label,v,labelEn){   /* labelEn: the English label, when label is translated */
+  if(Array.isArray(v)) return v.map(x=>contactHTML(label,x,labelEn)).join("");
+  if(v&&typeof v==="object"){
+    const parts=[];
+    if(v.name) parts.push('<span class="line"><b>'+esc(v.name)+'</b></span>');
+    if(v.role&&String(v.role).trim().toLowerCase()!==String(label==null?"":label).trim().toLowerCase()) parts.push('<span class="role">'+esc(v.role)+'</span>');
+    if(v.phone) parts.push('<span class="line">'+linkifyContact("Phone",v.phone)+'</span>');
+    if(v.email) parts.push('<span class="line">'+linkifyContact("Email",v.email)+'</span>');
+    return parts.length?'<span class="person">'+parts.join("")+'</span>':"";
+  }
+  if(isAddress(v)) return addressHTML(v);
+  if(typeof v==="string"){const nr=nameRoleHTML(v);if(nr) return nr;}   /* "Name, Job title": name in bold, title under it, like every structured contact */
+  return linkifyContact(labelEn||label,v);
+}
+function isAddress(v){return typeof v==="string"&&/\bMD \d{5}\b/.test(v)&&!v.includes("@");}
+function addressHTML(v){return '<span class="ltr">'+esc(v)+"</span>";}   /* an English address keeps its order inside right to left text */
+const ONE_NAME="(?:[A-Z][A-Za-z.'’-]*)(?:\\s+(?:(?:de|la|van|von|der|del|di|le|st\\.?)|[A-Z][A-Za-z.'’-]*)){1,4}";
+const PERSON_NAME=new RegExp("^"+ONE_NAME+"(?:\\s+and\\s+"+ONE_NAME+")?$");   /* one person, or two joined by "and" */
+function nameRoleHTML(v){   /* a plain "Name, Job title" string, shown the same way as a structured contact */
+  if(typeof v!=="string"||v.includes("@")||/\d[\d\s().-]{5,}\d/.test(v)) return "";   /* not an address or a phone number (a digit inside a job title such as "K-8" is fine) */
+  const m=/^([^,]{3,60}),\s+(.+)$/.exec(v.trim());
+  if(!m||m[1].trim().split(/\s+/).length>10||!PERSON_NAME.test(m[1].trim())) return "";   /* only something that reads as a person's name, so ordinary sentences with a comma stay plain */
+  return '<span class="person"><span class="line"><b>'+esc(m[1].trim())+'</b></span><span class="role">'+esc(m[2])+"</span></span>";
+}
+function coordName(d){
+  const c=d.contact[0]; if(!c) return "";
+  const v=c[1];
+  if(v&&typeof v==="object"&&!Array.isArray(v)) return v.name||"";
+  return contactPlain(v).split(",")[0];
+}
+
+const LV={E:"Elementary",M:"Middle",H:"High",R:"PreK only",X:"Grades 6 to 12",Y:"Grades 8 to 12",W:"Kindergarten to 12",K:"PreK to 8",O:"Other",F:"Grades 4 to 8",G:"Grades 5 to 8",P:"PreK to 6",Q:"Kindergarten to 8",S:"Grades 3 to 8",T:"Grades 1 to 8",U:"Grades 1 to 12",V:"PreK to 12"};
+const SM={d:null,l:null,n:-1,q:null,r:null};   /* the last school match: one render asks the same question several times */
+const COLL=new Intl.Collator();   /* one shared collator: same ordering as localeCompare, without rebuilding it on every comparison */
+function normSchool(n){return String(n).toLowerCase().replace(/&/g,"and").replace(/\b(school|the)\b/g,"").replace(/[^a-z0-9]/g,"");}
+function mergeSchools(key,d){
+  if(!own(SCHOOLS,key)) return; const src=SCHOOLS[key];
+  const list=Array.isArray(d.schools)?d.schools:[]; const idx={};
+  list.forEach(x=>{if(x&&typeof x.name==="string")idx[normSchool(x.name)]=x;});
+  (Array.isArray(src.l)?src.l:[]).forEach(row=>{if(!Array.isArray(row)||typeof row[0]!=="string"){warn(key+": bad school list row");return;}const [n,c]=row;const k=normSchool(n),ex=idx[k];if(ex){if(!ex.level)ex.level=LV[c];}else{const o={name:n,level:LV[c]};list.push(o);idx[k]=o;}});
+  list.sort((a,b)=>COLL.compare(String(a.name),String(b.name)));
+  SM.d=null; d.schools=list; d.schoolsSrc=src.s; d.reportCard=src.r; d.schoolsIncomplete=!!src.inc;
+}
+
+/* ---------- data validation: bad entries are repaired and reported, never fatal ---------- */
+const DATA_WARNINGS=[];
+function warn(m){DATA_WARNINGS.push(m);try{console.warn("GT data: "+m)}catch(e){}}
+function isStr(x){return typeof x==="string"&&x.trim()!=="";}
+function isMonthDay(x){
+  if(typeof x!=="string"||!/^\d{2}-\d{2}$/.test(x)) return false;
+  const [m,dd]=x.split("-").map(Number), t=new Date(2000,m-1,dd);   /* 2000 is a leap year, so 02-29 is allowed */
+  return t.getMonth()===m-1&&t.getDate()===dd;
+}
+/* validateData() checks the data in three steps: the sources, then each school system's required fields, then its optional parts. A bad optional part is dropped with a warning; a school system that cannot be read at all is left out. */
+function validateSources(){
+  Object.keys(SOURCES).forEach(id=>{const c=SOURCES[id];if(!(c&&isStr(c.name)&&safeUrl(c.url)&&/^\d{4}-\d{2}-\d{2}$/.test(String(c.date))&&!isNaN(Date.parse(c.date)))){warn("source "+id+": needs a name, an https url, and a date as YYYY-MM-DD");delete SOURCES[id];}});
+}
+function validateCore(key,d){   /* returns false when the entry had to be dropped */
+  if(!d||typeof d!=="object"){warn(key+": entry is not an object");delete D[key];return false;}
+  /* screening is stored as a list of sentences (one translation each). The page reads it as one text, and keeps the list in screeningS for the language lookup. */
+  if(Array.isArray(d.screening)&&d.screening.length&&d.screening.every(isStr)){d.screeningS=d.screening.slice();d.screening=d.screeningS.join(" ");}
+  if(typeof d.name!=="string"||!d.name.trim()){warn(key+": missing name");d.name=key;}
+  if(typeof d.short!=="string"||!d.short.trim()){warn(key+": missing short name");d.short=d.name;}
+  ["screening","fulltime"].forEach(f=>{if(!isStr(d[f])){warn(key+": missing "+f);d[f]=NOTLISTED;}});
+  if(!own(LEVEL,d.level)){warn(key+": unknown level "+d.level);d.level="limited";}
+  if(!Array.isArray(d.contact)){warn(key+": contact is not a list");d.contact=[];}
+  d.contact=d.contact.filter(c=>{const ok=Array.isArray(c)&&c.length>=2&&typeof c[0]==="string";if(!ok)warn(key+": bad contact row");return ok;});
+  if(!d.grades||typeof d.grades!=="object"){warn(key+": missing grades");d.grades={};}
+  Object.keys(d.grades).forEach(b=>{
+    if(!BANDS.includes(b)||!Array.isArray(d.grades[b])){warn(key+": bad grade band "+b);delete d.grades[b];return;}
+    d.grades[b]=d.grades[b].filter(it=>{const ok=Array.isArray(it)&&(it[0]==="yes"||it[0]==="ask")&&typeof it[1]==="string"&&it[1];if(!ok)warn(key+": bad service row in "+b);return ok;}).map(it=>[it[0],it[1],typeof it[2]==="string"?it[2]:""]);
+  });
+  ["url","essa","docUrl"].forEach(f=>{if(d[f]!=null&&!safeUrl(d[f])){warn(key+": "+f+" must be a valid https:// link");delete d[f];}});
+  if(d.essaPage!=null&&!(Number.isInteger(d.essaPage)&&d.essaPage>0)){warn(key+": essaPage must be a whole number");delete d.essaPage;}
+  if(!Array.isArray(d.dates)) d.dates=[];
+  d.dates=d.dates.filter(x=>{const ok=x&&typeof x.label==="string"&&(x.start||x.end)&&(!x.start||!isNaN(Date.parse(x.start)))&&(!x.end||!isNaN(Date.parse(x.end)));if(!ok)warn(key+": bad date entry");return ok;});
+  if(d.fullTimeStatus!=null&&!["yes","selective","no"].includes(d.fullTimeStatus)){warn(key+": fullTimeStatus must be yes, selective, or no");d.fullTimeStatus="no";}
+  if(!d.fullTimeStatus) d.fullTimeStatus="no";
+  return true;
+}
+function validateExtras(key,d){
+  if(d.ftd!=null){
+    if(typeof d.ftd!=="object"||Array.isArray(d.ftd)){warn(key+": ftd must be an object");delete d.ftd;}
+    else ["who","where","how","transport"].forEach(f=>{if(d.ftd[f]!=null&&typeof d.ftd[f]!=="string"){warn(key+": ftd."+f+" must be text");delete d.ftd[f];}});
+  }
+  if(d.appeal!=null){
+    const a=d.appeal;
+    if(typeof a!=="object"||Array.isArray(a)){warn(key+": appeal must be an object");delete d.appeal;}
+    else{
+      if(a.days!=null&&!(Number.isInteger(a.days)&&a.days>0&&a.days<=3650)){warn(key+": appeal.days must be a whole number of days, 1 to 3650");delete a.days;}
+      if(a.recurring!=null&&!(Array.isArray(a.recurring)&&a.recurring.every(isMonthDay))){warn(key+": appeal.recurring must be real MM-DD dates");delete a.recurring;}
+      ["to","how","from","unit","include","next"].forEach(f=>{if(a[f]!=null&&typeof a[f]!=="string"){warn(key+": appeal."+f+" must be text");delete a[f];}});
+      if(a.days&&!a.unit) a.unit="days";
+    }
+  }
+  if(d.scr!=null){
+    const s=d.scr;
+    if(!(s&&typeof s==="object"&&Array.isArray(s.g)&&s.g.every(n=>Number.isInteger(n)&&n>=0&&n<=12)&&isStr(s.t))){warn(key+": scr needs g (grades 0 to 12) and t");delete d.scr;}
+  }
+  if(d.contactSource!=null&&!own(SOURCES,d.contactSource)){warn(key+": contactSource names an unknown source");delete d.contactSource;}
+  mergeSchools(key,d);
+  if(d.schools!=null){
+    if(!Array.isArray(d.schools)){warn(key+": schools must be a list");delete d.schools;}
+    else d.schools=d.schools.filter(x=>{const ok=x&&isStr(x.name);if(!ok)warn(key+": bad school entry");if(ok&&x.url!=null&&!safeUrl(x.url)){warn(key+": school url must start with https://");delete x.url;}return ok;});
+  }
+  if(d.identified!=null){
+    const i=d.identified;
+    if(typeof i!=="object"||typeof i.pct!=="number"||!(i.pct>=0&&i.pct<=100)){warn(key+": identified needs a pct between 0 and 100");delete d.identified;}
+  }
+  ["twoe","el3e"].forEach(f=>{
+    if(d[f]==null) return;
+    const t=d[f];
+    if(!(t&&typeof t==="object"&&!Array.isArray(t)&&isStr(t.note))){warn(key+": "+f+" needs a note");delete d[f];}
+    else{
+      if(t.url!=null&&!safeUrl(t.url)){warn(key+": "+f+".url must be a valid https:// link");delete t.url;}
+      if(t.contact!=null&&!(isStr(t.contact)||(typeof t.contact==="object"&&(Array.isArray(t.contact)||isStr(t.contact.name))))){warn(key+": "+f+".contact must be text or a contact with a name");delete t.contact;}
+    }
+  });
+  ["srcDocs","nonpublic","transfer","essaNote","essaYear"].forEach(f=>{if(d[f]!=null&&typeof d[f]!=="string"){warn(key+": "+f+" must be text");delete d[f];}});
+  if(d.verified!=null&&!(d.verified&&isStr(d.verified.by)&&isStr(d.verified.date))){warn(key+": verified needs by and date");delete d.verified;}
+  if(d.msde!=null){   /* school year, superintendent and page from the MSDE school systems page */
+    const m=d.msde,ymdOk=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")&&!isNaN(Date.parse(v));
+    if(!(m&&typeof m==="object"&&!Array.isArray(m)&&safeUrl(m.page)&&ymdOk(m.first)&&ymdOk(m.last))){warn(key+": msde needs page, first and last");delete d.msde;}
+    else{if(m.supt!=null&&!(m.supt&&typeof m.supt==="object"&&isStr(m.supt.name))){warn(key+": msde.supt needs a name");delete m.supt;}
+      ["addr","checked"].forEach(f=>{if(m[f]!=null&&typeof m[f]!=="string"){warn(key+": msde."+f+" must be text");delete m[f];}});}
+  }
+  if(!d.checked) d.checked=DATA_CHECKED;
+}
+function validateData(){
+  validateSources();
+  Object.keys(D).forEach(key=>{try{
+    const d=D[key];
+    if(validateCore(key,d)) validateExtras(key,d);
+  }catch(e){warn(key+": could not be read ("+(e&&e.message)+"), so it was left out");delete D[key];}});
+}
+validateData();
+
+/* ---------- district details in the chosen language ----------
+   D_EN keeps the English records. For another language, every translatable string in a record is looked up in that
+   language's dictionary (the English text is the key) and left in English when there is no entry. Names, links, emails,
+   phone numbers and dates in the data are never looked up. Letters and the printed summary always read D_EN. */
+const LOC_SKIP=new Set(["fullTimeStatus","page","first","last","addr","screening","url","docUrl","essa","email","phone","name","short","level","start","end","g","unit","es","essaYear","id","contactSource","kind"]);
+const EMAIL_ONE=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const EMAIL_ANY=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MONTH_YEAR=new RegExp("\\b("+MONTHS_EN.join("|")+") (\\d{4})\\b","g");
+function monthYearText(m,y){if(APP.lang==="en")return m+" "+y;try{if(!Intl.DateTimeFormat.supportedLocalesOf(langInfo(APP.lang)[3]).length)return tr(m+" "+y);return new Date(Date.UTC(+y,MONTHS_EN.indexOf(m),1)).toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",timeZone:"UTC"});}catch(e){return m+" "+y;}}
+function locNote(s,look){
+  const whole=look(s); if(whole!=null) return whole;
+  return s.split(/(?<=[.!?])(\s+)(?=[A-Z])/).map(part=>{
+    if(/^\s+$/.test(part)) return part;
+    const em=[],md=[];
+    const n=part.replace(EMAIL_ANY,m=>{em.push(m);return "{email}";}).replace(MONTH_YEAR,(m,mo,y)=>{md.push([mo,y]);return "{date}";});
+    let out=look(n);
+    if(out==null){const m=n.match(/^([^:]{2,70}): ([\s\S]+)$/);if(m){const lab=look(m[1]);if(lab!=null)out=lab+": "+m[2];}}
+    if(out==null) out=n;
+    return out.replace(/\{email\}/g,()=>em.shift()||"").replace(/\{date\}/g,()=>{const d=md.shift();return d?monthYearText(d[0],d[1]):"";});
+  }).join("");
+}
+function locVal(v,key,look){
+  if(typeof v==="string"){
+    if(v==="yes"||v==="ask"||LOC_SKIP.has(key)||!/[A-Za-z]{2}/.test(v)||/^(?:https?:|mailto:|tel:)/.test(v)||EMAIL_ONE.test(v)||/^[\d\s().+\-]+(?:\s*(?:ext|x)\.?\s*\d+)?$/i.test(v)) return v;
+    if(key==="note") return locNote(v,look);
+    const my=v.match(new RegExp("^("+MONTHS_EN.join("|")+") (\\d{4})$"));
+    if(my) return monthYearText(my[1],my[2]);
+    const r=look(v); return r==null?v:r;
+  }
+  if(Array.isArray(v)) return v.map(x=>locVal(x,key,look));
+  if(v&&typeof v==="object"){const o={};for(const k in v)o[k]=locVal(v[k],k,look);return o;}
+  return v;
+}
+function locDistrict(d,look,sep){
+  const o=locVal(d,"",look); o.en=d; o.sep=sep==null?" ":sep;
+  if(o&&Array.isArray(o.screeningS)) o.screening=o.screeningS.join(sep==null?" ":sep);   /* the sentences were translated one by one; Chinese runs them together without spaces */
+  return o;
+}
+/* Code that has to read the wording of a record (grades, subjects, labels) reads the English one. The translation is only for showing. */
+function enOf(d){return d.en||d;}
+function inEnglish(f){const l=APP.lang;APP.lang="en";try{return f();}finally{APP.lang=l;}}
+let D_EN=null;const D_LOC={};
+function applyDistrictLanguage(l){
+  if(!D_EN){D_EN={};Object.keys(D).forEach(k=>{D_EN[k]=D[k];});}
+  if(l==="en"){Object.keys(D_EN).forEach(k=>{D[k]=D_EN[k];});return;}
+  const dct=dictOf(l);const look=s=>dct&&own(dct,s)?dct[s]:undefined;
+  if(!D_LOC[l]){D_LOC[l]={};Object.keys(D_EN).forEach(k=>{D_LOC[l][k]=locDistrict(D_EN[k],look,l==="zh"?"":" ");});}
+  Object.keys(D_EN).forEach(k=>{D[k]=D_LOC[l][k];});
+}
+const scrText=d=>d.scr?d.scr.t:"";
+
+/* ---------- helpers ---------- */
+function offers(d,g){const own=d.grades[g];return (own&&own.length)?{items:own,generic:false}:{items:GEN[g],generic:true};}
+function splitSentences(t){return String(t).split(/(?<=[.!?])\s+(?=[A-Z(])/).filter(Boolean);}
+function gradesIn(sentence){
+  let s=sentence.replace(/\b(to|through)\s+grade\s+(\d+)/gi,"to $2");
+  const set=new Set();
+  const upTo12=n=>{for(let i=n;i<=12;i++)set.add(i);};
+  const pk=s.match(/pre-?k\s+to\s+(\d+)/i);
+  if(pk){for(let i=0;i<=+pk[1];i++)set.add(i);}
+  else if(/pre-?k|kindergart/i.test(s)){set.add(0);}
+  s=s.replace(/\bafter\s+grade\s+(\d+)/gi,(m,n)=>{upTo12(+n+1);return "";});
+  s=s.replace(/\b(?:begins?|starting|starts?|from)\s+(?:in\s+)?(?:late\s+)?grade\s+(\d+)(?!\s*(?:to|through)\b)/gi,(m,n)=>{upTo12(+n);return "";});
+  const re=/\bgrades?\s+((?:(?:\d{1,2}|K)\b(?:\s*(?:,?\s*(?:and|or)|,|to|through)\s*)?)+)/gi;
+  let m;
+  while((m=re.exec(s))){
+    const toks=m[1].match(/\d{1,2}|K|\bto\b|\bthrough\b/gi)||[];
+    let prev=null,range=false;
+    toks.forEach(t=>{
+      if(/^(to|through)$/i.test(t)){range=true;return;}
+      const n=/^k$/i.test(t)?0:+t;
+      if(range&&prev!=null){for(let i=Math.min(prev,n);i<=Math.max(prev,n);i++)set.add(i);}else set.add(n);
+      prev=n;range=false;
+    });
+  }
+  return set;
+}
+function screeningParts(text,g){
+  const band=new Set(typeof g==="number"?[g]:BAND_GRADES[g]);
+  const rel=[],oth=[];
+  splitSentences(text).forEach(s=>{const gs=gradesIn(s);if(!gs.size||[...gs].some(n=>band.has(n)))rel.push(s);else oth.push(s);});
+  return {rel:rel.join(" "),oth:oth.join(" "),relList:rel,othList:oth};
+}
+const CONTINUES=/^(Also|This|These|Those|They|It|Its|Their|Such|Both|Schools must also)\b/;
+/* The screening text of a record, sorted by grade. A translated record is sorted and joined by its English sentences. */
+function screenFor(d,g){
+  const en=enOf(d),e=en.screeningS,t=d.screeningS;
+  if(en===d||!e||!t||e.length!==t.length) return screeningParts(d.screening,g);
+  const rel=[],oth=[],relList=[];
+  e.forEach((x,i)=>{
+    if(!screeningParts(x,g).rel){oth.push(t[i]);return;}
+    if(relList.length&&CONTINUES.test(x))relList[relList.length-1]+=d.sep+t[i];else relList.push(t[i]);
+    rel.push(t[i]);
+  });
+  return {rel:rel.join(d.sep),oth:oth.join(d.sep),relList};
+}
+/* Sentences that only continue the one before them stay attached to it, so each bullet is one whole point. */
+function bulletSentences(list){
+  const out=[];
+  list.forEach(x=>{if(out.length&&CONTINUES.test(x))out[out.length-1]+=" "+x;else out.push(x);});
+  return out;
+}
+function screenBullets(list){
+  const ul=document.createElement("ul");ul.className="sl";
+  bulletSentences(list).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li);});
+  return ul;
+}
+function appealsGap(d){return !d.appeal;}   /* no appeal steps in the record: none was found on the pages reviewed */
+function fmtDate(dt){return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
+function dateEntry(x,now){const e=dateWords(x,now);return [e[0],e[1].replace(/\.\.(?=\s|$)/g,".")];}   /* one period after "1 p.m." */
+function dateWords(x,now){
+  const s=x.start?new Date(x.start):null,e=x.end?new Date(x.end):null;
+  const sT=x.startText||x.start,eT=x.endText||x.end;
+  if(e&&now>e) return ["Closed",trf("{label}: closed {when}. Check the district page for the next cycle.",{label:x.label,when:eT})];
+  if(s&&now<s) return ["Upcoming",trf("{label}: opens {start}{end}.",{label:x.label,start:sT,end:e?trf(" and closes {end}",{end:eT}):""})];
+  return ["Open now",trf("{label}: open now{end}.",{label:x.label,end:e?trf(", closes {end}",{end:eT}):""})];
+}
+function daysBetween(a,b){return Math.round((b-a)/86400000);}
+function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function leftText(dt,now){
+  const n=daysBetween(startOfDay(now),startOfDay(dt));
+  if(n>0) return trf("{n} days left.",{n});
+  if(n===0) return tr("That is today.");
+  return trf("That was {n} days ago. Ask right away whether the district will still accept an appeal.",{n:-n});
+}
+function appealDeadline(a,dateStr,now){
+  const today=startOfDay(now);
+  if(a.recurring&&a.recurring.length){
+    const y=today.getFullYear(),all=[];
+    [y,y+1].forEach(yy=>a.recurring.forEach(md=>{const [m,dd]=md.split("-").map(Number);all.push(new Date(yy,m-1,dd));}));
+    all.sort((p,q)=>p-q);
+    const next=all.find(x=>x>=today)||all[all.length-1];
+    const n=daysBetween(today,next);
+    const list=a.recurring.map(md=>{const [m,dd]=md.split("-").map(Number);return fmtDate(new Date(2000,m-1,dd)).replace(/,?\s*2000/,"");}).join(", ");
+    return {date:next,text:trf("Next filing date: {date} ({left}). Dates each year: {list}.",{date:fmtDate(next),left:n===0?tr("today"):trf("in {n} days",{n}),list})};
+  }
+  if(a.days){
+    const valid=/^\d{4}-\d{2}-\d{2}$/.test(dateStr||"")&&!isNaN(Date.parse(dateStr));
+    if(valid){
+      const dt=new Date(dateStr+"T00:00:00"); dt.setDate(dt.getDate()+a.days);
+      return {date:dt,text:trf("{date} ({n} {unit} from {from}). {left}",{date:fmtDate(dt),n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision"),left:leftText(dt,now)})};
+    }
+    return {date:null,text:trf("{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")})};
+  }
+  return {date:null,text:tr("No deadline is published. Ask for it in writing.")};
+}
+function svcRow(tagClass,tagText,bodyHtml){const r=el("div","svc");r.append(el("span","tag "+tagClass,esc(tagText)));r.append(el("div","",bodyHtml));return r;}
+function kv(pairs){return '<dl class="kv">'+pairs.filter(p=>p[1]).map(p=>'<dt>'+esc(tr(p[0]))+'</dt><dd>'+esc(p[1])+'</dd>').join("")+'</dl>';}
+function state(){
+  const raw=(document.querySelector('input[name="status"]:checked')||{}).value||"no";
+  const s=raw==="other"?"no":raw;
+  const gr=$("grade").value||"4",gn=gradeNum(gr),g=bandOf(gn);
+  let c=[...document.querySelectorAll('.checks input:checked')].filter(i=>!i.disabled).map(i=>i.value);
+  if(raw==="other") c.push("transfer");
+  if(s==="yes") c=c.filter(x=>x!=="missed");
+  if(g==="912") c=c.filter(x=>x!=="transition");
+  let cmp=$("compare").value; if(cmp===$("district").value||!own(D,cmp)) cmp="";
+  return {d:$("district").value,cmp,gr,gn,g,s,c,school:($("school").value||"").trim().slice(0,MAXLEN.school),appealDate:$("appeal-date").value||""};
+}
+function stepText(k){if(!own(STEPS,k))return "";return tr(STEPS[k][studentMode()?"s":"p"]);}
+function qList(k){const g=own(Q,k)?Q[k]:{p:[],s:[]};return (studentMode()?g.s:g.p).map(tr);}
+function build(st){
+  const d=D[st.d];
+  const qs=[...qList("base")];
+  if(st.s==="unsure") qs.push(...qList("unsure")); else if(st.s!=="yes") qs.push(...qList("notid"));
+  st.c.forEach(k=>{ if(own(Q,k)) qs.push(...qList(k)); });
+  const steps=[];
+  if(st.s==="unsure") steps.push(stepText("unsure")); else if(st.s!=="yes") steps.push(stepText("notid"));
+  if(st.c.includes("missed")) steps.push(stepText("missed"));
+  steps.push(stepText("examples"));
+  steps.push(stepText("meeting"));
+  steps.push(stepText("letter"));
+  if(st.c.includes("twoe")) steps.push(stepText("twoe"));
+  if(st.c.includes("nonpublic")) steps.push(stepText("nonpublic"));
+  if(st.c.includes("transfer")) steps.push(stepText("transfer"));
+  if(st.c.includes("missed")||st.appealDate) steps.push(stepText("appeal"));
+  steps.push(stepText("essa"));
+  steps.push(stepText("language"));
+  steps.push(stepText("final"));
+  return {d,qs:[...new Set(qs)],steps};
+}
+function sourceLine(d){
+  let h=safeUrl(d.url)?tr("Source: ")+extLink(safeUrl(d.url),esc(trf("{d} GT page",{d:d.short}))):esc(tr("No public GT page found."));
+  if(safeUrl(d.docUrl)) h+=' · '+extLink(safeUrl(d.docUrl),esc(trf("{d} advanced learning family handbook",{d:d.short})));
+  if(d.essa){
+    const bits=[d.essaYear?trf("{y} plan",{y:d.essaYear}):tr("check the plan's year when you open it")];
+    if(d.essaPage) bits.push(trf("GT section starts at page {p}",{p:d.essaPage}));
+    h+=' · '+extLink(safeUrl(d.essa)+(d.essaPage?"#page="+d.essaPage:""),esc(trf("{d} ESSA Consolidated Strategic Plan",{d:d.short})))+' ('+esc(bits.join("; "))+')';
+  }else{
+    h+=' · '+esc(tr("ESSA Consolidated Strategic Plan: ")+(d.essaNote||tr("we could not find a public link."))+" "+tr("Ask the district for its GT section."));
+  }
+  if(d.srcDocs) h+=' · '+esc(trf("Also drawn from {docs}.",{docs:d.srcDocs}));
+  const cs=own(SOURCES,d.contactSource)?SOURCES[d.contactSource]:null;
+  if(cs){const ymd=String(cs.date).split("-").map(Number);h+=' · '+esc(tr("Coordinator contacts: "))+extLink(cs.url,esc(trf("{name}, checked {date}",{name:tr(cs.name),date:fmtDate(new Date(ymd[0],ymd[1]-1,ymd[2]))})));}
+  if(d.msde) h+=' · '+esc(tr("School year and superintendent: "))+extLink(safeUrl(d.msde.page),esc(trf("MSDE school systems page, checked {c}",{c:d.msde.checked||d.checked})));
+  h+=' · '+esc(trf("Details checked {c}.",{c:d.checked}));
+  if(d.verified) h+=' '+esc(trf("Confirmed by {b} on {dt}.",{b:d.verified.by,dt:d.verified.date}));
+  if(d.identified){
+    const i=d.identified;
+    h+=' '+esc(trf("Reported share identified: {pct} percent of {scope} ({year}).",{pct:i.pct,scope:i.scope||"students",year:i.year||"year not stated"}));
+    if(i.pct<10) h+=' '+esc(tr("Maryland's rule calls for universal screening to identify at least 10 percent of students in each school system."));
+  }
+  return h;
+}
+function ftLabel(d){return d.fullTimeStatus==="yes"?tr("GT center or magnet program"):d.fullTimeStatus==="selective"?tr("Selective"):tr("None listed");}
+function compareCol(d,g,gn){
+  /* One entry per row of the side by side grid, so the two systems line up row by row. */
+  const {items,generic}=offers(d,g);
+  const sp=screenFor(d,typeof gn==="number"?gn:g);
+  const c0=d.contact[0]?(Array.isArray(d.contact[0][1])?d.contact[0][1][0]:d.contact[0][1]):null;
+  const first=d.contact[0]?(nameRoleHTML(c0)||contactHTML(d.contact[0][0],d.contact[0][1])):"";
+  const svc=generic?"<p>"+esc(tr("Nothing published for this grade band"))+"</p>"
+    :items.map(([t,b])=>'<div class="ci"><span class="tag '+(t==="yes"?"yes":"ask")+'">'+esc(t==="yes"?tr("Offered"):tr("Ask about"))+"</span><b>"+esc(b)+"</b></div>").join("");
+  const scr=(d.scr?'<p class="scr-grades"><b>'+esc(tr("Grades screened:"))+"</b> "+esc(scrText(d))+"</p>":"")
+    +((sp.relList&&sp.relList.length)?'<div class="slot"></div>':"<p>"+esc(sp.rel||d.screening||tr("No screening details for this grade band were published."))+"</p>");
+  return [
+    ["Public info",'<span class="pill">'+esc(tr(LEVEL[d.level][1]))+"</span>"],
+    ["Services at this grade",svc],
+    ["Screening",scr],
+    ["Center, magnet, or selective","<p><b>"+esc(ftLabel(d))+"</b></p>"+(d.fulltime?"<p>"+esc(d.fulltime)+"</p>":"")],
+    ["Appeals process","<p>"+esc(appealsGap(d)?tr("Not found on the pages reviewed"):tr("Described"))+"</p>"],
+    ["GT contact","<p>"+(first||esc(tr("Not found")))+"</p>"]
+  ];
+}
+function compareHTML(d1,d2,g,gn){
+  const A=compareCol(d1,g,gn),B=compareCol(d2,g,gn);
+  let out='<div class="cmp-h"></div><h4>'+esc(d1.name)+'</h4><h4>'+esc(d2.name)+'</h4>';
+  A.forEach((row,i)=>{
+    out+='<div class="cmp-k">'+esc(tr(row[0]))+'</div>'
+      +'<div class="cmp-c"><span class="who">'+esc(d1.short||d1.name)+'</span>'+row[1]+'</div>'
+      +'<div class="cmp-c"><span class="who">'+esc(d2.short||d2.name)+'</span>'+B[i][1]+'</div>';
+  });
+  const box=document.createElement("div");setHTML(box,out);
+  const slots=box.querySelectorAll(".slot");let si=0;
+  [d1,d2].forEach(d=>{const sp=screenFor(d,typeof gn==="number"?gn:g);if(sp.relList&&sp.relList.length){const sl=slots[si++];if(sl)sl.replaceWith(screenBullets(sp.relList));}});
+  return box;
+}
+function matchList(items,re,en){return items.filter((x,i)=>{const y=en&&en[i]||x;return re.test(y[1]+" "+y[2]);}).map(([t,b])=>b);}   /* en: the same list in English */
+function reportCardLink(d){   /* the state's own school results: a link only, no ratings or scores */
+  const u=safeUrl(d.reportCard); if(!u) return "";
+  return extLink(u,esc(trf("{d} schools on the Maryland School Report Card",{d:d.short})))+" "+esc(tr("(overall school results, not GT services)"));
+}
+function schoolNote(d){
+  const rc=reportCardLink(d);
+  return '<p class="other-grades">'+esc(tr("School list: Maryland State Report Card and district pages, checked September 2026."))+(d.schoolsIncomplete?" "+esc(tr("This school list may be incomplete. Ask the school office if yours is missing.")):"")+'</p>'+(rc?'<p class="other-grades">'+rc+'</p>':"");
+}
+const LOCATORS={};   /* each school system's "find your school" tool comes from its data (locator:{url,kind}); no school system is named in this code */
+Object.keys(D).forEach(k=>{const l=D[k]&&D[k].locator;if(l===undefined)return;if(l&&typeof l==="object"&&safeUrl(l.url)&&["addr","page","list"].includes(l.kind))LOCATORS[k]=[l.url,l.kind];else{warn(k+": locator needs an https url and kind addr, page, or list");delete D[k].locator;}});
+function renderLocator(key){
+  const n=$("loc-note"); if(!n) return;
+  const L=own(LOCATORS,key)?LOCATORS[key]:null, d=own(D,key)?D[key]:null;
+  if(!d){n.textContent="";return;}
+  const rc=reportCardLink(d), rcLine=raw(rc?'<span class="loc-why">'+rc+'</span>':"");
+  if(!L){setHTML(n,H`${tr("This school system does not post an address lookup that we could find. Call the school system office to ask which school serves your address.")}${rcLine}`);return;}
+  const lab={addr:"Find your school by address",page:"Find your school on the school system's site",list:"Find your school by street name"}[L[1]];
+  if(!safeUrl(L[0])){n.textContent="";return;}
+  setHTML(n,H`<span class="loc-link">${raw(extLink(safeUrl(L[0]),esc(tr(lab))))} <span class="lvl">${domainOf(L[0])}</span><span class="sr-only"> ${tr("(opens the school system's website in a new tab)")}</span></span><span class="loc-why">${tr("A ZIP code cannot identify a school, because zones follow streets.")}</span>${rcLine}`);
+}
+/* A typed school name matches exactly, or by a part of the name when the text is at least 3 letters and only one school fits.
+   "More than one fits" is reported separately so the family is asked to pick, instead of being shown the wrong school's contact. */
+function schoolMatch(d,st){
+  if(!st.school) return {hit:null,many:false};
+  const q=st.school.toLowerCase().trim(), list=d.schools||[];
+  if(SM.d===d&&SM.l===list&&SM.n===list.length&&SM.q===q) return SM.r;
+  let r;
+  const exact=list.find(x=>x.name.toLowerCase()===q);
+  if(exact) r={hit:exact,many:false};
+  else if(q.length<3) r={hit:null,many:false};
+  else{
+    const part=list.filter(x=>{const n=x.name.toLowerCase();return n.includes(q)||q.includes(n);});
+    r=part.length===1?{hit:part[0],many:false}:{hit:null,many:part.length>1};
+  }
+  SM.d=d;SM.l=list;SM.n=list.length;SM.q=q;SM.r=r;
+  return r;
+}
+function schoolHit(d,st){return schoolMatch(d,st).hit;}
+function staffLink(hit){return safeUrl(hit.url)?"<p>"+extLink(safeUrl(hit.url),esc(tr(hit.urlLabel||"Staff directory (GT teacher)")))+"</p>":"";}
+function schoolContactHTML(hit){
+  if(!hit||!hit.note) return "";
+  return "<b>"+esc(hit.name)+"</b><p>"+linkifyContact("",hit.note)+"</p>"+staffLink(hit);
+}
+function schoolInfo(d,st){
+  if(!st.school) return null;
+  const hit=schoolHit(d,st);
+  if(hit) return "<b>"+esc(hit.name)+(hit.level?' <span class="lvl">('+esc(tr(hit.level))+')</span>':"")+"</b>"+(hit.note?'<p>'+linkifyContact("",hit.note)+'</p>'+staffLink(hit):"")+schoolNote(d);
+  if(schoolMatch(d,st).many) return "<p>"+esc(trf("More than one school matches \"{s}\". Pick one from the list in the school box.",{s:st.school}))+"</p>"+schoolNote(d);
+  if(d.schools&&d.schools.length) return "<p>"+esc(trf("We do not have school level details for \"{s}\". Ask the school office for its GT contact.",{s:st.school}))+"</p>"+schoolNote(d);
+  return "<p>"+esc(tr("This school system's public pages do not list school level GT contacts. Ask the school office for its GT contact."))+"</p>";
+}
+function renderExtra(d,st,now,ex){
+  if(d.appeal){
+    const a=d.appeal, dl=appealDeadline(a,st.appealDate,now);
+    const uc=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
+    const to=uc(a.to?(a.to+(a.how?", "+a.how:"")):(a.how||""));
+    /* A family whose child is already identified is not appealing an identification decision, so the section is there but folded. */
+    const folded=st.s==="yes"||(!st.appealDate&&!st.c.includes("missed")&&!st.c.includes("mismatch"));   /* folded unless a date is entered or a sign of a missed or mismatched service is ticked */
+    const sec=el(folded?"details":"section","block");
+    if(folded){sec.append(el("summary","",esc(tr("Appealing a decision"))));}
+    else sec.append(el("h3","",esc(tr("Appealing a decision"))));
+    sec.append(el("div","",kv([["Send it to",to],["Deadline",dl.text],["Include",uc(a.include||"")],["What happens next",uc(a.next||"")]])));
+    ex.append(sec);
+  }
+  if(st.c.includes("fulltime")&&d.ftd){
+    const f=d.ftd, sec=el("section","block");
+    sec.append(el("h3","",esc(tr("GT center, magnet, and selective programs"))));
+    sec.append(el("div","",kv([["Who",f.who||""],["Where",f.where||""],["How to apply",f.how||""],["Transportation",f.transport||""]])));
+    ex.append(sec);
+  }
+}
+function ymdLocal(v){const p=String(v).split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function msdeLink(d){return extLink(safeUrl(d.msde.page),esc(trf("{d} school system page on the MSDE website",{d:d.short})));}
+function msdeYearHTML(d){
+  const m=d.msde;
+  return "<p>"+esc(trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(m.first)),last:fmtDate(ymdLocal(m.last))}))+"</p><p>"+
+    esc(tr("School calendars can change. Check your school system's calendar for closings and breaks."))+" "+msdeLink(d)+"</p>";
+}
+const MSDE_2E="https://msde.maryland.gov/media/20702";
+function detailRow(tag,t,linkLabel){
+  return svcRow("ask",tr(tag),"<p>"+linkifyContact("",t.note)+"</p>"+(t.contact?'<div class="cx">'+contactHTML("",t.contact)+"</div>":"")+(safeUrl(t.url)?"<p>"+extLink(safeUrl(t.url),esc(tr(linkLabel)))+"</p>":""));
+}
+/* ---- the pieces render() assembles. Each builds into a detached element and touches nothing on the page. ---- */
+function showEmptyState(){
+  $("f").classList.remove("collapsed");$("answers-line").hidden=true;
+  $("r-eyebrow").textContent="";
+  $("r-title").textContent=tr("Start by answering the first three questions");
+  const pk=$("pick"); pk.replaceChildren(el("p","",esc(tr("Choose your school system, your child's grade, and whether your child has been identified as GT. Then you will see:"))));
+  const pl=el("ul"); ["What your school system offers at that grade","Who to contact, with phone and email where published","Questions to ask and your next steps","A letter you can edit and send yourself"].forEach(t=>pl.append(el("li","",esc(tr(t))))); pk.append(pl);
+  $("see-results").hidden=true;
+  }
+function buildOffer(d,st,now){
+  const off=document.createElement("div");
+  /* The options are grouped by what the family is trying to do: svc = services the child can use, ident = getting identified or recognized, dts = dates, ahead = the next level. */
+  const svc=document.createElement("div"),ident=document.createElement("div"),dts=document.createElement("div"),ahead=document.createElement("div");
+  const {items,generic}=offers(d,st.g),itemsEn=offers(enOf(d),st.g).items;
+  if(generic) off.append(el("p","notice",esc(tr("This school system's public pages do not describe services for this grade band. The items below are general questions every family can raise, not information from the district."))));
+  const sch=schoolInfo(d,st); if(sch) svc.append(svcRow("yes",tr("Your school"),sch));
+  const areas=st.c.filter(k=>STRENGTH_RE[k]);
+  if(areas.length){
+    const groups={};
+    areas.forEach(k=>{
+      const m=generic?[]:matchList(items,STRENGTH_RE[k],itemsEn);
+      const key=m.length?"y:"+m.join("; "):"n";
+      (groups[key]=groups[key]||{m,names:[]}).names.push(tr(STRENGTH_LABEL[k]));
+    });
+    const lines=Object.values(groups).map(g=>g.m.length?trf("For {area}, the district lists: {list}.",{area:g.names.join(", ").toLowerCase(),list:g.m.join("; ")}):trf("Nothing is listed for {area} at this grade band. Ask whether the district offers it.",{area:g.names.join(", ").toLowerCase()}));
+    svc.append(svcRow("yes",tr("Strengths"),"<p>"+lines.map(esc).join("</p><p>")+"</p>"));
+  }
+  if(st.c.includes("gt2e")&&!generic&&d.twoe){
+    svc.append(detailRow("Twice exceptional",d.twoe,"Twice exceptional page on the district website"));
+  } else if(st.c.includes("twoe")||st.c.includes("gt2e")){
+    const m=generic?[]:matchList(items,TWOE_RE,itemsEn);
+    svc.append(svcRow("ask",tr("Twice exceptional"),"<p>"+esc(m.length?trf("Listed services that mention it: {list}.",
+      {list:m.join("; ")}):tr("This school system's public pages do not describe services for twice exceptional students. Ask who coordinates between special education and GT staff."))+"</p><p>"+extLink(MSDE_2E,esc(tr("Maryland State Department of Education guide to twice exceptional learners")))+"</p>"));
+  }
+  if(st.c.includes("el3e")){
+    if(!generic&&d.el3e) svc.append(detailRow("English learner (3e)",d.el3e,"English learner page on the district website"));
+    else svc.append(svcRow("ask",tr("English learner (3e)"),"<p>"+esc(tr("The district's public pages do not describe how English learner and GT services work together.")+" "+tr("Ask the GT contact and the English learner staff to work together on your child's services."))+"</p>"));
+  }
+  items.forEach(([t,b,p])=>{
+    svc.append(svcRow(generic?"ask":t,generic?tr("General question"):(t==="yes"?tr("Offered"):tr("Ask about")),"<b>"+esc(b)+"</b>"+(generic?"<p>"+esc(tr("General question, not information from the district."))+"</p>":(p?"<p>"+esc(p)+"</p>":""))));
+  });
+  const sp=screenFor(d,st.gn);
+  ident.append(svcRow("ask",tr("Screening"),(d.scr?'<p class="scr-grades"><b>'+esc(tr("Grades screened:"))+"</b> "+esc(scrText(d))+"</p>":"")+(sp.relList.length?'<div class="slot"></div>':"<p>"+
+    esc(tr("No screening details for this grade band were published."))+"</p>")+(sp.oth?'<p class="other-grades scr-sub"><b>'+esc(tr("Other grades:"))+'</b> '+esc(sp.oth)+"</p>":"")));
+  {const slot=ident.querySelector(".slot");if(slot&&sp.relList.length)slot.replaceWith(screenBullets(sp.relList));}
+  if(appealsGap(d)&&st.s!=="yes"&&!st.c.includes("missed")&&!st.appealDate) ident.append(svcRow("ask",tr("Appeals"),"<p>"+esc(tr("Maryland requires a written appeals process. We did not find one on the pages we reviewed for this school system. Ask the school or the GT coordinator for it in writing."))+"</p>"));
+  if(st.c.includes("fulltime")) svc.append(svcRow("ask",tr("Center, magnet, or selective"),"<p>"+esc(d.fulltime)+"</p>"));
+  else if(d.fullTimeStatus==="yes") svc.append(svcRow("ask",tr("Center, magnet, or selective"),"<p>"+esc(tr("This school system lists a GT center or magnet program. Tick \"I want to learn about GT center, magnet, and selective programs\" for details."))+"</p>"));
+  if(st.c.includes("nonpublic")) ident.append(svcRow("ask",tr("Not enrolled"),"<p>"+
+    esc(d.nonpublic||tr("This school system's public GT page does not describe screening for private school, homeschool, or charter school students. Ask the GT coordinator how your child can be screened and by when."))+
+    "</p>"));
+  if(st.c.includes("transfer")) ident.prepend(svcRow("ask",tr("Transfer"),"<p>"+esc(d.transfer||tr("This school system's public pages do not say whether identification from another district or state carries over. Ask what records to bring."))+"</p>"));
+  d.dates.forEach(x=>{const [status,msg]=dateEntry(x,now);dts.append(svcRow(status==="Closed"?"ask":"now",tr(status),"<p>"+esc(msg)+"</p>"));});
+  if(d.msde) dts.append(svcRow("now",tr("School year"),msdeYearHTML(d)));
+  if(st.c.includes("transition")&&NEXT_BAND[st.g]){
+    const nb=NEXT_BAND[st.g], nxt=offers(d,nb);
+    nxt.items.slice(0,4).forEach(([t,b,p])=>ahead.append(svcRow("ask",tr("Next level: ")+tr(GRADE_LABEL[nb]),"<b>"+esc(b)+"</b>"+(nxt.generic?"<p>"+esc(tr("General question, not information from the district."))+"</p>":(p?"<p>"+esc(p)+"</p>":"")))));
+    const nsp=screenFor(d,nb);
+    if(nsp.rel) ahead.append(svcRow("ask",tr("Screening then"),"<p>"+esc(nsp.rel)+"</p>"));
+  }
+  const grp=(title,box)=>{ if(!box.childNodes.length) return; const g=el("section","grp"); g.append(el("h4","grp-h",esc(tr(title)))); g.append(...box.childNodes); off.append(g); };
+  if(st.s==="yes"){ grp("Services at this grade",svc); grp("Dates to know",dts); grp("Good to know",ident); grp("Looking ahead",ahead); }
+  else { grp("Dates to know",dts); grp("Getting identified",ident); grp("Services while you wait",svc); grp("Looking ahead",ahead); }
+  return off;
+}
+function buildContacts(d,st){
+  const c=document.createElement("div");
+  const sh=schoolContactHTML(schoolHit(d,st));
+  const groups=[];
+  d.contact.forEach(([k,v],i)=>{const e=enOf(d).contact[i][0];if(sh&&e==="At your school")return;if(/^(phone|email|fax|website)$/i.test(e)&&groups.length){groups[groups.length-1].x.push([k,v,e]);return;}groups.push({k,v,e,x:[]});});
+  const seenEm={},APIB=/^(AP|IB) coordinators$/i;
+  groups.forEach(g=>{if(APIB.test(g.e))return;(JSON.stringify([g.v,g.x])||"").replace(EMAIL_ANY,m=>{seenEm[m.toLowerCase()]=1;});});
+  groups.forEach(g=>{if(APIB.test(g.e)&&Array.isArray(g.v)){g.v=g.v.filter(x=>!(x&&typeof x==="object"&&x.email&&seenEm[String(x.email).toLowerCase()]));}});
+  groups.forEach(g=>{const html=contactHTML(g.k,g.v,g.e);if(!html)return;const extra=g.x.map(([k2,v2,e2])=>contactHTML(k2,v2,e2)).filter(Boolean).map(h=>'<div class="cx">'+h+'</div>').join("");const w=el("div");w.append(el("div","k",esc(g.k)));w.append(el("div","v",html+extra));c.append(w);});
+  if(d.msde&&d.msde.supt){const lab=tr("Superintendent"),w=el("div");w.append(el("div","k",esc(lab)));
+    w.append(el("div","v",contactHTML(lab,d.msde.supt)+(d.msde.addr?'<div class="cx">'+addressHTML(d.msde.addr)+"</div>":"")));c.append(w);}
+  return c;
+}
+/* A school's note without its last sentence, the one that names the source. */
+function shortNote(d,hit){
+  const i=d.schools.indexOf(hit),en=((enOf(d).schools||[])[i]||hit).note||"",m=en.match(/\s*From the school staff directory, checked [^.]*\.\s*$/);
+  if(!m) return hit.note;
+  if(!d.en) return en.slice(0,m.index);
+  const t=locNote(m[0].trim(),s=>{const x=trIn(APP.lang,s);return x===s?null:x;});
+  return hit.note.endsWith(t)?hit.note.slice(0,-t.length).trim():hit.note;
+}
+function buildSummaries(d,st,now,steps){
+  const sumC=document.createElement("div"),sumD=document.createElement("div"),sumS=document.createElement("div");
+  const hit0=schoolHit(d,st);
+  if(hit0&&hit0.note) setHTML(sumC,"<b>"+esc(hit0.name)+"</b><p>"+linkifyContact("",shortNote(d,hit0))+"</p>");   /* the band is a short pointer: the source note and directory link stay in the school card below */
+  else if(d.contact[0]){let v0=d.contact[0][1];if(Array.isArray(v0))v0=v0[0];
+    let body=contactHTML(d.contact[0][0],v0);
+    if(typeof v0==="string"){const nr=nameRoleHTML(v0);if(nr) body=nr;}   /* name first, job title under it */
+    const ph=d.contact.find((c,i)=>/^phone$/i.test(enOf(d).contact[i][0])&&typeof c[1]==="string");
+    if(ph&&typeof v0==="string") body+='<span class="person"><span class="line">'+linkifyContact("Phone",ph[1])+"</span></span>";
+    setHTML(sumC,'<span class="role">'+esc(d.contact[0][0])+"</span>"+body);}
+  const dd=d.dates.map(x=>({x,e:dateEntry(x,now)})), t0=o=>new Date(o).getTime();
+  const nextD=dd.filter(o=>o.e[0]==="Open now").sort((a,b)=>(a.x.end?t0(a.x.end):1e15)-(b.x.end?t0(b.x.end):1e15))[0]||dd.filter(o=>o.e[0]==="Upcoming").sort((a,b)=>t0(a.x.start)-t0(b.x.start))[0];
+  if(nextD) setHTML(sumD,"<b>"+esc(tr(nextD.e[0]))+"</b><p>"+esc(nextD.e[1])+"</p>");
+  else setHTML(sumD,"<p>"+esc(tr(dd.length?"Nothing is open right now. Check the district page for the next cycle.":"No dates are published. Ask the school when the next screening window is."))+"</p>");
+  setHTML(sumS,"<p>"+esc(steps[0]||"")+"</p>");
+  return {sumC,sumD,sumS};
+}
+function privIndex(v){const m=/^p:(\d{1,3})$/.exec(v||"");return m&&+m[1]<PRIVATE.schools.length?+m[1]:-1;}
+function renderPrivateSchool(i){
+  /* A private school chosen in the dropdown: its facts and what to ask it, in the results area the empty state uses (no grade or status questions apply). */
+  const s=PRIVATE.schools[i],key=s[7]||ZIP_TO_KEY[s[1]],dd=own(D,key)?D[key]:null;
+  $("results").classList.add("empty");$("see-results").hidden=true;$("answers-line").hidden=true;
+  $("r-eyebrow").textContent=tr("Private school")+(dd?" · "+trf("{d} area",{d:dd.short}):"");
+  $("r-title").textContent=s[0];
+  const kind=[s[3],s[4]].filter(Boolean).map(x=>tr(x)).join(", ");
+  const bits=[esc(trf("Grades {g}",{g:s[2]}))].concat(kind?[esc(kind)]:[]);
+  if(s[5]) bits.push(linkifyContact("Phone",s[5]));
+  const u=safeUrl("https://"+s[6]);
+  if(u) bits.push(extLink(u,esc(s[6].replace(/\/.*$/,""))));
+  const box=document.createElement("div");
+  box.append(el("p","",bits.join(" · ")));
+  box.append(el("p","note",esc(tr("Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests."))));
+  box.append(el("p","note",esc(tr("We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
+  box.append(el("h3","",esc(tr("What to ask the school"))));
+  const ol=el("ol","qs","");
+  ["Does the school have a gifted or advanced program, and which grades does it cover?","How do you apply, and which tests or other measures does the school use?","Does the school consider testing or identification done by the public school system?","What are the deadlines, the cost, and the financial aid?"].forEach(q=>ol.append(el("li","",esc(tr(q)))));
+  box.append(ol);
+  if(dd){const b=el("button","copy alt mt8",esc(trf("See what {d} offers its public school students",{d:dd.short})));b.type="button";
+    b.addEventListener("click",()=>{$("district").value=key;APP.touched=true;districtChanged(false);safeRender();showResults();});box.append(b);}
+  box.append(el("p","note",esc(trf("From the AIMS member directory, {m}. Only schools that belong to AIMS are listed, so other private schools are not shown.",{m:tr("December 2026")}))));
+  $("pick").replaceChildren(...box.childNodes);$("pick").hidden=false;
+  writeHash({d:"p:"+i});
+}
+function render(){
+  {const pi=privIndex($("district").value);if(pi>=0){renderPrivateSchool(pi);return;}}
+  const st=state();
+  const R=$("results"),empty=!own(D,st.d)||$("grade").value===""||!document.querySelector('input[name="status"]:checked');
+  R.classList.toggle("empty",empty);$("pick").hidden=!empty;$("see-results").hidden=empty;
+  if(empty){showEmptyState();return;}
+  const {d,qs,steps}=build(st);
+  const now=new Date();
+  const gl=gradeLabel(st.gr);
+  /* Everything below builds into detached pieces. Nothing on the page changes until the commit block near the end,
+     so if any step throws, the previous results are still whole (safeRender then clears them and says so). */
+  const eyebrow=d.name+" · "+gl;
+  const titleHtml=H`${tr("Your child's options")}${APP.touched?"":H`<span class="example">${tr("Example selection")}</span>`}`;
+  const oTitle=trf("What {d} offers at this grade",{d:d.short});
+  const lv=LEVEL[d.level], lvText=tr(lv[1]);
+  const lnText=LEVEL_NOTE[d.level]?tr(LEVEL_NOTE[d.level]):null;
+  const srcHtml=sourceLine(d);
+  const off=buildOffer(d,st,now);
+  const ex=document.createElement("div"); renderExtra(d,st,now,ex);
+  const cmpHtml=st.cmp?compareHTML(d,D[st.cmp],st.g,st.gn):null;
+  const q=document.createElement("div"); qs.forEach(x=>q.append(el("li","",esc(x))));
+  const s=document.createElement("div"); steps.forEach(x=>s.append(el("li","",esc(x))));   /* the full list starts at 1; the First step strip above repeats step 1 */
+  const c=buildContacts(d,st);
+  const {sumC,sumD,sumS}=buildSummaries(d,st,now,steps);
+  /* commit: the only place render() changes the page */
+  $("r-eyebrow").textContent=eyebrow; setHTML($("r-title"),titleHtml); $("o-title").textContent=oTitle;
+  $("level").className="level "+lv[0]; $("level").textContent=lvText;
+  const ln=$("level-note"); if(lnText!==null){ln.textContent=lnText;ln.hidden=false;}else{ln.hidden=true;}
+  setHTML($("d-src"),srcHtml);
+  $("offer").replaceChildren(...off.childNodes); $("extra").replaceChildren(...ex.childNodes);
+  const cb=$("cmp-block"); if(cmpHtml!==null){cb.hidden=false;$("cmp").replaceChildren(...cmpHtml.childNodes);}else{cb.hidden=true;$("cmp").replaceChildren();}
+  $("qs").replaceChildren(...q.childNodes); $("steps").replaceChildren(...s.childNodes); $("contact").replaceChildren(...c.childNodes);
+  {const stt=document.querySelector('input[name="status"]:checked');$("answers-text").textContent=[d.short,gl,stt&&stt.nextElementSibling?stt.nextElementSibling.textContent:""].filter(Boolean).join(" · ");$("answers-line").hidden=false;}
+  $("sum-contact").replaceChildren(...sumC.childNodes); $("sum-date").replaceChildren(...sumD.childNodes); $("sum-step").replaceChildren(...sumS.childNodes);
+  if(APP.touched) $("status").textContent=trf("Results updated for {d}, {g}.",{d:d.name,g:gl});
+  writeHash(st);
+  renderLocator(st.d);
+  studentizeDom();
+  updateCounts();
+  refreshLetter(false);
+}
+function safeRender(){
+  try{render();}
+  catch(e){
+    reportError("render",e);
+    /* a failed render must not leave the previous school system's contacts or offers on screen under an error banner */
+    ["offer","extra","qs","steps","cmp","contact","d-src","sum-contact","sum-date","sum-step"].forEach(id=>$(id).replaceChildren());
+    $("cmp-block").hidden=true;
+    $("r-title").textContent=tr("Something went wrong showing these results");
+    $("offer").textContent=tr("Please reload the page. If this keeps happening, tell the GTAC Student/Family Subcommittee.");
+  }
+}
+function stuWords(t){
+  if(!(studentMode())) return t;
+  return String(t).replace(/\byour child's\b/g,"your").replace(/\bYour child's\b/g,"Your").replace(/\byour child\b/g,"you").replace(/\bYour child\b/g,"You");
+}
+function studentizeDom(){
+  if(!(studentMode())) return;
+  ["offer","extra","qs","steps","cmp","level-note"].forEach(id=>{
+    const root=$(id); if(!root) return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){const v=stuWords(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}
+  });
+}
+/* The plan in another language, made only from words the page already has in that language. */
+function summaryLocal(st){
+  const {d,qs,steps}=build(st),{items,generic}=offers(d,st.g),now=new Date(),h=t=>tr(t).trim()+":",L=["GT Pathways Finder",
+    [d.name,gradeLabel(st.gr),st.school].filter(Boolean).join(" · "),fmtDate(now)+" · "+trf("Details checked {c}.",{c:d.checked}),$("proto-text").textContent,$("mt-note").textContent,"",
+    h("What Maryland requires of every school system"),...[...document.querySelectorAll("#law-list li")].map(x=>"- "+x.textContent.trim()),"",
+    trf("What {d} offers at this grade",{d:d.short})+":",...items.map(([t,b,p])=>"- "+(generic?tr("General question")+": ":t==="ask"?tr("Ask about: "):"")+tr(b)+(p?": "+tr(p):"")),"- "+tr("Screening")+": "+d.screening];
+  if(d.appeal){const a=d.appeal;L.push("- "+tr("Appealing a decision")+": "+[a.to,a.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(a,st.appealDate,now).text);}
+  else L.push("- "+tr("Appeals")+": "+tr("Maryland requires a written appeals process. We did not find one on the pages we reviewed for this school system. Ask the school or the GT coordinator for it in writing."));
+  d.dates.forEach(x=>L.push("- "+dateEntry(x,now)[1]));
+  if(d.msde) L.push("- "+trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(d.msde.first)),last:fmtDate(ymdLocal(d.msde.last))})+" "+tr("School calendars can change. Check your school system's calendar for closings and breaks."));
+  L.push("",h("Questions to ask"),...qs.map((x,i)=>(i+1)+". "+x),"",h("Next steps"),...steps.map((x,i)=>(i+1)+". "+x),"",h("Who to contact"));
+  d.contact.forEach(([k,v])=>{const t=contactPlain(v);if(t)L.push("- "+k+": "+t);});
+  if(d.msde&&d.msde.supt) L.push("- "+tr("Superintendent")+": "+[contactPlain(d.msde.supt),d.msde.addr].filter(Boolean).join(", "));
+  L.push("");
+  if(d.url) L.push("- "+trf("{d} GT page",{d:d.short})+": "+d.url);
+  if(d.msde) L.push("- "+trf("{d} school system page on the MSDE website",{d:d.short})+": "+d.msde.page);
+  if(d.essa) L.push("- "+trf("{d} ESSA Consolidated Strategic Plan",{d:d.short})+": "+d.essa+(d.essaPage?"#page="+d.essaPage:""));
+  return L.join("\n");
+}
+function summary(){
+  const st=state(); if(isLocal()) return summaryLocal(st);
+  const {d,qs,steps}=build(st);
+  const {items,generic}=offers(d,st.g);
+  const off=items.map(([t,b,p])=>"- "+(generic?"General question: ":(t==="ask"?"Ask about: ":""))+b+(p?": "+p:""));
+  const lines=[
+    "GT conversation notes",
+    d.name+", "+gradeLabel(st.gr,"en")+(st.school?", "+st.school:""),
+    "Prepared "+new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+" with the GT Pathways Finder. District details checked "+d.checked+". Concept prototype, not an official MSDE or school system document.",
+    "",
+    "Maryland requires (COMAR 13A.04.07): identification by grade 3, multiple measures, results in writing, a written appeals process, universal screening that identifies at least 10 percent of students in each school system, a continuum of services, and annual public reporting of GT programs in the Local ESSA Consolidated Strategic Plan.",
+    "",
+    "What the district lists:",...off,"- Screening: "+d.screening
+  ];
+  if(appealsGap(d)) lines.push("- Appeals: Maryland requires a written appeals process. It was not found on the pages reviewed, so ask for it in writing.");
+  if(d.appeal){const dl=appealDeadline(d.appeal,st.appealDate,new Date());lines.push("- Appeals: send to "+(d.appeal.to||"the school")+". Deadline: "+dl.text);}
+  d.dates.forEach(x=>lines.push("- Date: "+dateEntry(x,new Date())[1]));
+  const mE=((D_EN&&D_EN[st.d])||d).msde,enDay=v=>ymdLocal(v).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+  if(mE) lines.push("- School year (MSDE): first day "+enDay(mE.first)+", last day "+enDay(mE.last)+". Calendars can change, so check the school system's calendar.");
+  lines.push("","Questions:",...qs.map((x,i)=>(i+1)+". "+x),"","Next steps:",...steps.map((x,i)=>(i+1)+". "+x),"","District contacts:");
+  d.contact.forEach(([k,v])=>{const t=contactPlain(v);if(t)lines.push("- "+k+": "+t);});
+  if(mE&&mE.supt) lines.push("- Superintendent (MSDE): "+[contactPlain(mE.supt),mE.addr].filter(Boolean).join(", "));
+  lines.push("","Links:");
+  if(d.url) lines.push("- GT page: "+d.url);
+  if(mE) lines.push("- MSDE school system page: "+mE.page);
+  if(d.essa) lines.push("- ESSA Consolidated Strategic Plan"+(d.essaYear?" ("+d.essaYear+")":"")+": "+d.essa+(d.essaPage?"#page="+d.essaPage:""));
+  return stuWords(lines.join("\n"));
+}
+
+/* ---------- letters ---------- */
+function acceleratedSentence(d){
+  const s=splitSentences(d.fulltime+" "+d.screening).find(x=>/acceler/i.test(x));
+  return s||"";
+}
+function schoolContactName(hit){
+  if(!hit||!hit.note) return "";
+  const m=hit.note.match(/^(?:GT teacher|GT lead|GT contacts?|TAG coordinator|TAG contact|Advanced Academic Specialist|Advanced Academics facilitator|Advanced Academic Specialists?|Gifted and Talented coach|TAG teacher)s?:\s*([^,.(]+?)\s*(?:,|\.|\()/i);
+  return m?m[1].trim():"";
+}
+function openDateSentence(d,now){
+  const x=(d.dates||[]).find(x=>/nominat|referral|screening|identification/i.test(x.label)&&!/magnet/i.test(x.label)&&(!x.end||new Date(x.end)>=now));
+  return x?dateEntry(x,now)[1]:"";
+}
+function fillLetterNames(t){
+  const parent=($("l-parent")&&$("l-parent").value||"").trim().slice(0,MAXLEN.name),child=($("l-child")&&$("l-child").value||"").trim().slice(0,MAXLEN.name),contact=($("l-contact")&&$("l-contact").value||"").trim().slice(0,MAXLEN.name);
+  if(child) t=t.split("[child's name]").join(child).split("[Child's name]").join(child);
+  if(parent) t=t.split("[Your name]").join(parent);
+  if(contact) t=t.split("[phone number or email]").join(contact);
+  return t;
+}
+function possessive(n){return /s$/.test(n)?n+(/'s$/.test(n)?"":"'"):n+"'s";}   /* Prince George's stays as it is; Charles takes only the mark */
+/* Who an appeal letter greets: the office or title alone, or a blank to fill in when the district names only itself or the school. */
+function appealGreeting(to){
+  const t=String(to||"").replace(/\s*[(,][\s\S]*$/,"").replace(/^(the|your (?:child|school)'s)\s+/i,"").trim();
+  if(!t||/^(district|school)$/i.test(t)) return "[name]";
+  return /^(school )?principal$/i.test(t)?"Principal":t;
+}
+function letterText(type,st,d){
+  const now=new Date();
+  const school=st.school||"[School name]";
+  const gl=gradeLabel(st.gr,"en");
+  const who=coordName(d)||"[GT coordinator]";
+  const sName=schoolContactName(schoolHit(d,st));
+  const toName=sName||(st.school?"":coordName(d))||"[Principal or GT contact name]";
+  const salut=sName||(st.school?"":coordName(d))||"[name]";
+  const today=now.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+  const head=[(APP.aud==="student"?"[A parent or guardian should send this letter.]\n\n":"")+today,"",toName,school,d.name,""];
+  const close=["","You can reach me at [phone number or email].","","Thank you,","[Your name]"];
+  let body=[];
+  if(type==="referral"){
+    body=["Subject: Request for GT screening or referral for [child's name], "+gl,"","Dear "+salut+",","",
+      "I am writing to ask that [child's name], currently in "+gl+", be considered for gifted and talented identification.",
+      "At home and in class I am seeing: [two or three specific examples].","",
+      "Maryland's rules (COMAR 13A.04.07) call for identification using multiple measures and for results to be shared in writing. Please tell me:",
+      "1. Which screening or referral steps apply to my child, and by what dates?","2. Which measures will be used?","3. When can I expect the results in writing?",
+      ...(openDateSentence(d,now)?["","Your public dates say: "+openDateSentence(d,now)]:[]),
+      ...(screenFor(d,st.gn).rel?["","Your public materials say: "+screenFor(d,st.gn).rel]:[]),
+      "","If a parent referral form is needed, please send it to me. I would also like to know who at "+d.short+" I can contact with questions ("+who+" is listed as the district GT coordinator)."];
+  }else if(type==="appeal"){
+    const a=d.appeal||{}, dl=d.appeal?appealDeadline(a,st.appealDate,now):null;
+    body=["Subject: Appeal of the GT identification decision for [child's name]","","Dear "+appealGreeting(a.to)+",","",
+      "I am appealing the decision about [child's name], in "+gl+", dated [date of decision letter or meeting].",
+      ...(d.appeal?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days?" I understand the deadline is "+fmtDate(dl.date)+
+        ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision")+".":"")]:["I could not find "+possessive(d.short)+
+        " appeals steps online, so please tell me in writing how to appeal and by what date."]),
+      "I am including "+(a.include?a.include.replace(/, but not .*$/,""):"[new information such as work samples or outside testing]")+".","",
+      "Please also send me in writing:","1. The measures and scores that were used.","2. The reason for the decision.","3. The next step and its deadline."];
+  }else if(type==="records"){
+    body=["Subject: Request for GT records and transfer of identification for [child's name]","","Dear "+salut+",","",
+      "[Child's name] was identified or served as gifted and talented at [previous school, district, or state] and is now in "+gl+" at "+school+".",
+      "Please send me copies of any GT screening results, identification letters, and service plans in [child's name]'s record.",
+      "I would also like to know how "+d.short+" recognizes an identification made elsewhere, which records you need from the previous school, and how services can start without a gap.",
+      ...(d.transfer?["","Your public materials say: "+d.transfer]:[])];
+  }else{
+    const ac=acceleratedSentence(d);
+    body=["Subject: Request for an acceleration review for [child's name]","","Dear "+salut+",","",
+      "I am asking for a review of [subject or whole grade] acceleration for [child's name], currently in "+gl+".",
+      "The evidence I can share includes [work samples, assessment results, teacher comments].","",
+      "Please tell me:","1. What steps and forms are involved, and who decides?","2. What evidence is needed and by what date?","3. Whether there is a trial period, and how it is reviewed.",
+      ...(ac?["","Your public materials say: "+ac]:[])];
+  }
+  return fillLetterNames([...head,...body,...close].join("\n"));
+}
+/* What the letter text was written for. If the family edits the letter and then changes any of these, the edited text is kept
+   (we never overwrite their words) but a notice says it may no longer match, with a button to replace it. */
+function letterKey(st){return JSON.stringify([st.d,st.gr,st.s,[...st.c].sort(),st.school,$("letter-type").value]);}
+function refreshLetter(force){
+  const ta=$("letter-text"),st=state(),key=letterKey(st);
+  if(APP.letterDirty&&!force){$("letter-stale").hidden=(key===APP.letterFor);return;}
+  if(!own(D,st.d)) return;   /* no school system chosen, or it was left out of the data: there is no letter to write yet */
+  ta.value=inEnglish(()=>letterText($("letter-type").value,st,enOf(D[st.d])));
+  APP.letterDirty=false; APP.letterFor=key; $("letter-stale").hidden=true;
+}
+function nameFieldsChanged(){
+  if(APP.letterDirty){$("letter-text").value=fillLetterNames($("letter-text").value);return;}
+  refreshLetter(true);
+}
+
+/* ---------- copy, download, calendar, correction ---------- */
+function motion(){return window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";}
+/* after a school system is picked from elsewhere on the page, land on the next unanswered question, or on the results */
+function showResults(){const st=document.querySelector('input[name="status"]:checked')||document.querySelector('input[name="status"]');
+  const h=!$("grade").value?$("grade"):!st.checked?st:$("r-title");h.scrollIntoView({behavior:motion(),block:"center"});h.focus({preventScroll:true});}
+function toast(msg,keep){const t=$("toast");t.textContent=msg;clearTimeout(APP.toastTimer);if(!keep)APP.toastTimer=setTimeout(()=>{t.textContent="";},t.textContent.length>60?9000:3000);}
+function showManual(text){const ta=$("manual-text");ta.value=text;$("manual").hidden=false;ta.focus();ta.select();}
+function legacyCopy(t){
+  const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();
+  let ok=false;try{ok=document.execCommand("copy")===true;}catch(e){ok=false;}
+  a.remove();return ok;
+}
+const PII_WARN="Copied. This includes names you typed. Other apps on this device may read the clipboard. Use Download or Print instead on a shared device.";
+function hasNames(){return ["l-parent","l-child","l-contact"].some(id=>$(id)&&$(id).value.trim());}
+
+/* ---------- errors: recorded and explained, never silent ----------
+   reportError keeps a short list (messages only, no names or typed text) that "Copy diagnostics" puts on the clipboard.
+   guard() wraps an event handler so a failure shows a clear message; exclusive() ignores a second click while the first is still working. */
+function reportError(where,e){
+  try{console.error(where,e);}catch(_){}
+  const msg=String(e&&e.message?e.message:e).replace(/\s+/g," ").slice(0,160);
+  APP.errors.push(where+": "+msg); if(APP.errors.length>20) APP.errors.shift();
+  const b=document.getElementById("diag"); if(b) b.hidden=false;
+}
+function failedAction(where,e){reportError(where,e);toast(tr("That did not work. Reload the page and try again. If it keeps happening, use Copy diagnostics at the bottom of the page."),true);}
+function guard(where,fn){return function(...args){try{const r=fn.apply(this,args);if(r&&typeof r.then==="function")return r.catch(e=>{failedAction(where,e);});return r;}catch(e){failedAction(where,e);}};}
+function exclusive(key,fn){return async function(...args){if(APP.busy[key])return;APP.busy[key]=true;try{return await fn.apply(this,args);}finally{APP.busy[key]=false;}};}
+function currentDistrict(){const k=$("district").value;return own(D,k)?D[k]:null;}
+function chooseFirst(){toast(tr("Choose your school system first."));}
+function diagnosticsText(){
+  let st={};try{st=state();}catch(e){}
+  return ["GT Pathways Finder diagnostics (no personal details)","Tool version: "+TOOL_VERSION,"Language: "+APP.lang+", audience: "+APP.aud,"School system: "+(st.d||"none")+
+    ", grade: "+(st.gr||"none"),"Data warnings: "+DATA_WARNINGS.length,"Errors:"].concat(APP.errors.length?APP.errors:["none recorded"]).join("\n");
+}
+window.addEventListener("error",e=>{reportError("page",e.error||e.message);});
+window.addEventListener("unhandledrejection",e=>{reportError("promise",e.reason);});
+async function copyText(t,okMsg,noNamesWarning){
+  if(hasNames()&&!noNamesWarning) okMsg=tr(PII_WARN);
+  $("manual").hidden=true;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);toast(okMsg||tr("Copied"));return true;}}catch(e){}
+  if(legacyCopy(t)){toast(okMsg||tr("Copied"));return true;}
+  toast(tr("Your browser blocked copying. The text is below."),true);showManual(t);return false;
+}
+function copySummary(){return copyText(summary());}
+function startOver(){
+  $("zip").value="";$("school").value="";$("grade").value="";$("appeal-date").value="";$("compare").value="";
+  document.querySelectorAll('input[name="status"]').forEach(r=>{r.checked=false;});
+  document.querySelectorAll("#f .checks input").forEach(c=>{c.checked=false;});
+  $("district").value="";
+  $("f").classList.remove("collapsed");
+  $("district").dispatchEvent(new Event("change",{bubbles:true}));
+  window.scrollTo(0,0);$("district").focus();
+}
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function saveFile(name,parts,type,textIfBlocked){
+  try{
+    const url=URL.createObjectURL(new Blob(parts,{type}));
+    const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast(tr("Downloaded"));return true;
+  }catch(e){
+    toast(tr("The download did not start. The text is below so you can copy it into a document yourself."),true);showManual(textIfBlocked);return false;
+  }
+}
+/* ---------- minimal Word (.docx) writer: no libraries, plain paragraphs, stored zip ---------- */
+const CRC_T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  files.forEach(([name,text])=>{
+    const nb=enc.encode(name),db=enc.encode(text),crc=crc32(db);
+    const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0,0,...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),0,0]);
+    parts.push(lh,nb,db);
+    cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0,0,...u32(crc),...u32(db.length),...u32(db.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nb);
+    off+=lh.length+nb.length+db.length;
+  });
+  const cdSize=cd.reduce((a,x)=>a+x.length,0);
+  const end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),0,0]);
+  const all=parts.concat(cd,[end]),out=new Uint8Array(all.reduce((a,x)=>a+x.length,0));let p=0;
+  all.forEach(x=>{out.set(x,p);p+=x.length;});
+  return out;
+}
+function xmlEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");}
+function docxParagraph(line,first,plan){   /* plan: headings are any line that ends in a colon, and a right to left language runs right to left */
+  const rtl=plan&&RTL_LANGS.has(APP.lang),bidi=rtl?"<w:bidi/>":"";
+  const run=(t,b,sz)=>'<w:r><w:rPr>'+(b?'<w:b/>'+(rtl?'<w:bCs/>':''):'')+(sz?'<w:sz w:val="'+sz+'"/>'+(rtl?'<w:szCs w:val="'+sz+'"/>':''):'')+(rtl?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+xmlEsc(t)+'</w:t></w:r>';
+  if(!line.trim()) return '<w:p/>';
+  if(first) return '<w:p><w:pPr>'+bidi+'<w:spacing w:after="120"/></w:pPr>'+run(line,true,32)+'</w:p>';
+  const m=line.match(/^(- |\d+\. )(.*)$/);
+  if(m){const label=m[1]==="- "?"•":m[1].trim();
+    return '<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs>'+bidi+'<w:spacing w:after="60"/><w:ind w:left="360" w:hanging="360"/></w:pPr>'+run(label)+'<w:r><w:tab/></w:r>'+run(m[2])+'</w:p>';}
+  if((plan?/^.{2,120}:$/:/^[A-Z][^.!?]{0,58}:$/).test(line.trim())) return '<w:p><w:pPr><w:keepNext/>'+bidi+'<w:spacing w:before="160" w:after="60"/></w:pPr>'+run(line,true)+'</w:p>';
+  return '<w:p><w:pPr>'+bidi+'<w:spacing w:after="120"/></w:pPr>'+run(line)+'</w:p>';
+}
+function makeDocx(text,titled){
+  const lines=String(text).replace(/\r\n?/g,"\n").split("\n");
+  const body=lines.map((l,i)=>docxParagraph(l,titled&&i===0,titled)).join("");
+  const ns='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return zipStore([
+    ["[Content_Types].xml",head+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+      '<Default Extension="xml" ContentType="application/xml"/>'+
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ["_rels/.rels",head+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ["word/_rels/document.xml.rels",head+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["word/styles.xml",head+'<w:styles '+ns+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault>'+
+      '<w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>'],
+    ["word/document.xml",head+'<w:document '+ns+'><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>']
+  ]);
+}
+function downloadDocx(name,text,titled){return saveFile(name,[makeDocx(text,titled)],"application/vnd.openxmlformats-officedocument.wordprocessingml.document",text);}
+function foldLine(line){   /* a calendar line may hold 75 bytes; the rest continues on lines that start with a space */
+  const enc=new TextEncoder();let out="",n=0;
+  for(const ch of line){const b=enc.encode(ch).length;if(n+b>74){out+="\r\n ";n=1;}out+=ch;n+=b;}
+  return out;
+}
+function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r\n?|\n/g,"\\n");}
+function ymd(dt){return dt.getFullYear()+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0");}
+function calendarEvents(st){
+  const d=D[st.d],now=new Date(),ev=[],loc=isLocal();
+  d.dates.forEach(x=>{
+    if(x.end&&new Date(x.end)>=now) ev.push({date:new Date(x.end),title:d.short+": "+x.label+(loc?"":" closes"),note:loc?dateEntry(x,now)[1]:x.endText||""});
+    if(x.start&&new Date(x.start)>=now) ev.push({date:new Date(x.start),title:d.short+": "+x.label+(loc?"":" opens"),note:loc?dateEntry(x,now)[1]:x.startText||""});
+  });
+  if(d.appeal){const dl=appealDeadline(d.appeal,st.appealDate,now);if(dl.date&&dl.date>=startOfDay(now))ev.push({date:dl.date,title:d.short+": "+(loc?tr("Appealing a decision"):"appeal deadline"),note:dl.text});}
+  return ev;
+}
+function makeICS(events){
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GTAC Student Family Subcommittee//GT Pathways Finder//EN","CALSCALE:GREGORIAN"];
+  events.forEach((e,i)=>{
+    const end=new Date(e.date.getFullYear(),e.date.getMonth(),e.date.getDate()+1);
+    lines.push("BEGIN:VEVENT","UID:gt-pathways-"+ymd(e.date)+"-"+i+"@gtac.local","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+ymd(e.date),"DTEND;VALUE=DATE:"+ymd(end),"SUMMARY:"+icsEscape(e.title),
+      "DESCRIPTION:"+icsEscape(e.note+(isLocal()?"":" Check the district page to confirm.")),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(e.title),"TRIGGER:-P7D","END:VALARM","END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  return lines.map(foldLine).join("\r\n")+"\r\n";
+}
+function downloadCalendar(){
+  const d=currentDistrict(); if(!d){chooseFirst();return;}
+  const st=state(),ev=calendarEvents(st);
+  if(!ev.length){toast(tr("No upcoming dates for this school system. Ask the school for its deadlines."));return;}
+  const text=makeICS(ev);return saveFile("gt-dates-"+slug(d.short)+".ics",[text],"text/calendar",text);
+}
+function reportMessage(){
+  const st=state(),d=currentDistrict();
+  return {subject:"GT Pathways Finder correction"+(d?": "+d.name:""),body:["District: "+(d?d.name:"(not chosen yet)"),"Grade: "+gradeLabel(st.gr,"en"),"Tool version: "+TOOL_VERSION,
+    "Details checked: "+(d?d.checked:DATA_CHECKED),"","What is wrong or missing:","[describe it]","","Where the correct information is (link):","[link]","",
+    "Please do not include your child's name or other personal details."].join("\n")};
+}
+function reportCorrection(){
+  const m=reportMessage();
+  if(CORRECTIONS_EMAIL){
+    location.href="mailto:"+CORRECTIONS_EMAIL+"?subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(m.body);
+    return;
+  }
+  copyText(m.subject+"\n\n"+m.body,tr("Correction message copied. Paste it into an email to the GTAC Student/Family Subcommittee."));
+}
+
+/* ---------- all 24 at a glance ---------- */
+function appealCell(d){
+  const a=d.appeal;
+  if(appealsGap(d)) return tr("Not found");
+  const acc=a&&/acceleration/i.test(enOf(d).appeal.to||"");
+  let t;
+  if(a&&a.days) t=trf("Yes, {n} {u}",{n:a.days,u:a.unit?tr(a.unit):tr("days")});
+  else if(a&&a.recurring) t=tr("Yes, set dates each year");
+  else t=tr("Yes, no deadline");
+  return acc?t+" "+tr("(acceleration only)"):t;
+}
+function hasDeadline(d){const a=d.appeal;return !!(a&&(a.days||a.recurring)&&!appealsGap(d));}
+function hasSchoolContacts(d){return (enOf(d).schools||[]).some(x=>x&&x.note&&/contact|lead|teacher|coordinator|facilitator|liaison/i.test(x.note));}
+const LEVEL_RANK={detailed:0,partial:1,limited:2};
+function rowInfo(k){
+  const d=D[k];
+  return {k,d,name:d.name,level:LEVEL_RANK[d.level],ft:{yes:0,selective:1,no:2}[d.fullTimeStatus],appeals:appealsGap(d)?1:0,essa:d.essa?0:1,ident:d.identified?d.identified.pct:-1,coord:coordName(d),
+    screen:(d.scr&&d.scr.g.length)?Math.min.apply(null,d.scr.g):99,xfer:d.transfer?0:1,dts:-((d.dates||[]).length)};
+}
+function renderAllIfOpen(){if($("all-block").open)renderAll();else APP.tableStale=true;}   /* a closed section is rebuilt when it is opened */
+function renderAll(){
+  APP.tableStale=false;
+  const t=$("all-table");const refocus=t.contains(document.activeElement)?document.activeElement.dataset.sort:null;t.replaceChildren();
+  const cols=[["name","School system name","School system"],["ft","Center, magnet, or selective","Center, magnet, or selective"],["screen","Screening grades","Screening grades"],["appeals","Appeals published","Appeals published"],["xfer",
+    "Transfer steps","Transfer steps"],["dts","Dates listed","Dates listed"],["essa","ESSA plan","ESSA plan"],["ident","Identified","Identified"],["coord","GT coordinator","GT coordinator"]];
+  const head=el("tr");
+    cols.forEach(([key,label])=>{const th=el("th");th.setAttribute("scope","col");const on=APP.sortKey===key;if(on)th.setAttribute("aria-sort",APP.sortDir>0?"ascending":"descending");
+    const b=el("button");b.type="button";b.dataset.sort=key;b.textContent=tr(label);b.setAttribute("aria-describedby","desc-sort");
+    if(on){const arrow=el("span");arrow.setAttribute("aria-hidden","true");arrow.textContent=APP.sortDir>0?" ▲":" ▼";b.append(arrow);}
+    b.addEventListener("click",()=>{if(APP.sortKey===key)APP.sortDir=-APP.sortDir;else{APP.sortKey=key;APP.sortDir=1;}renderAll();});
+    th.append(b);head.append(th);});
+  const ss=$("f-sort");ss.replaceChildren();cols.forEach(([key,label])=>{const o=el("option");o.value=key;o.textContent=tr(label);ss.append(o);});ss.value=APP.sortKey;ss.setAttribute("aria-label",trf("Sort by {c}",{c:tr((cols.find(c=>c[0]===APP.sortKey)||cols[0])[1])}));
+  head.append(el("th","",'<span class="sr-only">'+esc(tr("Open"))+'</span>'));
+  const thead=el("thead");thead.append(head);t.append(thead);
+  let rows=Object.keys(D).map(rowInfo);
+  if($("f-ft").checked) rows=rows.filter(r=>r.d.fullTimeStatus!=="no");
+  if($("f-appeal").checked) rows=rows.filter(r=>!r.appeals);
+  if($("f-essa").checked) rows=rows.filter(r=>r.d.essa);
+  if($("f-deadline").checked) rows=rows.filter(r=>hasDeadline(r.d));
+  if($("f-xfer").checked) rows=rows.filter(r=>r.d.transfer);
+  if($("f-dates").checked) rows=rows.filter(r=>(r.d.dates||[]).length>0);
+  if($("f-school").checked) rows=rows.filter(r=>hasSchoolContacts(r.d));
+  const sg=$("f-grade").value; if(sg!==""){const gn=Number(sg);rows=rows.filter(r=>r.d.scr&&r.d.scr.g.includes(gn));}
+  rows.sort((a,b)=>{const x=a[APP.sortKey],y=b[APP.sortKey];return (typeof x==="string"?COLL.compare(x,y):x-y)*APP.sortDir||COLL.compare(a.name,b.name);});
+  const tb=el("tbody");
+  rows.forEach(r=>{
+    const tr_=el("tr");
+    const essa=safeUrl(r.d.essa);
+    const cells=[r.d.name,ftLabel(r.d),r.d.scr?scrText(r.d):tr("Not found"),appealCell(r.d),r.d.transfer?tr("Yes"):tr("Not found"),(r.d.dates||[]).length?String((r.d.dates||[]).length):tr("none"),null,r.d.identified?r.d.identified.pct+"%":"—",r.coord];
+    cells.forEach((c,i)=>{
+      const td=el(i===0?"th":"td");if(i===0)td.setAttribute("scope","row");td.setAttribute("data-l",tr(cols[i][1]));
+      if(i===6&&essa) setHTML(td,extLink(essa,esc(tr("Link"))));
+      else td.textContent=i===6?tr("none"):String(c==null?"":c);
+      tr_.append(td);
+    });
+    const td=el("td");const b=el("button");b.textContent=tr("Open");b.type="button";b.className="open";b.setAttribute("aria-label",tr("Open")+" "+r.d.name);b.addEventListener("click",
+      ()=>{$("district").value=r.k;APP.touched=true;syncControls();refreshSchools();safeRender();showResults();});td.append(b);tr_.append(td);
+    tb.append(tr_);
+  });
+  t.append(tb);
+  $("all-count").textContent=trf("{n} of 24 school systems shown.",{n:rows.length});
+  if(refocus){const b=t.querySelector('button[data-sort="'+refocus+'"]');if(b)b.focus();}
+}
+
+/* ---------- language, audience, static text ---------- */
+const STATIC=[];
+/* Regions the page rewrites itself carry data-dyn in the markup, so static text collection skips them. */
+const DYN_SEL="[data-dyn],[data-nt],[data-rich],script,style,noscript,textarea";
+function collectStatic(){
+  const w=document.createTreeWalker(document.querySelector(".wrap"),NodeFilter.SHOW_TEXT);
+  let n;
+  while((n=w.nextNode())){
+    const raw=n.nodeValue; if(!raw.trim()) continue;
+    const p=n.parentElement; if(!p||p.closest(DYN_SEL)) continue;
+    const m=raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    STATIC.push({n,pre:m[1],core:m[2],post:m[3]});
+  }
+  document.querySelectorAll("[aria-label]").forEach(e=>{if(!e.closest("[data-nt]"))e.dataset.al=e.getAttribute("aria-label");});
+}
+function applyStatic(){
+  STATIC.forEach(o=>{o.n.nodeValue=o.pre+tr(o.core)+o.post;});
+  document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",tr(e.dataset.al)));
+  document.querySelectorAll("[data-rich]").forEach(e=>{
+    const k=e.dataset.rich,sk=k+"_student",stu=studentMode();
+    setHTML(e,(stu&&(isLocal()?richOf(APP.lang,sk):RICH.en[sk]))||richOf(APP.lang,k)||RICH.en[k]);
+  });
+  document.documentElement.lang=langInfo(APP.lang)[2];document.documentElement.dir=RTL_LANGS.has(APP.lang)?"rtl":"ltr";
+  {const mt=$("mt-note");if(mt){mt.hidden=!isLocal();mt.textContent=isLocal()?tr("This translation was made by a machine and has not been reviewed by a person. If anything differs from the English page, rely on the English page."):"";}}
+}
+function renderResources(){
+  setHTML($("resources-list"),RESOURCES.filter(r=>safeUrl(r[1])).map(([t,u,dsc])=>H`<li>${raw(extLink(safeUrl(u),esc(tr(t))))}<span>${tr(dsc)}</span></li>`).join(""));
+}
+async function switchLanguage(l){
+  /* fetch the language's file if it is not loaded yet, then draw the page in it. If the file cannot be had the page stays in English and says so. */
+  const ok=await ensureLang(l);
+  if(!ok){APP.lang="en";$("lang").value="en";if(l!=="en") toast("This language could not be loaded, so the page is showing English. Reload to try again.");l="en";}
+  else if($("lang").value!==l) return;   /* the person chose another language while this one loaded; that choice draws the page */
+  setLanguage(l);
+}
+function setLanguage(l,keepAud){
+  APP.lang=l;APP.applied=l;
+  const a=$("audience");
+  a.disabled=false;a.closest("label").hidden=false;if(!keepAud)APP.aud=a.value;
+  applyDistrictLanguage(APP.lang);
+  buildGradeOptions();applyStatic();syncDropdownLabels();renderResources();renderAllIfOpen();
+  $("build").textContent=tr("District details checked")+" "+tr(DATA_CHECKED)+". "+
+    tr("This page does not save or send what you select or type; the web address may record only your school system and language.")+" "+
+    (ANALYTICS?tr("The site uses Cloudflare Web Analytics to count visits and measure page speed. Cloudflare says it sets no cookies and does not track individual visitors."):tr("It loads no outside fonts or scripts."))+
+    " "+(OFFICIAL_URL?tr("Official copy:")+" "+OFFICIAL_URL:tr("Check with the GTAC subcommittee that you have the current version."));
+  const dw=$("data-warn");if(dw){dw.hidden=!DATA_WARNINGS.length;dw.textContent=DATA_WARNINGS.length?tr("Some school system details could not be loaded correctly and were left out. Please check with your school system."):"";}
+  refreshSchools();syncControls();zipNote();
+  safeRender();
+}
+
+/* ---------- controls and URL state (district, grade, comparison, language only) ---------- */
+function syncControls(){
+  const locked=!own(D,$("district").value);
+  $("f").classList.toggle("locked",locked);
+  {const pg=$("progress");if(pg){const n=(locked?0:1)+(!locked&&$("grade").value?1:0)+(document.querySelector('input[name="status"]:checked')?1:0);pg.textContent=n&&n<3&&privIndex($("district").value)<0?trf("{n} of 3 questions answered",{n}):"";pg.hidden=!pg.textContent;}}
+  $("f").querySelectorAll("input,select").forEach(i=>{if(i.id!=="district"&&i.id!=="zip"&&i.id!=="school")i.disabled=locked;});
+  $("compare").disabled=locked;
+  if(!locked&&$("school").disabled){$("school").disabled=false;}
+  if(locked) $("school").disabled=true;
+  const yes=(document.querySelector('input[name="status"]:checked')||{}).value==="yes";
+  const m=$("c-missed"); m.disabled=yes||locked; if(yes) m.checked=false; m.closest("label").hidden=yes;
+  const g=bandOf(gradeNum($("grade").value||"4"));
+  const tr_=$("c-transition"); tr_.disabled=(g==="912")||locked; if(g==="912") tr_.checked=false; tr_.closest("label").hidden=(g==="912");
+}
+function writeHash(st){
+  if(!APP.touched) return;
+  try{const h=new URLSearchParams();if(st.d)h.set("d",st.d);if(APP.lang!=="en")h.set("l",APP.lang);history.replaceState(null,"","#"+h.toString());}catch(e){}
+}
+function readHash(){
+  /* each parameter is read on its own, so one bad value never skips the rest, and a real failure is recorded */
+  let h;
+  try{h=new URLSearchParams(location.hash.replace(/^#/,""));}catch(e){reportError("hash",e);return;}
+  const d=h.get("d"),g=h.get("g"),c=h.get("cmp"),l=h.get("l"),gr=h.get("gr");
+  let any=false;
+  const step=f=>{try{f();}catch(e){reportError("hash",e);}};
+  step(()=>{if(own(D,d)||privIndex(d)>=0){$("district").value=d;any=true;}});
+  step(()=>{if(GRADE_LIST.includes(gr)){$("grade").value=gr;any=true;}else if(own(BAND_DEFAULT,g)){$("grade").value=BAND_DEFAULT[g];any=true;}});
+  step(()=>{if(own(D,c)){$("compare").value=c;any=true;}});
+  step(()=>{if(l&&l!=="en"&&LANG_LIST.some(x=>x[0]===l)){$("lang").value=l;APP.lang=l;}});
+  if(any) APP.touched=true;
+}
+function refreshSchools(){
+  SM.d=null;
+  const dl=$("school-list"); dl.replaceChildren();
+  const has=own(D,$("district").value),sc=$("school");
+  sc.disabled=!has; if(!has) sc.value="";
+  sc.placeholder=tr(has?"School name":"Choose a school system first");
+  const d=has?D[$("district").value]:null;
+  const gv=$("grade").value,gn=gv===""?null:gradeNum(gv);
+  ((d&&d.schools)||[]).filter(x=>{if(gn===null)return true;const c=LV_CODE[x.level];return !c||LEVEL_GRADES[c].includes(gv==="pk"?"pk":gv==="k"?"k":String(gn));}).forEach(x=>{const o=document.createElement("option");o.value=x.name;if(x.level)o.label=tr(x.level);dl.append(o);});
+}
+function updateCounts(){
+  document.querySelectorAll("details.fold").forEach(f=>{
+    const out=f.querySelector(".count"); if(!out) return;
+    /* Only the checklists keep a count. A single date or dropdown already shows its own value, so a count of one adds nothing. */
+    if(f.dataset.scope!=="checks"){out.textContent="";return;}
+    const n=f.querySelectorAll(".checks input:checked").length;
+    out.textContent=n?" · "+trf("{n} selected",{n}):"";
+  });
+}
+/* One sequence for "the school system changed", used by the dropdown and the ZIP lookup (a ZIP keeps what was typed in the ZIP box). */
+function districtChanged(fromZip){
+  if(!fromZip){$("zip").value="";$("zip-note").textContent="";}
+  $("school").value="";
+  syncGradeLimit();syncCompare();refreshSchools();syncControls();
+}
+function zipLookup(){
+  const z=$("zip").value.replace(/\D/g,"").slice(0,5);
+  $("zip").value=z;
+  const k=zipNote();
+  if(!k) return;
+  $("district").value=k; APP.touched=true; districtChanged(true);
+  safeRender();
+}
+function zipNote(){   /* writes the line under the ZIP box and returns the school system it found; changes nothing else */
+  const z=$("zip").value, note=$("zip-note");
+  if(z.length<5){note.textContent="";return "";}
+  const k=own(ZIP_TO_KEY,z)&&own(D,ZIP_TO_KEY[z])?ZIP_TO_KEY[z]:"";
+  note.textContent=k?trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name}):tr("That ZIP code is not in our Maryland list.");
+  return k;
+}
+function syncDropdownLabels(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");
+  const ot=$("o-title");if(ot&&!$("district").value)ot.textContent=tr("What this school system offers");
+  const d0=$("district").options[0];if(d0&&d0.value==="")d0.textContent=tr("Choose your school system");
+  const c0=$("compare").options[0];if(c0&&c0.value==="")c0.textContent=tr("No comparison");}
+function populateControls(){
+  const keys=Object.keys(D).sort((a,b)=>COLL.compare(D[a].name,D[b].name));
+  const sel=$("district"),cmp=$("compare");
+  const none=document.createElement("option");none.value="";none.textContent="No comparison";none.dataset.none="1";cmp.append(none);
+  const gPub=document.createElement("optgroup"),gPriv=document.createElement("optgroup");gPub.id="grp-pub";gPriv.id="grp-priv";sel.append(gPub);
+  keys.forEach(k=>{
+    const o=document.createElement("option");o.value=k;o.textContent=D[k].name;gPub.append(o);
+    const c=document.createElement("option");c.value=k;c.textContent=D[k].name;cmp.append(c);CMP_OPTS[k]=c;
+  });
+  sel.append(gPriv);
+  PRIVATE.schools.map((x,i)=>[x[0],i]).sort((a,b)=>COLL.compare(a[0],b[0])).forEach(([n,i])=>{const o=document.createElement("option");o.value="p:"+i;o.textContent=n;gPriv.append(o);});
+  syncDropdownLabels();
+  sel.value="";
+  buildGradeOptions();
+  collectStatic();
+  readHash();
+  refreshSchools();
+  syncCompare();
+  syncControls();
+}
+function wireForm(){
+  $("f").addEventListener("change",guard("form",e=>{
+    APP.touched=true;
+    if(e.target&&e.target.id==="district") districtChanged(false);
+    if(e.target&&e.target.id==="school")syncGradeLimit();
+    if(e.target&&e.target.id==="grade")refreshSchools();
+    syncControls();safeRender();
+  }));
+  $("compare").addEventListener("change",guard("compare",()=>{APP.touched=true;syncControls();safeRender();}));   /* the compare box lives with the background section, outside the form */
+  $("f").addEventListener("input",guard("form",e=>{if(e.target&&e.target.id==="zip")zipLookup();if(e.target&&(e.target.id==="school")){APP.touched=true;syncGradeLimit();safeRender();}}));
+  $("f").addEventListener("submit",e=>e.preventDefault());
+  /* the address bar can be edited by hand or with Back and Forward; the page follows it (replaceState in writeHash does not fire this) */
+  window.addEventListener("hashchange",guard("hash",()=>{readHash();districtChanged(true);const after=()=>{buildGradeOptions();syncControls();safeRender();};if($("lang").value!==APP.lang||APP.applied!==APP.lang)return switchLanguage(APP.lang).then(after);after();}));
+  $("lang").addEventListener("change",guard("language",()=>switchLanguage($("lang").value)));
+}
+function wireNavigation(){
+  $("see-results").addEventListener("click",guard("nav",()=>{if(window.matchMedia("(max-width:860px)").matches)$("f").classList.add("collapsed");const h=$("r-title");
+    h.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});h.focus({preventScroll:true});}));
+  const expandForm=()=>{$("f").classList.remove("collapsed");};
+  $("answers-change").addEventListener("click",guard("nav",()=>{expandForm();const f=$("district");f.scrollIntoView({behavior:"auto",block:"center"});f.focus({preventScroll:true});}));
+  $("edit-answers").addEventListener("click",guard("nav",()=>{expandForm();const f=$("district");f.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});f.focus({preventScroll:true});}));
+}
+function wireButtons(){
+  $("all-block").addEventListener("toggle",guard("table",()=>{if($("all-block").open&&APP.tableStale)renderAll();}));
+  $("audience").addEventListener("change",guard("audience",()=>{APP.aud=$("audience").value;setLanguage(APP.lang,true);}));
+  $("copy").addEventListener("click",guard("copy",exclusive("copy",copySummary)));
+  $("print").addEventListener("click",()=>window.print());
+  $("copylink").addEventListener("click",guard("copy link",exclusive("copylink",()=>copyText(location.href,tr("Link copied"),true))));
+  $("start-over").addEventListener("click",guard("start over",startOver));
+  $("report-top").addEventListener("click",()=>$("report").click());
+  {const menu=$("share-menu");
+   menu.querySelectorAll(".menu-item").forEach(b=>b.addEventListener("click",()=>{menu.open=false;}));
+   menu.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}});
+   document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});}
+  document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=$(a.dataset.go);if(!t)return;
+    const f=t.tagName==="DETAILS"?(t.open=true,t.querySelector("summary")):t;
+    t.scrollIntoView({behavior:motion(),block:"start"});if(f.matches("a[href],input,select,button,textarea,summary,[tabindex]"))f.focus({preventScroll:true});}));
+  $("plan").addEventListener("click",guard("plan",exclusive("plan",()=>{const d=currentDistrict();if(!d){chooseFirst();return;}return downloadDocx("gt-plan-"+slug(d.short)+".docx",summary(),true);})));
+  $("ics").addEventListener("click",guard("calendar",exclusive("ics",downloadCalendar)));
+  $("report").addEventListener("click",guard("report",exclusive("report",reportCorrection)));
+}
+function wireLetter(){
+  $("letter-type").addEventListener("change",guard("letter",()=>{APP.letterDirty=false;refreshLetter(true);}));
+  ["l-parent","l-child","l-contact"].forEach(id=>$(id).addEventListener("input",guard("letter names",nameFieldsChanged)));
+  $("letter-text").addEventListener("input",()=>{APP.letterDirty=true;});
+  $("letter-regen").addEventListener("click",guard("letter",()=>{refreshLetter(true);$("letter-text").focus();}));
+  $("letter-copy").addEventListener("click",guard("letter copy",exclusive("lcopy",()=>copyText($("letter-text").value))));
+  $("letter-download").addEventListener("click",guard("letter download",exclusive("ldl",()=>{const d=currentDistrict();if(!d){chooseFirst();return;}return downloadDocx("gt-letter-"+$("letter-type").value+"-"+slug(d.short)+".docx",$("letter-text").value,false);})));
+}
+function wireTable(){
+  ["f-ft","f-appeal","f-essa","f-deadline","f-xfer","f-dates","f-school","f-grade"].forEach(id=>$(id).addEventListener("change",guard("table",renderAll)));
+  $("f-sort").addEventListener("change",guard("table",()=>{APP.sortKey=$("f-sort").value;APP.sortDir=1;renderAll();}));
+}
+function wirePrint(){
+  let printState=[];
+  window.addEventListener("beforeprint",()=>{printState=[...document.querySelectorAll("details")].map(d=>[d,d.open]);printState.forEach(([d])=>{d.open=true;});});
+  window.addEventListener("afterprint",()=>{printState.forEach(([d,o])=>{d.open=o;});printState=[];});
+}
+function finishStartup(){
+  const ready=()=>{updateCounts();document.querySelectorAll("details.fold").forEach(f=>{const c=f.querySelector(".count");if(c&&c.textContent)f.open=true;});document.documentElement.className="";};
+  if(APP.lang==="en"){setLanguage("en");ready();}else switchLanguage(APP.lang).then(ready,e=>{reportError("start",e);ready();});   /* a language other than English waits (hidden, at most 3 seconds) for its file */
+}
+try{(function init(){
+  populateControls();wireForm();wireNavigation();wireButtons();wireLetter();wireTable();wirePrint();finishStartup();
+})();}catch(e){
+  /* startup failed: say so in plain words instead of leaving a page that looks broken for no reason */
+  reportError("start",e);
+  const n=document.createElement("p");n.className="notice";n.setAttribute("role","alert");
+  n.textContent="The tool could not start. Reload the page. If this keeps happening, tell the GTAC Student/Family Subcommittee and use Copy diagnostics at the bottom of the page.";
+  const w=document.querySelector(".wrap"); if(w) w.prepend(n);
+}
+if(APP.lang==="en") document.documentElement.className="";
+$("diag").addEventListener("click",guard("diagnostics",()=>{copyText(diagnosticsText(),tr("Diagnostics copied. Paste them into an email to the GTAC Student/Family Subcommittee."),true);}));
+
