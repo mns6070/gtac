@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-U4hdTsxF8XAJGgWD/VpdlCAnqQlYfrFl0uu/lX/YfiI=' https://static.cloudflareinsights.com; style-src 'sha256-f8efGj8spHAuW3ShF5LwEFclPc6d21CQ8d4jumkI/5o='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxLCoji+rc5oNwEandxoohKWW9PySxTPce38xM4BBUs=' 'sha256-t6ghNZnc446EwMlUtGd+c0d4rJL8JPrx+LrFXn63cEE=' https://static.cloudflareinsights.com; style-src 'sha256-iwlL2UatNg2v0pjvjX21ragi6KiT5sailvCacmQ0l6A='; img-src data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GT Pathways Finder</title>
@@ -51,6 +51,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var
 .pend body{visibility:hidden}
 :lang(zh-Hans),:lang(ko){line-height:1.7}
 :lang(am){line-height:1.8}
+:lang(ur){line-height:1.9}
+:lang(ur) :is(.hero p,.result-head h2,legend,.brand-t,.head-actions .btns button){line-height:1.9;letter-spacing:0}
+:lang(ur) select{padding-top:4px;padding-bottom:4px}
 :lang(ur) .hero h1{line-height:1.9;letter-spacing:0;margin-top:14px}   /* Urdu script is tall and slants down, so its lines need more room */
 .proto.slim{background:transparent;border:1px solid var(--flag);border-left-width:4px;padding:6px 12px;margin:var(--s2) 0 0;font-size:var(--t-sm)}
 .topbar{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;justify-content:space-between;margin-bottom:var(--s3)}
@@ -352,6 +355,11 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 [dir=rtl] .proto.slim{border-left-width:1px;border-right-width:4px}
 [dir=rtl] .example{margin-left:0;margin-right:8px}
 [dir=rtl] fieldset{padding:0 44px 0 0}
+[dir=rtl] .zone-h{padding:2px 12px 2px 0;border-left:0;border-right:6px solid var(--stop)}
+[dir=rtl] details.fold>summary::after{content:"\25C2";margin-left:0;margin-right:auto}
+[dir=rtl] details.block>summary::after{content:"\25C2"}
+[dir=rtl] details.block[open]>summary::after,[dir=rtl] details.fold[open]>summary::after{content:"\25BE"}
+[dir=rtl] :is(.ltr,a[href^="tel:"],a[href^="mailto:"]){direction:ltr;unicode-bidi:isolate}
 [dir=rtl] fieldset:not(:last-of-type)::before{left:auto;right:13px}
 [dir=rtl] legend .n{left:auto;right:0}
 [dir=rtl] .law ul,[dir=rtl] .block ul{padding-left:0;padding-right:20px}
@@ -361,7 +369,6 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 [dir=rtl] #all-table th,[dir=rtl] #all-table td,[dir=rtl] #all-table tbody th,[dir=rtl] #all-table th button,[dir=rtl] .menu-item{text-align:right}
 [dir=rtl] #all-table tbody th,[dir=rtl] #all-table thead th:first-child{left:auto;right:0}
 [dir=rtl] .card-list{padding-left:0;padding-right:18px}
-[dir=rtl] details.fold>summary::after{content:"\25C2";margin-left:0;margin-right:auto}
 [dir=rtl] .totop-row{text-align:left}
 [dir=rtl] .menu-list{right:auto;left:0}
 [dir=rtl] .pick li{padding-left:0;padding-right:26px}
@@ -941,9 +948,12 @@ function contactHTML(label,v){
     if(v.email) parts.push('<span class="line">'+linkifyContact("Email",v.email)+'</span>');
     return parts.length?'<span class="person">'+parts.join("")+'</span>':"";
   }
+  if(isAddress(v)) return addressHTML(v);
   if(typeof v==="string"){const nr=nameRoleHTML(v);if(nr) return nr;}   /* "Name, Job title": name in bold, title under it, like every structured contact */
   return linkifyContact(label,v);
 }
+function isAddress(v){return typeof v==="string"&&/\bMD \d{5}\b/.test(v)&&!v.includes("@");}
+function addressHTML(v){return '<span class="ltr">'+esc(v)+"</span>";}   /* an English address keeps its order inside right to left text */
 const ONE_NAME="(?:[A-Z][A-Za-z.'’-]*)(?:\\s+(?:(?:de|la|van|von|der|del|di|le|st\\.?)|[A-Z][A-Za-z.'’-]*)){1,4}";
 const PERSON_NAME=new RegExp("^"+ONE_NAME+"(?:\\s+and\\s+"+ONE_NAME+")?$");   /* one person, or two joined by "and" */
 function nameRoleHTML(v){   /* a plain "Name, Job title" string, shown the same way as a structured contact */
@@ -1452,7 +1462,7 @@ function buildContacts(d,st){
   groups.forEach(g=>{if(/^(AP|IB) coordinators$/i.test(g.k)&&Array.isArray(g.v)){g.v=g.v.filter(x=>!(x&&typeof x==="object"&&x.email&&seenEm[String(x.email).toLowerCase()]));}});
   groups.forEach(g=>{const html=contactHTML(g.k,g.v);if(!html)return;const extra=g.x.map(([k2,v2])=>contactHTML(k2,v2)).filter(Boolean).map(h=>'<div class="cx">'+h+'</div>').join("");const w=el("div");w.append(el("div","k",esc(g.k)));w.append(el("div","v",html+extra));c.append(w);});
   if(d.msde&&d.msde.supt){const lab=tr("Superintendent"),w=el("div");w.append(el("div","k",esc(lab)));
-    w.append(el("div","v",contactHTML(lab,d.msde.supt)+(d.msde.addr?'<div class="cx">'+esc(d.msde.addr)+"</div>":"")));c.append(w);}
+    w.append(el("div","v",contactHTML(lab,d.msde.supt)+(d.msde.addr?'<div class="cx">'+addressHTML(d.msde.addr)+"</div>":"")));c.append(w);}
   return c;
 }
 function buildSummaries(d,st,now,steps){
@@ -1968,7 +1978,7 @@ function setLanguage(l,keepAud){
     (ANALYTICS?tr("The site uses Cloudflare Web Analytics to count visits and measure page speed. Cloudflare says it sets no cookies and does not track individual visitors."):tr("It loads no outside fonts or scripts."))+
     " "+(OFFICIAL_URL?tr("Official copy:")+" "+OFFICIAL_URL:tr("Check with the GTAC subcommittee that you have the current version."));
   const dw=$("data-warn");if(dw){dw.hidden=!DATA_WARNINGS.length;dw.textContent=DATA_WARNINGS.length?tr("Some school system details could not be loaded correctly and were left out. Please check with your school system."):"";}
-  refreshSchools();
+  refreshSchools();syncControls();zipNote();
   safeRender();
 }
 
@@ -2029,14 +2039,19 @@ function districtChanged(fromZip){
   syncGradeLimit();syncCompare();refreshSchools();syncControls();
 }
 function zipLookup(){
-  const z=$("zip").value.replace(/\D/g,"").slice(0,5), note=$("zip-note");
+  const z=$("zip").value.replace(/\D/g,"").slice(0,5);
   $("zip").value=z;
-  if(z.length<5){note.textContent="";return;}
-  const k=own(ZIP_TO_KEY,z)&&own(D,ZIP_TO_KEY[z])?ZIP_TO_KEY[z]:undefined;
-  if(!k){note.textContent=tr("That ZIP code is not in our Maryland list.");return;}
+  const k=zipNote();
+  if(!k) return;
   $("district").value=k; APP.touched=true; districtChanged(true);
-  note.textContent=trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name});
   safeRender();
+}
+function zipNote(){   /* writes the line under the ZIP box and returns the school system it found; changes nothing else */
+  const z=$("zip").value, note=$("zip-note");
+  if(z.length<5){note.textContent="";return "";}
+  const k=own(ZIP_TO_KEY,z)&&own(D,ZIP_TO_KEY[z])?ZIP_TO_KEY[z]:"";
+  note.textContent=k?trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name}):tr("That ZIP code is not in our Maryland list.");
+  return k;
 }
 function syncDropdownLabels(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");
   const ot=$("o-title");if(ot&&!$("district").value)ot.textContent=tr("What this school system offers");
