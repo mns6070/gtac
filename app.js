@@ -858,7 +858,7 @@ function renderPrivateSchool(i){
   box.append(ol);
   if(dd){const b=el("button","copy alt mt8",esc(trf("See what {d} offers its public school students",{d:dd.short})));b.type="button";
     b.addEventListener("click",()=>{$("district").value=key;APP.touched=true;districtChanged(false);safeRender();showResults();});box.append(b);}
-  box.append(el("p","note",esc(trf("From the AIMS member directory, {m}. Only schools that belong to AIMS are listed, so other private schools are not shown.",{m:tr("December 2026")}))));
+  box.append(el("p","note",esc(trf("From the AIMS member directory and the schools' own websites, {m}. Only schools that belong to AIMS are listed, so other private schools are not shown.",{m:tr("December 2026")}))));
   $("pick").replaceChildren(...box.childNodes);$("pick").hidden=false;
   writeHash({d:"p:"+i});
 }
