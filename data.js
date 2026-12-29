@@ -1330,7 +1330,7 @@ const D={
     [
      "yes",
      "Individualized Learning Plan (ILP)",
-     "Written with the GAL lead, teachers, parents, and the student within three months of identification, reviewed each year, with progress updates each quarter."
+     "Written with the GAL lead, teachers, parents, and the student within three months of identification, reviewed each year, with progress updates each quarter. The plan covers academic, social, and emotional support."
     ],
     ["ask","Formal identification request","Parents can submit the online form at any grade."]
    ]
@@ -7344,29 +7344,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.5821ace4.json","5821ace46839005231cf40325c8b17b0ba28d2a3f7e412d639ba9866d526220b"],
- "es":["lang/es.c83f66da.json","c83f66daa70368addd8bda4d908d673ff18bc7f4e59f97bdc737d8262d1cb34d"],
- "fr":["lang/fr.936621c3.json","936621c338a4a35d30b2344c447cff17b6428c99d70ebab20455bc8df3f39c94"],
- "ko":["lang/ko.23404bad.json","23404badcb80cb0e040e00ae424e9f951babc2c4ca432701c1d01fc326da97a0"],
- "pt":["lang/pt.605bd1af.json","605bd1afd550c335a9df5d879e5778ce6311ffadb684638540da286e3b271e94"],
- "vi":["lang/vi.7789712f.json","7789712f89d4d3348949b860e4f9797ac2cce33a27bb5aa5644b98478f647405"],
- "zh":["lang/zh.55eca22a.json","55eca22aab15e8187f8d7e37d9fbeb37bb3960a9f7e5907588fb4157d4716948"],
- "ar":["lang/ar.d8a30fda.json","d8a30fda5e759dffd78f086bc6dac3eb25c1d9baf113b8a7c51bc7833accba57"],
- "bn":["lang/bn.a41d0a52.json","a41d0a529d64ef34b9f80fcee3a69b8a524a530a2505a076ef83ad7794d435e6"],
- "my":["lang/my.a0910553.json","a09105536498d03b1188b177ef5fdebae492a4133778d06b975b82aab58e1921"],
- "zh-Hant":["lang/zh-Hant.1e892ae8.json","1e892ae8089fd8342dc446ffd72d6e092d31611e2c3cc61745561b15c5e1a427"],
- "prs":["lang/prs.5623fa00.json","5623fa00f9ee3a3ca17dac37f20853478e5e3f188ac0950079f06922fd3b60e7"],
- "gu":["lang/gu.d597bec7.json","d597bec7ed942fb0eceb314a3a553a4f586016ae24f98e354857295a4f3cf952"],
- "ht":["lang/ht.9301dd0a.json","9301dd0a4292bf66d9658b6da7e3091bf0d7cb739b2e0a1545c1e03f52a87cdd"],
- "he":["lang/he.ac1795f0.json","ac1795f006a1e74716a11ad1f9d594b12bb33667607faf9e5c0eaf22c73050c9"],
- "hi":["lang/hi.33824bb1.json","33824bb127562b35a98313cf19d2d213b257aa322e86786a315b71849712aa49"],
- "ja":["lang/ja.733160ad.json","733160ad98f688d8e90a46d88f4a5c1b16cf3064b08f03889af9727e5d8e03eb"],
- "ne":["lang/ne.aaf7daa6.json","aaf7daa6a593e2714bfbaebba9a03afa3c1f4d4d8ab2caf3e5f2840d1c666ee3"],
- "ps":["lang/ps.887302ae.json","887302ae093dd260c228b235cc5ae93e0800c3e69ef38619335b71f96c614272"],
- "pl":["lang/pl.b59566b7.json","b59566b71033cb52238e42e2f84ca2cb1c02fe6613b5f851e168ea79d6c94791"],
- "ru":["lang/ru.b233b1d9.json","b233b1d9952b8fab8595cf50d4d75735fd574d872dcd1855ab369c1dc9145406"],
- "tl":["lang/tl.ff0e90c3.json","ff0e90c326a472ce234f0b8ed5ce5459be30cd1a80e585cf1ef3687fe1f921a1"],
- "tr":["lang/tr.b9688820.json","b96888205edaf4e700858f0b76173e2e201c9efe34ab968af74e4e31f04bf2b3"],
- "ur":["lang/ur.87488cd6.json","87488cd6f9d56a3f1c3317ee6a9c14c8c6251492c1733ae52a108409a4dc1dd1"],
- "yo":["lang/yo.29166487.json","291664870e0cf2564a41cf9cb5146f1d23d283ff82f1b0840038a4299dc3a809"]
+ "am":["lang/am.4cb458a1.json","4cb458a195028dc8117d9efaa53f3f503e614f9bed5f0892d1a3644a4551578a"],
+ "es":["lang/es.8402dd9d.json","8402dd9db63cb540276933c61212498f22595c557b2e9486a9955b77a33bc50e"],
+ "fr":["lang/fr.0b780b36.json","0b780b366e14999cd2eef52051da3f7844eaa6cbc4dbb6fdbb30501f18f86fcd"],
+ "ko":["lang/ko.bbcdc177.json","bbcdc177a806d2ee7fb7d786e379ab941723726e452410fc051f75c2906bc05d"],
+ "pt":["lang/pt.2e5fbe3f.json","2e5fbe3f6a6c0ac387cd36d9bb8f1a756783896afac22f4849686b5d82de130d"],
+ "vi":["lang/vi.9c0a90c5.json","9c0a90c53afae664d224ab2e061b23fa45dd0c17b9cc7c95e36d9a65f72861ea"],
+ "zh":["lang/zh.1b82f230.json","1b82f2307a8dead88bac1cc29482f2081e8bf70c1236aad50d96e26f76423d21"],
+ "ar":["lang/ar.80c1c394.json","80c1c394110bd0571d9dac06d3b141f384632c2eda5717598d2cf7c48628697b"],
+ "bn":["lang/bn.a34ed719.json","a34ed71959746e1095fb437e8bc1614990d8b3fdfca4743177ef8161f484b7f2"],
+ "my":["lang/my.43129faf.json","43129faf466299a48060962705def9afbe5dbfb729f5dc93151ed98816870236"],
+ "zh-Hant":["lang/zh-Hant.a38a0ddf.json","a38a0ddfdadb84ad14eafcdd85b52edbb00f51173f9cb6dfa84acb99b9db9775"],
+ "prs":["lang/prs.f0730316.json","f0730316f5642cff1877b46cf0babc15a624e640ef346243344bbb757fc9f8aa"],
+ "gu":["lang/gu.73d2de04.json","73d2de04717e92ea568e37f81afcf7ea0a9272d718e985d387fbf49ba0d1be7d"],
+ "ht":["lang/ht.7c4d2117.json","7c4d21177befeddc3e5a798119c0e28652ef5dc95a71ecb13d80ca4a6dec8f7b"],
+ "he":["lang/he.d5169609.json","d516960953325d54fc80a7e6a88dcf7acfb594dc3c6e21b18374ede0126345f9"],
+ "hi":["lang/hi.c8563fe5.json","c8563fe51c60034e1bb13de1b17bc8d421c04fe7491010ee721a562564b1e33d"],
+ "ja":["lang/ja.76ed6377.json","76ed63777a7e8b9ff36eb52afa9ec9f30d8a3b614f49877eed6bc6c88b31be17"],
+ "ne":["lang/ne.03709820.json","03709820fd8b4eadf73e9ddf7a7120b6ae903564ebba17dde3e64f217969f567"],
+ "ps":["lang/ps.2f34206f.json","2f34206fbc38251dad1e5ef8ea2510c52f93521e5e68b682edc069533d5fa70a"],
+ "pl":["lang/pl.1278d5a3.json","1278d5a3443e793f307a302cf16c93a25417301a6a3c7a9788edbe6173ac4079"],
+ "ru":["lang/ru.c3f67fc0.json","c3f67fc0d84a7eb2e50f4b27501e55659d3fc8dabbd0f795bf0d563429e6ace2"],
+ "tl":["lang/tl.6b1f5899.json","6b1f58992b30867dad200246dc9734180db5342859c12481ea1ca3a558d857e8"],
+ "tr":["lang/tr.11d766f0.json","11d766f036d274a84362e921f08e40a4da5931c44a8b0b9b8f155c53997e3910"],
+ "ur":["lang/ur.2ecd14d0.json","2ecd14d0cc1d4d2d33d6c915768c2cef529af250de1326703d5fba96e3e7040a"],
+ "yo":["lang/yo.7b2a361f.json","7b2a361fe575536ce7042a6b2462d40205a990db27a6c37d06ed76d3152106df"]
 };
