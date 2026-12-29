@@ -126,7 +126,9 @@ const D={
     "startText":"October 5, 2026, at noon",
     "end":"2026-11-05T12:00:00",
     "endText":"November 5, 2026, at noon"
-   }
+   },
+   {"label":"CogAT screening (grades 2 and 5)","start":"2026-10-28T00:00:00","startText":"October 28, 2026","end":"2026-11-13T23:59:00","endText":"November 13, 2026"},
+   {"label":"CogAT screening (grade 7)","start":"2026-11-04T00:00:00","startText":"November 4, 2026","end":"2026-11-11T23:59:00","endText":"November 11, 2026"}
   ],
   "appeal":{
    "days":60,
@@ -138,9 +140,9 @@ const D={
   },
   "url":"https://www.aacps.org/page/advanced-learning-gt-alpsadvanced-placement",
   "screening":[
-   "Universal screening in grade 2 happens in the spring and uses the Cognitive Abilities Test (CogAT), the i-Ready diagnostic, and the Primary Talent Development portfolio.",
-   "Universal screening in grade 5 happens in the winter and uses the CogAT, i-Ready, and teacher rating scales (the Renzulli scales).",
-   "Universal screening in grade 7 happens in the summer after seventh grade and uses the same three measures.",
+   "Universal screening in grade 2 uses the Cognitive Abilities Test (CogAT), the i-Ready diagnostic, and the Primary Talent Development portfolio, and parents are notified in the spring.",
+   "Universal screening in grade 5 uses the CogAT, i-Ready, and teacher rating scales (the Renzulli scales), and parents are notified in the winter.",
+   "Universal screening in grade 7 uses the same three measures, and parents are notified in the summer after seventh grade.",
    "Students not yet identified as Gifted in both reading and math are screened again in grades 5 and 7, and students never lose a designation they already have.",
    "Typically, 10 percent of a grade level is identified as Gifted and 15 percent as Advanced, and both groups receive ALPs service.",
    "Results are emailed through PowerSchool.",
@@ -186,7 +188,7 @@ const D={
     [
      "yes",
      "Universal screening in grade 5",
-     "Winter, using the CogAT, i-Ready, and teacher rating scales. Students not identified as Gifted in both reading and math are screened again."
+     "The CogAT is given in the fall, and parents are notified in the winter. Students not identified as Gifted in both reading and math are screened again."
     ],
     [
      "ask",
@@ -218,7 +220,7 @@ const D={
     [
      "yes",
      "Universal screening in grade 7",
-     "Summer after seventh grade, using the CogAT, i-Ready, and teacher rating scales. Students not identified as Gifted in both reading and math are screened again."
+     "The CogAT is given in the fall, and parents are notified in the summer after seventh grade. Students not identified as Gifted in both reading and math are screened again."
     ],
     [
      "ask",
@@ -262,7 +264,7 @@ const D={
     [
      "yes",
      "Universal screening in grade 2",
-     "Spring, using the CogAT, i-Ready, and the Primary Talent Development portfolio. Identification in grade 2 is for ALPs instruction in grades 3 to 12."
+     "The CogAT is given in the fall, and parents are notified in the spring. Identification in grade 2 is for ALPs instruction in grades 3 to 12."
     ],
     [
      "ask",
@@ -2333,6 +2335,9 @@ const D={
     "endText":"October 20, 2026, at 1 p.m."
    }
   ],
+  "essa":"https://www.bcps.org/UserFiles/Servers/Server_2744/File/2022%20Local%20Every%20Student%20Succeeds%20Act%20(ESSA)%20Consolidated%20Strategic%20Plan.pdf",
+  "essaYear":"2022",
+  "essaPage":13,
   "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt",
   "appeal":{
    "days":15,
@@ -2416,6 +2421,9 @@ const D={
   "srcDocs":"Procedure 2350.1 (December 2026) and the 2022 ESSA plan",
   "essa":"https://resources.finalsite.net/images/v1692815046/calvertnetk12mdus/dmsphzt2umtwhv6jwgmk/ESSA-Strategic-Plan-Calvert-County-2022.pdf",
   "essaYear":"2022",
+  "dates":[
+   {"label":"CogAT screening (grades 2 and 7)","start":"2026-10-01T00:00:00","startText":"October 2026","end":"2026-11-30T23:59:00","endText":"November 2026"}
+  ],
   "url":"https://www.calvertnet.k12.md.us/departments/instruction/programs/gate-stem",
   "screening":[
    "Formal identification happens in grades 2 and 7 using multiple measures such as CogAT, i-Ready, MSTAR, Woodcock-Johnson, interviews, portfolios, and nominations, and all students are screened for potential, aptitude, and achievement (Procedure 2350.1).",
@@ -2486,6 +2494,9 @@ const D={
   },
   "level":"detailed",
   "schools":[{"name":"Preston Elementary","note":"Offers jazz band and choir"},{"name":"Denton Elementary","note":"Co-teaches in ELA and math"}],
+  "dates":[
+   {"label":"Written requests for grade acceleration (kindergarten to grade 8)","end":"2027-07-01T23:59:00","endText":"July 1, 2027"}
+  ],
   "url":"https://www.carolineschools.org/page/gifted-talented/",
   "screening":[
    "Universal screening in the spring of grade 2.",
@@ -2519,7 +2530,12 @@ const D={
     ["ask","Annual reconsideration","A parent can ask for a review any year."]
    ],
    "68":[["ask","Middle school services","The district's GT page covers elementary only. Ask about advanced ELA and math placement and acceleration."]],
-   "912":[["ask","High school services","The district's GT page covers elementary only. Ask about honors, AP, and dual enrollment."]],
+   "912":[
+    ["yes","16 Advanced Placement classes at North Caroline High School",""],
+    ["yes","Dual enrollment with Chesapeake College","The district pays tuition and fees for up to two courses each semester for students who meet the college and career readiness standard."],
+    ["yes","Project Lead the Way","Biomedical science, computer science, and engineering."],
+    ["ask","High school services","The district's GT page covers elementary only. Ask how GT identification carries forward."]
+   ],
    "k2":[
     ["yes","Early talent development","Enrichment in the classroom, with push-in and pull-out sessions as schedules allow."],
     ["ask","Universal screening in spring of grade 2",""],
@@ -2736,6 +2752,9 @@ const D={
    "next":"A denial can be appealed further to the school director within 10 days."
   },
   "transfer":"A student identified as gifted and talented in math or English language arts by a previous school, in or out of state, keeps that identification if the records transfer with them.",
+  "dates":[
+   {"label":"CogAT screening (grades 2 and 6)","start":"2027-02-01T00:00:00","startText":"February 2027","end":"2027-03-31T23:59:00","endText":"March 2027"}
+  ],
   "url":"https://www.carrollk12.org/academics/gtadvanced-academic-programs",
   "screening":[
    "Universal CogAT screening in grades 2 and 6 (February and March, with scores valid for 3 years).",
@@ -2898,6 +2917,9 @@ const D={
    }
   ],
   "essa":"https://www.ccps.org/about-us/essa-consolidated-strategic-plan",
+  "dates":[
+   {"label":"CogAT screening (grade 2)","start":"2027-02-01T00:00:00","startText":"February 1, 2027","end":"2027-02-11T23:59:00","endText":"February 11, 2027"}
+  ],
   "url":"https://www.ccps.org/instruction/gifted-and-talented/home",
   "screening":[
    "Screening starts in PreK, and formal identification begins in grade 3 using multiple measures: CogAT, NWEA MAP, the Kingore Observation Inventory, product and performance ratings, and teacher, parent, self, and peer nominations.",
@@ -2977,6 +2999,50 @@ const D={
    "next":"The principal and Learning Resource Teacher hold a review meeting. Further appeals go to the Chief of Teaching and Learning or the Board of Education."
   },
   "transfer":"Students identified elsewhere should contact the school's Learning Resource Teacher.",
+  "dates":[
+   {"label":"Referrals to be screened this school year","end":"2026-12-01T23:59:00","endText":"December 1, 2026"},
+   {"label":"End of year acceleration requests","end":"2027-05-01T23:59:00","endText":"May 1, 2027"}
+  ],
+  "schools":[
+   {"name":"C. Paul Barnhart Elementary School","note":"Learning Resource Teacher: Shannon Baldwin, 301-645-9053. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Berry Elementary School","note":"Learning Resource Teacher: Jennifer Fenton, 301-638-2330. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Billingsley Elementary School","note":"Learning Resource Teacher: Joe Rubilotta, 301-753-2088. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Dr. Gustavus Brown Elementary School","note":"Learning Resource Teacher: Carollyn Correll, 301-645-1330. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Dr. James Craik Elementary School","note":"Learning Resource Teacher: Joni Rooney, 301-934-4270. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"William A. Diggs Elementary School","note":"Learning Resource Teacher: Sabrina McCabe, 301-638-7202. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Gale-Bailey Elementary School","note":"Learning Resource Teacher: Amy Tascione Hoffman, 301-743-5491. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Dr. Thomas L. Higdon Elementary School","note":"Learning Resource Teacher: Sara Raby, 301-934-4091. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Indian Head Elementary School","note":"Learning Resource Teacher: Joyce Greco-Foster, 301-743-5454. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Daniel of St. Thomas Jenifer Elementary School","note":"Learning Resource Teacher: Kyana Carter-Moore, 301-932-9603. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Malcolm Elementary School","note":"Learning Resource Teacher: Beth Berkowitz, 301-645-2691. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"T.C. Martin Elementary School","note":"Learning Resource Teacher: Gemma Phillips, 301-274-3182. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Mary H. Matula Elementary School","note":"Learning Resource Teacher: Tina Caron, 301-934-5412. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Arthur Middleton Elementary School","note":"Learning Resource Teacher: Celeste Blakeney, 301-645-3338. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Walter J. Mitchell Elementary School","note":"Learning Resource Teacher: Holly Smigal, 301-934-4687. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Mt. Hope/Nanjemoy Elementary School","note":"Learning Resource Teacher: Kara Safford, 301-246-4383. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Dr. Samuel A. Mudd Elementary School","note":"Learning Resource Teacher: Kristin Crowley, 301-645-3686. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Mary B. Neal Elementary School","note":"Learning Resource Teacher: Kelly Craft, 301-638-2617. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"J.C. Parks Elementary School","note":"Learning Resource Teacher: Maria Gardner, 301-375-7444. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"J.P. Ryon Elementary School","note":"Learning Resource Teacher: Joseph Coscia, 301-645-3090. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Margaret J. Thornton Elementary School","note":"Learning Resource Teacher: Nicholas Gardiner, 301-753-2083. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Eva Turner Elementary School","note":"Learning Resource Teacher: Ryan Thompson, 301-645-4828. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"William B. Wade Elementary School","note":"Learning Resource Teacher: Brandi Brown, 301-932-4304. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Theodore G. Davis Middle School","note":"Learning Resource Teacher: Brett Gerhart, 301-638-0858. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Glymont Middle School","note":"Learning Resource Teacher: Carla Joyner, 301-743-5422. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"John Hanson Middle School","note":"Learning Resource Teacher: Mollie Crisp-Rugila, 301-645-4520. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Matthew Henson Middle School","note":"Learning Resource Teacher: Alex Bumb, 301-375-8550. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Mattawoman Middle School","note":"Learning Resource Teacher: Doug Cunningham, 301-645-7708. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Piccowaxen Middle School","note":"Learning Resource Teacher: Melissa Scott, 301-934-1977. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Milton M. Somers Middle School","note":"Learning Resource Teacher: Kathryn Neiles, 301-934-4663. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Benjamin Stoddert Middle School","note":"Learning Resource Teacher: Linden Coscia, 301-645-1334. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Henry E. Lackey High School","note":"Counseling department: 301-743-5431. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"La Plata High School","note":"Counseling department: 301-934-1100. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Maurice J. McDonough High School","note":"Counseling department: 301-932-2944. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"North Point High School","note":"Counseling department: 301-753-1759. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"St. Charles High School","note":"Counseling department: 301-753-2090. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Thomas Stone High School","note":"Counseling department: 301-645-2601. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"},
+   {"name":"Westlake High School","note":"Counseling department: 301-645-8857. From the school system's GT page, checked December 2026.","url":"https://www.ccboe.com/page/gifted-and-talented-education-services","urlLabel":"Gifted and talented contacts"}
+  ],
   "url":"https://www.ccboe.com/page/gifted-and-talented-education-services",
   "screening":[
    "Schools screen grades 2 to 8 for Gifted and Talented Services or Talent Development Services in reading and math.",
@@ -3026,7 +3092,6 @@ const D={
    "first":"2026-08-24",
    "last":"2027-06-04",
    "supt":{"name":"Dr. Jymil Thompson","role":"Superintendent","phone":"410-228-4747"},
-   "addr":"700 Glasgow Street, Cambridge, MD 21613",
    "checked":"December 2026"
   },
   "scr":{"g":[3],"t":"Grade 3 (winter)"},
@@ -3057,7 +3122,8 @@ const D={
     "District GT coordinator",
     {"name":"Erin Fitzgerald","role":"Supervisor of Accountability, Assessments, and Gifted & Talented","phone":"410-228-4747 ext. 1037","email":"fitzgeralde@dcpsmd.org"}
    ],
-   ["Office address","700 Glasgow Street, Cambridge, MD 21613"],
+   ["Office address (until January 4, 2027)","700 Glasgow Street, Cambridge, MD 21613"],
+   ["Office address (from January 4, 2027)","828A Airpax Road, Unit 500, Cambridge, MD 21613"],
    ["At your school","Each school has a GT liaison. Ask the school office for the name."],
    [
     "AP coordinators",
@@ -3118,15 +3184,20 @@ const D={
   ],
   "srcDocs":"the Advanced Academics web pages, a board presentation (May 2025), and Regulation 400-88",
   "transfer":"New students should contact the Office of Advanced Academics, which reviews records from the previous school (they can be faxed, with a signed release). Ability scores such as CogAT, Naglieri, OLSAT, WISC-V, or Stanford-Binet can be reviewed, along with achievement scores. Homeschooled students can take the CogAT only in grades 2 and 5, during the district testing window, and the homeschool contract must be submitted in advance. Students are not retested outside the screening windows.",
-  "essa":"https://campussuite-storage.s3.amazonaws.com/prod/33903/86de7fb0-3a18-11e6-b537-22000bd8490f/2574922/d6cf3a7c-cfcf-11ed-b718-0ef0ab78c9af/file/ESSAConsolidatedStrategicPlan_2022.pdf",
-  "essaYear":"2022",
-  "essaPage":13,
-  "identified":{"pct":19.3,"scope":"students in grades 3 to 12","year":"2021 to 2022 ESSA plan"},
+  "essa":"https://www.fcps.org/UserFiles/Servers/Server_74633369/File/About/Publications/LocalConsolidatedESSAPlan_2024.pdf",
+  "essaYear":"2024 to 2025",
+  "essaPage":278,
+  "identified":{"pct":17,"scope":"students","year":"2024 to 2025 ESSA plan"},
   "appeal":{
    "to":"the school principal",
    "how":"in writing",
    "next":"If you disagree, appeal next to the Supervisor of Advanced Academics, then to the Executive Director of Accelerating Achievement and Equity."
   },
+  "schools":[
+   {"name":"Lewistown Elementary School","note":"GT contact: Teresa King (Advanced Academics). School office: 227-203-1620. From the school staff page, checked December 2026.","url":"https://les.sites.fcps.org/about_les/staff_directory","urlLabel":"School staff page"},
+   {"name":"Linganore Creek Elementary School","level":"Elementary","note":"GT contact: Sarah Wilson (G&T Liaison), sarah.wilson@fcps.org. From the school staff page, checked December 2026.","url":"https://lces.sites.fcps.org/about_lces/staff_directory","urlLabel":"School staff page"},
+   {"name":"Brunswick Middle School","note":"GT contact: Christine Brown (Advanced Academics). School office: 227-203-2200. From the school staff page, checked December 2026.","url":"https://bms.sites.fcps.org/about_bms/staff_directory","urlLabel":"School staff page"}
+  ],
   "url":"https://www.fcps.org/academics/advanced_academics/elementary_advanced",
   "screening":[
    "Universal CogAT screening in grades 2 and 5, plus grades 3 and 4 for students who have no ability score, during a testing window set each year (students are not retested outside it).",
@@ -3226,6 +3297,23 @@ const D={
    "how":"in writing",
    "next":"If the principal's answer is not satisfactory, appeal to the supervising GT administrator, and then to the Chief Academic Officer. No deadline is published. Board Policy IHBB words this as an appeal of the decision to identify a student."
   },
+  "dates":[
+   {"label":"GT nominations","start":"2027-02-01T00:00:00","startText":"February 2027","end":"2027-04-30T23:59:00","endText":"April 2027"}
+  ],
+  "schools":[
+   {"name":"Accident Elementary","note":"GT contact: Cameron Hook. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Broad Ford Elementary","note":"GT contact: Dr. Suzanne Wilburn. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Crellin Elementary","note":"GT contact: Carrie Hordubay. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Friendsville Elementary","note":"GT contact: Jamie Friend. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Grantsville Elementary","note":"GT contact: Shana Rhoten. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Route 40 Elementary","note":"GT contact: Debra Nicklin. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Swan Meadow School","note":"GT contact: Connie Uphold. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Yough Glades Elementary","note":"GT contact: Ashley Bennett. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Northern Middle School","note":"GT contact: Ali Schilpp. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Northern Garrett High School","note":"GT contact: Samantha Roller. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Southern Garrett High School","note":"GT contact: John Coffman. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
+   {"name":"Southern Middle School","level":"Middle","note":"GT contact: John Coffman. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"}
+  ],
   "url":"https://www.gcps.net/page/gifted-and-talented",
   "screening":[
    "Every student takes the CogAT in grade 2 (spring) and grade 6 (fall).",
@@ -3988,6 +4076,9 @@ const D={
     "urlLabel":"School staff page"
    }
   ],
+  "essa":"https://go.boarddocs.com/mabe/hcpssmd/Board.nsf/files/CLWQPZ60E704/$file/12%2015%202022%20Local%20Every%20Student%20Succeeds%20Acts%20(ESSA)%20BR.pdf",
+  "essaYear":"2022",
+  "essaPage":23,
   "url":"https://www.hcpss.org/academics/advanced/es/",
   "appeal":{
    "to":"your school's Advanced Academic Programs resource teacher",
@@ -4039,7 +4130,7 @@ const D={
    "addr":"5608 Boundary Avenue, Rock Hall, MD 21661",
    "checked":"December 2026"
   },
-  "scr":{"g":[],"t":"No set grade published"},
+  "scr":{"g":[2],"t":"Grade 2 (spring)"},
   "name":"Kent County Public Schools",
   "short":"Kent",
   "el3e":{
@@ -4060,7 +4151,8 @@ const D={
    "Kent describes its approach as inclusive rather than exclusive, with gifted and talented services in grades K to 12 and Primary Talent Development lessons for all students in PreK to grade 2.",
    "School-based teams review academic achievement, test scores, and student products or performances to identify students in grades K to 12.",
    "The team tells parents how the school will meet identified needs.",
-   "No screening grades, parent referral process, or appeals process is published.",
+   "The local assessments page lists the CogAT for grade 2 each spring.",
+   "No parent referral process or appeals process is published.",
    "The only GT policy on the board site is IHBB, Talent Development (last revised 2002), which has no appeal steps."
   ],
   "fulltime":"No full-time GT program is listed. Enrichment and acceleration happen through flexible grouping at each school.",
@@ -4500,7 +4592,7 @@ const D={
    "addr":"115 Vincit Street, Centreville, MD 21617",
    "checked":"December 2026"
   },
-  "scr":{"g":[],"t":"Nominations and portfolio, no set grade"},
+  "scr":{"g":[3,5],"t":"Grades 3 and 5"},
   "name":"Queen Anne's County Public Schools",
   "short":"Queen Anne's",
   "el3e":{
@@ -4513,9 +4605,13 @@ const D={
   "essa":"https://www.qacps.org/wp-content/uploads/2022/02/ESSA-Consolidated-Strategic-Plan.pdf",
   "essaYear":"2022",
   "essaPage":247,
+  "dates":[
+   {"label":"CogAT screening (grades 3 and 5)","start":"2026-10-12T00:00:00","startText":"October 12, 2026","end":"2026-11-13T23:59:00","endText":"November 13, 2026"}
+  ],
   "url":"https://www.qacps.org/general-resources/",
   "screening":[
    "A portfolio approach: teacher, parent, self, and peer nominations, Primary Talent Development checklists, product ratings, and test scores.",
+   "The 2026 to 2027 testing calendar lists the CogAT for grades 3 and 5.",
    "Scores at the 97th percentile or a CogAT of 130 or above mark a student as Gifted.",
    "Other nominated students join a talent pool for services.",
    "Parents receive a letter and can decline services.",
@@ -4582,7 +4678,13 @@ const D={
    "include":"new information such as additional assessments, outside evaluations, or mitigating factors",
    "next":"You can ask for a data review meeting first. The district allows one appeal per school year."
   },
-  "essa":"https://www.smcps.org/offices/dar/consolidated-strategic-plan",
+  "essa":"https://resources.finalsite.net/images/v1769642431/smcpsorg/eymzqucsezg1hm5mnrft/SMCPSFY26LocalConsolidatedESSAApplicationSigned.pdf",
+  "essaYear":"2025 to 2026",
+  "essaPage":312,
+  "dates":[
+   {"label":"Grade 3 screening (letters go home in January)","start":"2026-10-01T00:00:00","startText":"October 2026","end":"2026-12-31T23:59:00","endText":"December 2026"},
+   {"label":"Screening for new students in grades 4 and 5","start":"2026-09-01T00:00:00","startText":"September 2026","end":"2026-10-31T23:59:00","endText":"October 2026"}
+  ],
   "url":"https://www.smcps.org/o/stmcps/page/gifted-talented",
   "screening":[
    "All grade 3 students and new students in grades 4 and 5 are screened with the Naglieri Nonverbal Ability Test.",
@@ -4633,6 +4735,9 @@ const D={
   "level":"detailed",
   "appeal":{"to":"the Coordinator of GT Programs","how":"by letter","next":"The county committee meets within 10 days. A denial can be appealed to the Board of Education."},
   "srcDocs":"GT Handbook (January 2023)",
+  "essa":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3497/Scps/b5b7ccf3-fc7b-470e-b7ac-eadf88b65c4b/NOVEMBER_submission_Somerset.pdf?disposition=inline",
+  "essaYear":"2021",
+  "essaPage":145,
   "url":"https://www.somerset.k12.md.us/page/gifted-and-talented",
   "screening":[
    "A screening tool is completed for every student at the end of grades 2 through 5.",
@@ -4723,6 +4828,11 @@ const D={
    }
   ],
   "transfer":"Students identified as GT in another school district are transferred into services, and an appeal is not necessary. New students in grades 1 to 8 are screened when they enter.",
+  "schools":[
+   {"name":"St. Michaels Elementary","note":"GT contact: Kimberly Beers (Teacher, Gifted & Talented), kbeers@talbotschools.org. From the school staff page, checked December 2026.","url":"https://www.talbotschools.org/o/sme/staff","urlLabel":"School staff page"},
+   {"name":"Easton Elementary","note":"GT contact: Christina King (Teacher, Gifted & Talented), cking@talbotschools.org. From the school staff page, checked December 2026.","url":"https://www.talbotschools.org/o/ees/staff?page_no=4","urlLabel":"School staff page"},
+   {"name":"Easton Middle","note":"GT contact: Kelly Hager (Teacher, Gifted & Talented), khager@talbotschools.org. From the school staff page, checked December 2026.","url":"https://www.talbotschools.org/o/ems/staff?page_no=3","urlLabel":"School staff page"}
+  ],
   "url":"https://www.talbotschools.org/o/tcps/page/gifted-and-talented",
   "screening":[
    "All kindergartners take the NNAT-3 (by the end of May on the testing calendar, May and June in the appeal document), and all students take the CogAT in grade 2 or 3 (district documents differ on the grade).",
@@ -4817,6 +4927,14 @@ const D={
    {"name":"Barbara Ingram School for the Arts","note":"Magnet high school"},
    {"name":"Western Heights Middle","note":"Performing and creative arts magnet"}
   ],
+  "essa":"https://www.wcpsmd.com/fs/resource-manager/view/38be3404-2af8-4b05-80a4-42e65bf8f60b",
+  "essaYear":"2025 to 2026",
+  "essaPage":162,
+  "dates":[
+   {"label":"Elementary Magnet Program applications for 2027 to 2028, by invitation","start":"2027-01-01T00:00:00","startText":"January 2027","end":"2027-01-31T23:59:00","endText":"January 2027"},
+   {"label":"Elementary Magnet Program tasks and interviews for 2027 to 2028","start":"2027-01-01T00:00:00","startText":"January 2027","end":"2027-02-28T23:59:00","endText":"February 2027"},
+   {"label":"Elementary Magnet Program placement letters for 2027 to 2028","start":"2027-02-01T00:00:00","startText":"February 2027","end":"2027-04-30T23:59:00","endText":"April 2027"}
+  ],
   "url":"https://www.wcpsmd.com/departments/advanced-programs",
   "srcDocs":"the Advanced Programs web pages",
   "screening":[
@@ -4862,7 +4980,7 @@ const D={
     [
      "yes",
      "Elementary Magnet Program",
-     "Accelerated and enriched classes for identified students in grades 2 to 5 at Boonsboro, Emma K. Doub, Fountaindale, and Williamsport elementary schools. Themes: Boonsboro Global Citizenship, Doub Integrated Arts and Technology, Fountaindale Arts and Academic Excellence, and Williamsport STEM. Applying to more than one school means a separate task and interview at each."
+     "Accelerated and enriched classes for identified students in grades 2 to 5 at Boonsboro, Emma K. Doub, Fountaindale, and Williamsport elementary schools. Themes: Boonsboro Global Citizenship, Doub Integrated Arts and Technology, Fountaindale Arts and Academic Excellence, and Williamsport STEM. Applying to more than one school means a separate task and interview at each. A request for a sibling to attend the same school is due May 15, and approval is not guaranteed."
     ]
    ],
    "68":[
@@ -4874,7 +4992,7 @@ const D={
     [
      "yes",
      "Middle school magnet programs",
-     "Boonsboro, E. Russell Hicks, Northern, Springfield, and Western Heights Middle. Students take at least two magnet classes, taught about 1 to 2 years above grade level. Themes: Boonsboro Global Citizenship, E. Russell Hicks Humanities, Northern IB Middle Years Programme, Springfield STEM, and Western Heights arts. For the 2027 to 2028 school year, invitations went out in mid September 2026, with information nights and the application deadline in October and tasks and interviews in November. Placements run from December 2026 through January 2027."
+     "Boonsboro, E. Russell Hicks, Northern, Springfield, and Western Heights Middle. Students take at least two magnet classes, taught about 1 to 2 years above grade level. Themes: Boonsboro Global Citizenship, E. Russell Hicks Humanities, Northern IB Middle Years Programme, Springfield STEM, and Western Heights arts. For the 2027 to 2028 school year, invitations went out in mid September 2026, with information nights and the application deadline in October and tasks and interviews in November. Placements run from December 2026 through January 2027. Placement letters go out December 3 and 21, 2026, and in early January 2027."
     ],
     ["yes","Western Heights Avenue B","Creative and performing arts magnet. Any grade 5 student can apply, GATE or not, with an audition or portfolio review."]
    ],
@@ -5030,13 +5148,22 @@ const D={
    "note":"The Maryland State Department of Education lists this person as the district's English learner contact for 2026 to 2027. Ask the GT contact and the English learner staff to work together on your child's services. Details checked November 2026.",
    "contact":{"name":"Angela Paris","role":"Coordinator of Instruction","email":"arparis@worcesterk12.org"}
   },
-  "level":"limited",
+  "level":"partial",
+  "srcDocs":"the 2025 to 2026 ESSA plan",
+  "essa":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3615/Wcps/3ecf84e7-71fc-4da8-8429-f5fa98d8acbe/FY26---ESSA-Consolidated-Plan.pdf?disposition=inline",
+  "essaYear":"2025 to 2026",
+  "essaPage":274,
   "url":"https://www.worcesterk12.org/page/gifted-talented",
   "screening":[
    "The district formally identifies students in the spring of grade 3.",
    "In PreK through grade 3 it uses the Primary Talent Development and Kingore Gifted Potential programs to look for gifted characteristics.",
    "The district describes its GT program as differentiated curriculum, enrichment, and student centered discovery learning for advanced problem solvers and creative thinkers.",
-   "No test, cutoff scores, nomination steps, appeal process, or transfer steps are listed."
+   "All grade 3 students take the CogAT, and each spring teachers review four measures: the Primary Talent Development portfolio, i-Ready, benchmark, or MCAP results, CogAT scores, and teacher surveys.",
+   "Students can be recommended to start GT services in grade 4.",
+   "In grades 4 to 9, parents can ask for a reassessment, and the student can take or retake the CogAT.",
+   "All grade 7 students are reviewed again, using MCAP reading and math scores.",
+   "In high school, students chosen for All-State or All-Shore choir or band, or who earn a 5 on an AP Art and Design portfolio, are identified as gifted in the arts.",
+   "No cutoff scores, appeal process, or transfer steps are listed."
   ],
   "fulltime":"No full time or selective GT program is listed on the district page.",
   "contact":[
@@ -5057,22 +5184,23 @@ const D={
   ],
   "grades":{
    "35":[
-    ["ask","Formal identification in the spring of grade 3","The district page gives no test or cutoff. Ask what data the school team uses and how to add information."],
-    ["yes","Differentiated GT instruction","Modified content, process, product, and environment, with enrichment and discovery learning."]
+    ["yes","Universal screening in grade 3","All grade 3 students take the CogAT, and each spring teachers review four measures: the Primary Talent Development portfolio, i-Ready, benchmark, or MCAP results, CogAT scores, and teacher surveys."],
+    ["yes","GT pull-out groups in grades 4 and 5","William and Mary units and research projects, such as robotics and podcasting."],
+    ["yes","Differentiated GT instruction","Modified content, process, product, and environment, with enrichment and discovery learning."],
+    ["ask","Reassessment in grades 4 to 9","In grades 4 to 9, parents can ask for a reassessment, and the student can take or retake the CogAT."]
    ],
    "68":[
-    [
-     "ask",
-     "Gifted and talented services in middle school",
-     "The district page does not list services by grade. Ask the GT contact or your school what is offered, such as differentiated classes or acceleration, and how identified students are placed."
-    ]
+    ["yes","GT pull-out groups","William and Mary units and research projects, such as robotics and podcasting."],
+    ["yes","Accelerated math through Algebra I and Geometry",""],
+    ["yes","Summer STATT Camp for grade 8","Skilled trades, agriculture, technology, and tourism at Worcester Technical High School, with enrichment and internships."],
+    ["ask","Grade 7 review","All grade 7 students are reviewed again, using MCAP reading and math scores."],
+    ["ask","Reassessment in grades 4 to 9","In grades 4 to 9, parents can ask for a reassessment, and the student can take or retake the CogAT."]
    ],
    "912":[
-    [
-     "ask",
-     "Gifted and talented services in high school",
-     "The district page does not list services by grade. Ask the school counselor about honors, AP, and dual enrollment, and how GT identification carries forward."
-    ]
+    ["yes","Advanced Placement, dual enrollment, and Project Lead the Way","Dual enrollment is with local colleges and universities."],
+    ["yes","Acceleration in the visual arts",""],
+    ["ask","GT identification in the arts","In high school, students chosen for All-State or All-Shore choir or band, or who earn a 5 on an AP Art and Design portfolio, are identified as gifted in the arts."],
+    ["ask","Reassessment in grades 4 to 9","In grades 4 to 9, parents can ask for a reassessment, and the student can take or retake the CogAT."]
    ],
    "k2":[
     [
@@ -7344,29 +7472,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.4cb458a1.json","4cb458a195028dc8117d9efaa53f3f503e614f9bed5f0892d1a3644a4551578a"],
- "es":["lang/es.8402dd9d.json","8402dd9db63cb540276933c61212498f22595c557b2e9486a9955b77a33bc50e"],
- "fr":["lang/fr.0b780b36.json","0b780b366e14999cd2eef52051da3f7844eaa6cbc4dbb6fdbb30501f18f86fcd"],
- "ko":["lang/ko.bbcdc177.json","bbcdc177a806d2ee7fb7d786e379ab941723726e452410fc051f75c2906bc05d"],
- "pt":["lang/pt.2e5fbe3f.json","2e5fbe3f6a6c0ac387cd36d9bb8f1a756783896afac22f4849686b5d82de130d"],
- "vi":["lang/vi.9c0a90c5.json","9c0a90c53afae664d224ab2e061b23fa45dd0c17b9cc7c95e36d9a65f72861ea"],
- "zh":["lang/zh.1b82f230.json","1b82f2307a8dead88bac1cc29482f2081e8bf70c1236aad50d96e26f76423d21"],
- "ar":["lang/ar.80c1c394.json","80c1c394110bd0571d9dac06d3b141f384632c2eda5717598d2cf7c48628697b"],
- "bn":["lang/bn.a34ed719.json","a34ed71959746e1095fb437e8bc1614990d8b3fdfca4743177ef8161f484b7f2"],
- "my":["lang/my.43129faf.json","43129faf466299a48060962705def9afbe5dbfb729f5dc93151ed98816870236"],
- "zh-Hant":["lang/zh-Hant.a38a0ddf.json","a38a0ddfdadb84ad14eafcdd85b52edbb00f51173f9cb6dfa84acb99b9db9775"],
- "prs":["lang/prs.f0730316.json","f0730316f5642cff1877b46cf0babc15a624e640ef346243344bbb757fc9f8aa"],
- "gu":["lang/gu.73d2de04.json","73d2de04717e92ea568e37f81afcf7ea0a9272d718e985d387fbf49ba0d1be7d"],
- "ht":["lang/ht.7c4d2117.json","7c4d21177befeddc3e5a798119c0e28652ef5dc95a71ecb13d80ca4a6dec8f7b"],
- "he":["lang/he.d5169609.json","d516960953325d54fc80a7e6a88dcf7acfb594dc3c6e21b18374ede0126345f9"],
- "hi":["lang/hi.c8563fe5.json","c8563fe51c60034e1bb13de1b17bc8d421c04fe7491010ee721a562564b1e33d"],
- "ja":["lang/ja.76ed6377.json","76ed63777a7e8b9ff36eb52afa9ec9f30d8a3b614f49877eed6bc6c88b31be17"],
- "ne":["lang/ne.03709820.json","03709820fd8b4eadf73e9ddf7a7120b6ae903564ebba17dde3e64f217969f567"],
- "ps":["lang/ps.2f34206f.json","2f34206fbc38251dad1e5ef8ea2510c52f93521e5e68b682edc069533d5fa70a"],
- "pl":["lang/pl.1278d5a3.json","1278d5a3443e793f307a302cf16c93a25417301a6a3c7a9788edbe6173ac4079"],
- "ru":["lang/ru.c3f67fc0.json","c3f67fc0d84a7eb2e50f4b27501e55659d3fc8dabbd0f795bf0d563429e6ace2"],
- "tl":["lang/tl.6b1f5899.json","6b1f58992b30867dad200246dc9734180db5342859c12481ea1ca3a558d857e8"],
- "tr":["lang/tr.11d766f0.json","11d766f036d274a84362e921f08e40a4da5931c44a8b0b9b8f155c53997e3910"],
- "ur":["lang/ur.2ecd14d0.json","2ecd14d0cc1d4d2d33d6c915768c2cef529af250de1326703d5fba96e3e7040a"],
- "yo":["lang/yo.7b2a361f.json","7b2a361fe575536ce7042a6b2462d40205a990db27a6c37d06ed76d3152106df"]
+ "am":["lang/am.e0ff9ce9.json","e0ff9ce952918f98142039ff95faf0dee80fbc51aded935880ea04d8b2d69deb"],
+ "es":["lang/es.21e97d72.json","21e97d72a5badeefd59c6cbc43f4f4b02f6b3cbc0c29eb5e20e7871ef3a2a49d"],
+ "fr":["lang/fr.2f38b0e5.json","2f38b0e5aac539f92111c13bcd16c9117dd1a6219ac3e176fedc9a04d01c2f66"],
+ "ko":["lang/ko.6049107b.json","6049107b78ad7b889f7ac3c87e430a2ec1d38ce38132dfa861a7858995c89e08"],
+ "pt":["lang/pt.771b4c2b.json","771b4c2b1b1b8091fac6409ae4fba5e9ddf9bb551fad584ef43eac58ada36147"],
+ "vi":["lang/vi.74fe9a03.json","74fe9a03b6dfdfba0c322c67b4ef900171d87852dfe7e6be522d90eb29a210dd"],
+ "zh":["lang/zh.399c9311.json","399c9311d5f8fe826a06b40ea2e987d6ca09b0375ad1d7a670ec2733fce20834"],
+ "ar":["lang/ar.0572c471.json","0572c47104de3b6c310a6a7e1f09c7e5c35059eec9daf0d5474c579737185421"],
+ "bn":["lang/bn.69628005.json","6962800563664659afc2086da7cde045542ac746863297b758153f3fd47a81a3"],
+ "my":["lang/my.c24d7430.json","c24d743055670fbb32105ec9e9795f125f5266de83f0dd60c529aeed7194e842"],
+ "zh-Hant":["lang/zh-Hant.ce47d91d.json","ce47d91d8a223483cb3d0a24bd603ee496248d9645ea2ca1011870f40fac2023"],
+ "prs":["lang/prs.f9b7f296.json","f9b7f2964db9c680b9c169a1d26b65d143c985a5defa06042d35cf96c44a1be0"],
+ "gu":["lang/gu.21e08b3c.json","21e08b3c7e7f617c969225bd8af625bf0e683f7a9c4d609ad9c9d9bed6b875c8"],
+ "ht":["lang/ht.f07d3c79.json","f07d3c7939665c863626ec2d7853efcd8741759bd992815c61440007cf0bc682"],
+ "he":["lang/he.3a320a53.json","3a320a5337c3d5e82dd46b1b96c505098d48915f84294436b4cade5d1dee4ee3"],
+ "hi":["lang/hi.97e57037.json","97e57037f02a77c07d3f62cd2bfdaa45d7453e72b6cac35bf181769ad1e5a708"],
+ "ja":["lang/ja.f0cd375f.json","f0cd375fd21c6035320be9bf3119d9ff7e92f35534da625520b2c0fad538e368"],
+ "ne":["lang/ne.ba5a2149.json","ba5a2149377285e6928228afb5854063b56600bf699168012058626d5fd1b1ca"],
+ "ps":["lang/ps.a832db07.json","a832db07b173543dcf8cd6d19a3be0ed57ea125a0579b1fd88aba0202bdea390"],
+ "pl":["lang/pl.4eeb3548.json","4eeb35480c82ddf96d3af89f01523035cb9e776182200fbb87ab54f0355c9865"],
+ "ru":["lang/ru.91e9e8d0.json","91e9e8d0cdee1949076098a95a6622d313d652d0d0181418e4baf1bc2aa7cf02"],
+ "tl":["lang/tl.39ed179d.json","39ed179d6803fb362aeecbe496fa6a47a8fd0496d5b7e085f98b28065334f693"],
+ "tr":["lang/tr.608a5cd2.json","608a5cd2199481de42069b45fa1648e7f3de5b7cd4257904bb1546b7f44c6837"],
+ "ur":["lang/ur.1801c1a8.json","1801c1a8c4e289125a78db641e6846428b1bfe4c5ab2fa1f13c94315aacb05df"],
+ "yo":["lang/yo.63f1ad76.json","63f1ad76766dd634a37694a22e227af8442eb29392fb79d77ae2474f150a1706"]
 };
