@@ -2418,7 +2418,7 @@ const D={
   "level":"detailed",
   "appeal":{"to":"the Director of System and Instructional Performance, then the Superintendent","how":"in writing"},
   "identified":{"pct":26,"scope":"grade 3 students","year":"2022 ESSA plan"},
-  "srcDocs":"Procedure 2350.1 (December 2026) and the 2022 ESSA plan",
+  "srcDocs":"Procedure 2350.1 (December 2026), the 2022 ESSA plan, and the Dual Enrollment Programs page",
   "essa":"https://resources.finalsite.net/images/v1692815046/calvertnetk12mdus/dmsphzt2umtwhv6jwgmk/ESSA-Strategic-Plan-Calvert-County-2022.pdf",
   "essaYear":"2022",
   "dates":[
@@ -2465,7 +2465,7 @@ const D={
     ["ask","Formal identification in grade 7",""],
     ["ask","Subject acceleration",""]
    ],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment",""],["yes","Career and Technical Education pathways",""]],
+   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment","Through the College of Southern Maryland. CCPS pays tuition and fees for its Dual In-School and Dual Enrollment programs, and the High School Educational Planning Guide lists the requirements. CCPS does not pay for concurrent enrollment courses, which do not count toward graduation. Ask your school counselor."],["yes","Early College","Tuition free, for eligible juniors and seniors, with the College of Southern Maryland. Students work toward an associate's degree in Business Administration or a General Studies Transfer Certificate."],["yes","Career and Technical Education pathways",""]],
    "k2":[
     ["yes","Early Talent Development","Science-based lessons in critical and creative thinking."],
     ["ask","Formal identification in grade 2",""],
@@ -2806,6 +2806,7 @@ const D={
   "scr":{"g":[3],"t":"From grade 3, any time"},
   "name":"Cecil County Public Schools",
   "short":"Cecil",
+  "srcDocs":"the 2026 to 2027 Student Education Planning Guide",
   "el3e":{
    "note":"The Maryland State Department of Education lists this person as the district's English learner contact for 2026 to 2027. Ask the GT contact and the English learner staff to work together on your child's services. Details checked November 2026.",
    "url":"https://www.ccps.org/instruction/multilingual-education/english-language-development",
@@ -2964,7 +2965,7 @@ const D={
     ["ask","Whole grade acceleration","Available in K to 8."]
    ],
    "68":[["yes","Accelerated math and English",""],["yes","Destination Imagination and LEGO League",""],["ask","Subject or whole grade acceleration",""]],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment",""],["ask","Subject acceleration",""]],
+   "912":[["yes","Honors and Advanced Placement","AP courses vary by high school, and AP Seminar and AP Research count toward the Maryland AP Option. Honors and AP courses can add weight to the GPA."],["yes","Dual enrollment","Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10. College courses count in the high school GPA. Ask your school counselor."],["yes","Early College Academy at Elkton and Perryville High Schools","A four year high school program with Cecil College. Eighth graders who have finished Algebra I can apply, and students who complete it earn an associate's degree in General Studies from Cecil College."],["ask","Subject acceleration",""]],
    "k2":[
     ["yes","Early screening","Screening begins in PreK."],
     ["ask","Early admission to kindergarten","Defined in the GT handbook. Ask the school or the GT coordinator how to apply."],
@@ -2986,6 +2987,7 @@ const D={
   "scr":{"g":[2,3,4,5,6,7,8],"t":"Grades 2 to 8"},
   "name":"Charles County Public Schools",
   "short":"Charles",
+  "srcDocs":"the Post College and Career Readiness Pathways page",
   "el3e":{
    "note":"The Maryland State Department of Education lists this person as the district's English learner contact for 2026 to 2027. Ask the GT contact and the English learner staff to work together on your child's services. Details checked November 2026.",
    "url":"https://www.ccboe.com/page/english-language-development-eld/",
@@ -3076,7 +3078,7 @@ const D={
     ["yes","Scholars Course of Study","Recognizes a 3.2 or higher GPA in five of seven advanced courses in grade 8."],
     ["yes","Learning Resource Teacher at each middle school",""]
    ],
-   "912":[["yes","AP, dual enrollment, and Early College with the College of Southern Maryland",""]],
+   "912":[["yes","AP, dual enrollment, and Early College with the College of Southern Maryland","Qualified juniors and seniors can take college classes free of charge on the College of Southern Maryland's La Plata campus while meeting high school graduation requirements. Qualifying AP exam scores can earn college credit, placement, or both."]],
    "k2":[
     ["yes","Learning Resource Teacher (LRT)","Every elementary school has one to support advanced learners."],
     ["yes","Talent Development Reading and Enrichment Math in grades 1 and 2",""],
@@ -3103,7 +3105,7 @@ const D={
   },
   "level":"detailed",
   "url":"https://www.dcps.k12.md.us/",
-  "srcDocs":"GT Handbook (revised October 2024)",
+  "srcDocs":"GT Handbook (revised October 2024) and Chesapeake College's dual enrollment page",
   "transfer":"Students identified as gifted in another school system are grandfathered in. Students moving up to middle school in grade 6 may be assessed after the transition.",
   "screening":[
    "Universal screening with the CogAT happens in the winter of grade 3, and students in grades 4 to 8 are screened if they have not been tested.",
@@ -3147,7 +3149,7 @@ const D={
      "Written request to the principal by April. The handbook asks for a score two standard deviations above the mean, second semester level work in reading and math, and no serious adjustment problems."
     ]
    ],
-   "912":[["yes","AP, dual enrollment, internships, and apprenticeships",""],["yes","Summer centers",""]],
+   "912":[["yes","AP, dual enrollment, internships, and apprenticeships","Chesapeake College says Dorchester public high schools pay dual enrollment tuition for rising juniors and seniors with a cumulative GPA of 2.5 or higher, with approval from the school counselor and a parent. Classes are online or in person, including at the college's Cambridge Center."],["yes","Summer centers",""]],
    "k2":[["yes","Primary Talent Development","Classroom lessons for all students."]]
   },
   "contactSource":"msde-coordinators"
@@ -3182,7 +3184,7 @@ const D={
     "endText":"February 26, 2027"
    }
   ],
-  "srcDocs":"the Advanced Academics web pages, a board presentation (May 2025), and Regulation 400-88",
+  "srcDocs":"the Advanced Academics web pages, a board presentation (May 2025), Regulation 400-88, and an FCPS news release on dual enrollment (October 2022)",
   "transfer":"New students should contact the Office of Advanced Academics, which reviews records from the previous school (they can be faxed, with a signed release). Ability scores such as CogAT, Naglieri, OLSAT, WISC-V, or Stanford-Binet can be reviewed, along with achievement scores. Homeschooled students can take the CogAT only in grades 2 and 5, during the district testing window, and the homeschool contract must be submitted in advance. Students are not retested outside the screening windows.",
   "essa":"https://www.fcps.org/UserFiles/Servers/Server_74633369/File/About/Publications/LocalConsolidatedESSAPlan_2024.pdf",
   "essaYear":"2024 to 2025",
@@ -3254,7 +3256,7 @@ const D={
      "Subject acceleration follows a HAL Plan. Full grade acceleration follows Regulation 416-01 (Academic Advancement): a written request to the principal with a rationale, and a 45 instructional day trial. Appeals are due within 10 calendar days of a denial."
     ]
    ],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","International Baccalaureate",""],["yes","Dual enrollment and early college",""]],
+   "912":[["yes","Honors and Advanced Placement",""],["yes","International Baccalaureate",""],["yes","Dual enrollment and early college","With Frederick Community College. Since spring 2023, FCPS students do not pay tuition for dual enrollment, but they pay college fees and textbooks except in high school based programs."]],
    "k2":[
     ["yes","GEAARS early talent development","Growing Elementary Advanced Academics Readiness in Students, for all students in PreK to grade 2."],
     [
@@ -3291,7 +3293,7 @@ const D={
    "contact":{"name":"Garrett County Public Schools","role":"Main office","phone":"301-334-8900"}
   },
   "level":"detailed",
-  "srcDocs":"Board Policy IHBB and the GT Handbook (August 2026)",
+  "srcDocs":"Board Policy IHBB, the GT Handbook (August 2026), and Garrett College's dual enrollment page",
   "appeal":{
    "to":"the school principal",
    "how":"in writing",
@@ -3362,7 +3364,7 @@ const D={
     ["ask","Universal CogAT screening in grade 6","Given in the fall; new students start services in semester 2."],
     ["ask","Subject acceleration","Case by case."]
    ],
-   "912":[["yes","Honors, AP, and dual enrollment",""],["yes","Fine arts, honor society, and community apprenticeships",""]],
+   "912":[["yes","Honors, AP, and dual enrollment","Students can take Garrett College courses starting in grade 9, at their high school, on campus, or online. The college waives half the tuition and the County Scholarship Program pays the rest, but students pay a $25 registration fee each semester and buy their textbooks. Ask your school counselor."],["yes","Fine arts, honor society, and community apprenticeships",""]],
    "k2":[
     ["yes","Primary Talent Development (PTD)","Lessons for all students in PreK to grade 2; the data feed identification."],
     ["ask","Universal CogAT screening in grade 2","Given in the spring. Newly identified students are notified in May or June."],
@@ -4254,7 +4256,7 @@ const D={
    }
   ],
   "url":"https://www.montgomeryschoolsmd.org/curriculum/enriched/programs/elementary/",
-  "srcDocs":"Regulation IOA-RA and the MCPS Accelerated and Enriched Instruction pages",
+  "srcDocs":"Regulation IOA-RA, the MCPS Accelerated and Enriched Instruction pages, and the Dual Enrollment and Early College pages",
   "docUrl":"https://ww2.montgomeryschoolsmd.org/departments/policy/pdf/ioara.pdf",
   "transfer":"MCPS accepts a gifted and talented designation from another school system if the parent completes the Prior GT Identification Form and sends the eligibility letter and official testing report to the school GT contact (2026 to 2027 identification guide). Students new to MCPS in grades 4 and 7 are also screened.",
   "appeal":{
@@ -4326,7 +4328,7 @@ const D={
      "Mentoring for gifted students with learning disabilities who struggle in class. The district has a WINGS page, but its main GT/LD page no longer lists the program, so ask whether it is available."
     ]
    ],
-   "912":[
+   "912":[["yes","Dual enrollment with Montgomery College","JumpStart to College lets students in grades 11 and 12 take up to two approved college classes a semester. Students need a GPA of 2.75 before senior year or 2.5 in grade 12 and must assess as college ready. MCPS pays tuition, fees, and required books for eligible students. Applications for 2027 to 2028 closed November 6, 2026. Your school's Dual Enrollment Program Assistant can help."],["yes","Early College","Students in grade 10 with an unweighted GPA of 2.75 or higher who passed the state math and English assessments can apply to finish grades 11 and 12 while earning an associate degree at a Montgomery College campus, at no cost. Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held."],
     [
      "yes",
      "Magnet and choice programs",
@@ -4603,7 +4605,7 @@ const D={
   },
   "level":"detailed",
   "appeal":{"to":"the school, using the appeal form in the GT Handbook","include":"new information"},
-  "srcDocs":"GT Handbook (January 2023)",
+  "srcDocs":"GT Handbook (January 2023), the 2026 to 2027 Program of Study, and Chesapeake College's dual enrollment page",
   "essa":"https://www.qacps.org/wp-content/uploads/2022/02/ESSA-Consolidated-Strategic-Plan.pdf",
   "essaYear":"2022",
   "essaPage":247,
@@ -4646,7 +4648,7 @@ const D={
     ["yes","After-school enrichment clubs",""],
     ["ask","Grade acceleration","Available through grade 8."]
    ],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment",""],["yes","High school internships",""]],
+   "912":[["yes","Honors and Advanced Placement","AP courses earn a weighted grade for an A, B, or C. AP exams cost about $100 each, and help may be available for families who qualify."],["yes","Dual enrollment","With Chesapeake College or Washington College, for students 16 or older (or with a waiver), with a GPA of 2.5 or higher for Chesapeake College. Chesapeake College says the high schools pay tuition for juniors and seniors. Grades go on the high school transcript, and college credits count toward graduation."],["yes","High school internships",""]],
    "k2":[
     ["yes","Primary Talent Development","Challenging lessons for all students; portfolios follow students through grade 2 and feed identification."],
     [
@@ -4736,7 +4738,7 @@ const D={
   },
   "level":"detailed",
   "appeal":{"to":"the Coordinator of GT Programs","how":"by letter","next":"The county committee meets within 10 days. A denial can be appealed to the Board of Education."},
-  "srcDocs":"GT Handbook (January 2023)",
+  "srcDocs":"GT Handbook (January 2023) and the Secondary Education page",
   "essa":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3497/Scps/b5b7ccf3-fc7b-470e-b7ac-eadf88b65c4b/NOVEMBER_submission_Somerset.pdf?disposition=inline",
   "essaYear":"2021",
   "essaPage":145,
@@ -4781,7 +4783,7 @@ const D={
     ]
    ],
    "68":[["yes","Cluster grouping, enrichment groups, and independent study",""],["ask","Subject or grade acceleration","Grade acceleration is available through grade 7."]],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment",""],["yes","High school internships",""]],
+   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment","The district links to Wor-Wic Community College's dual enrollment application. Ask your school counselor about eligibility and cost."],["yes","High school internships",""]],
    "k2":[
     ["ask","Screening begins at the end of grade 2",""],
     ["ask","Parent or community nomination","Return the handbook's nomination form to your child's homeroom teacher. Teachers and community members can nominate too."],
@@ -7474,29 +7476,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.a451e209.json","a451e209e6f9a6f21ae63d3a69ea6e3e1f19f142de7f22a6279f1f7bb6b0c968"],
- "es":["lang/es.3e96ad6e.json","3e96ad6ec12b766f0ff19bed586f75f7e1d64d2988be21e71b9926ed766c8ba8"],
- "fr":["lang/fr.f7736aa5.json","f7736aa527a8e6a7d0b300b48dd3e7b0871a1bd213da9b4a4b7da049bbdbf8e2"],
- "ko":["lang/ko.1cccd935.json","1cccd9358e830772534e02fe46abc98ede014e26b8eaac8e31f6c2054c34499a"],
- "pt":["lang/pt.8cdea0cf.json","8cdea0cf9c9172aeb617d5723c3e4a3f7c09089d29d34bc8038605af585156f9"],
- "vi":["lang/vi.b965ca1f.json","b965ca1fe11809a7048b8cebfe889014b8837024607c95ed763284348d9d78c1"],
- "zh":["lang/zh.b0059f40.json","b0059f40d248b601abfb05829e233fdbe58e532b3fdb2b7362d4e53ddc753bcc"],
- "ar":["lang/ar.2c5e0bb3.json","2c5e0bb34c8f9964d15d5437c45fff4914f65ebebe2e403824d164dddf16b07f"],
- "bn":["lang/bn.e1746b12.json","e1746b12d6df81a4724f546f7af94cc2acf8fccc270e9bc9f84803fa3771664a"],
- "my":["lang/my.901bc2a1.json","901bc2a173be7d314f19de6b785c045189b56e6fcfc5d978673e3152b9394af8"],
- "zh-Hant":["lang/zh-Hant.193ba877.json","193ba877171986719a8513b66130a6c695b17a25049afc9ee1e734d4d137f42b"],
- "prs":["lang/prs.4f95296a.json","4f95296a4b99efd3105649a8206c835dfd3bb2622852ce86db3fae9b3d7828e2"],
- "gu":["lang/gu.076c9063.json","076c9063dcf38ec8cbf19225fb921e9711abd901f2facfc371fdfed328947241"],
- "ht":["lang/ht.87533b76.json","87533b763daeb1071daacc5383822ec3ded380d42a58af8f547863024be42ea3"],
- "he":["lang/he.315e6bbc.json","315e6bbc0b51eea06a4ee549b7766749cf205d6ad35a987430d70bdade061490"],
- "hi":["lang/hi.a6dab8d7.json","a6dab8d77c1196bccbc9a3afb98552401a17a037d89285859668cc13de9930ee"],
- "ja":["lang/ja.f1fc7fb7.json","f1fc7fb7f9e68b8821e757cb3d6f30425047f68fd24bef3790dee418330ecff8"],
- "ne":["lang/ne.bebbde55.json","bebbde5567f67fe303dd87dec0d1cb8d5e3f1ea6c2238224601c002575ceec11"],
- "ps":["lang/ps.586684f2.json","586684f21d2c3bd707b28e62cc83812fa81a814dedcb1d59a7ae6a53235cffe5"],
- "pl":["lang/pl.2af79dc4.json","2af79dc462e30d0bb3ebd07c224fc216a2965bfd212942b2f9f216a9e9e6c4a2"],
- "ru":["lang/ru.036606cd.json","036606cd8a5ca80899cefe5c267b419ecb1a03cae11c52fedd6bf869f2824d94"],
- "tl":["lang/tl.c3780e48.json","c3780e48616088644385a54ab6ca93f005e5bd8743ae9d5e5cdf86a8610ae889"],
- "tr":["lang/tr.fbbd923a.json","fbbd923a2fe8ecff8b699a4212979faa430de78f0d20d7300d797f9f2c88aa8e"],
- "ur":["lang/ur.937e69ff.json","937e69ffba6b000801246e9a8aed051f26fa216e78a82d52d8e938a73812bd57"],
- "yo":["lang/yo.ba969bc3.json","ba969bc3bd1f196446b1ac53aaa9a7f1b64bd615333aac6465b3d6e12bbed8a3"]
+ "am":["lang/am.590ed0dd.json","590ed0ddc2bba0d650022971aef0616b3cb8539e52bcb2c3e853689cc757594f"],
+ "es":["lang/es.e0c493b8.json","e0c493b83996360080dff5b4d62cc0ae29035d3ec3cedef034afb9695bff1f3d"],
+ "fr":["lang/fr.8940315e.json","8940315e7780b75c98eef2aa8854527cc4a2c267b72687000ce2f44854810ddc"],
+ "ko":["lang/ko.9aeaeb40.json","9aeaeb40a7276b4056cd3eb86de06f28f919fcbc1a6782882c14bf21073f38ac"],
+ "pt":["lang/pt.39f8c0ec.json","39f8c0ecc0b0b51c9f09f82fa123a11b58d5fdd25c4a8153451865f44f3e68e3"],
+ "vi":["lang/vi.ccf7e8be.json","ccf7e8bebd3b4034e5756f620385f3a4d3afbee99c0e735f6d625892dab8d708"],
+ "zh":["lang/zh.8750169e.json","8750169e1be39be57983ba16fbef87198229108a5365469822f2f7b58cd93830"],
+ "ar":["lang/ar.6362b203.json","6362b20388472a3c691bf1d9eb2c47e1ce16758790c50c634145130504b9259a"],
+ "bn":["lang/bn.d99df6e2.json","d99df6e20ce8fb506e777c428e3f9abaff14b32d10765da17e0c6fc15efd6626"],
+ "my":["lang/my.218e47df.json","218e47dfbcda02d8502504a4f13aac7ec1630c045b85d6e73bf32b9c6d1ae987"],
+ "zh-Hant":["lang/zh-Hant.1498b00d.json","1498b00d0cc5463ddba1aa159f7adc9fd7d2c01606a73c0dfed6a1e4dd0cb564"],
+ "prs":["lang/prs.92a0180e.json","92a0180e48f9e671e7d4c20172cb7b1959444e5ee826b5ce58ca207653b095bd"],
+ "gu":["lang/gu.a8b78671.json","a8b786713b6f76646f5eaa1542885dda80d24631ae6078e389df8080b26acdee"],
+ "ht":["lang/ht.723f7f26.json","723f7f268948818f00a06cd89d9263dc226a2c51d9931bb2ee1d0bcb5deaa5e2"],
+ "he":["lang/he.0763a192.json","0763a192f2bb3bb28bac435680c28bd2ada7fa5e2e57b68cf32bc0e80ecf7783"],
+ "hi":["lang/hi.1dc4c61a.json","1dc4c61aeb73ec61f143533405b6386dc5f7abbf2c18eea0266474a9b1f6614a"],
+ "ja":["lang/ja.f69aaf47.json","f69aaf474916e71c9bc72f1ca8847788cb78e61ae9d2bfc1398b668001bcbd49"],
+ "ne":["lang/ne.b092112e.json","b092112e3d8454c7624cfc975ecaa67390fb241fa10fa84142251b324487942b"],
+ "ps":["lang/ps.12600365.json","12600365ab5b81eecb51ebe8d18dbab36fdc402e4447d134096cb066b3979e80"],
+ "pl":["lang/pl.a544580d.json","a544580deb48aac3413c9df3aa5dd7db94f1afed8a22949b68258f6f3b74b9e7"],
+ "ru":["lang/ru.ced0316c.json","ced0316c54b8e6906cf28904906314cc718c216f8897d4326adf7a66c4c8e4ae"],
+ "tl":["lang/tl.2e1dd346.json","2e1dd3461241f15393dd3f9cb25bc1a2cbc43a371fa82bb0a85931b1526d16a0"],
+ "tr":["lang/tr.54d88a79.json","54d88a79dcd75503e6d71478a1efdb66b79f3f60e61116a26544f7ae52211efa"],
+ "ur":["lang/ur.59c50ed7.json","59c50ed778388f07752f178a6c2d2beb610c9ce71e9a94e4ec4af6a1136f1d32"],
+ "yo":["lang/yo.a5cca8c2.json","a5cca8c233b4ac0bb767009053c606d0aa5ef6fccf0cd4483e894d1b0a5e5127"]
 };
