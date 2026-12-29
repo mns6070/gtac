@@ -851,14 +851,14 @@ function renderPrivateSchool(i){
   const box=document.createElement("div");
   box.append(el("p","",bits.join(" · ")));
   box.append(el("p","note",esc(tr("Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests."))));
-  box.append(el("p","note",esc(tr(s[8]==="m"?"This school is on MSDE's list of approved nonpublic schools. We have not read its website, so ask the school directly about advanced work.":"We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
+  box.append(el("p","note",esc(tr(s[8]==="c"?"This school is on MSDE's list of church exempt schools. We have not read its website, so ask the school directly about advanced work.":s[8]==="m"?"This school is on MSDE's list of approved nonpublic schools. We have not read its website, so ask the school directly about advanced work.":"We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
   box.append(el("h3","",esc(tr("What to ask the school"))));
   const ol=el("ol","qs","");
   ["Does the school have a gifted or advanced program, and which grades does it cover?","How do you apply, and which tests or other measures does the school use?","Does the school consider testing or identification done by the public school system?","What are the deadlines, the cost, and the financial aid?"].forEach(q=>ol.append(el("li","",esc(tr(q)))));
   box.append(ol);
   if(dd){const b=el("button","copy alt mt8",esc(trf("See what {d} offers its public school students",{d:dd.short})));b.type="button";
     b.addEventListener("click",()=>{$("district").value=key;APP.touched=true;districtChanged(false);safeRender();showResults();});box.append(b);}
-  box.append(el("p","note",esc(trf(s[8]==="m"?"From MSDE's list of approved nonpublic schools, {m}. Schools that offer only preschool or kindergarten are not listed.":"From the AIMS member directory and the schools' own websites, {m}.",{m:tr("December 2026")}))));
+  box.append(el("p","note",esc(trf(s[8]==="c"?"From MSDE's list of church exempt schools, {m}, with grades from MSDE's nonpublic school enrollment reports. Schools that offer only preschool or kindergarten are not listed.":s[8]==="m"?"From MSDE's list of approved nonpublic schools, {m}. Schools that offer only preschool or kindergarten are not listed.":"From the AIMS member directory and the schools' own websites, {m}.",{m:tr("December 2026")}))));
   $("pick").replaceChildren(...box.childNodes);$("pick").hidden=false;
   writeHash({d:"p:"+i});
 }
