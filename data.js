@@ -4256,6 +4256,7 @@ const D={
   "locator":{"url":"https://gis.mcpsmd.org/SchoolAssignmentTool2/AddressInput.xhtml","kind":"addr"}
  },
  "princegeorges":{
+  "srcDocs":"Administrative Procedure 6142.2, the High School Specialty Programs chart, and the Dual Enrollment page",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/prince-georges-county",
    "first":"2026-08-25",
@@ -4465,6 +4466,13 @@ const D={
    ]
   ],
   "grades":{
+   "912":[
+    ["yes", "Honors and AP courses", "The TAG procedure lists Advanced Placement courses among the advanced options for TAG identified high school students. Counselors share these course options with families."],
+    ["yes", "International Baccalaureate", "Offered at several high schools for students entering grade 9 or 10, by application and essay. Students continuing from a TAG Center do not need to apply. Applications for 2027 to 2028 closed November 11, 2026."],
+    ["yes", "Science and Technology program", "At Charles H. Flowers, Eleanor Roosevelt, and Oxon Hill high schools, for students entering grade 9 or 10. PGCPS 8th graders are considered automatically, and private school and homeschool students apply. Applications for 2027 to 2028 closed October 9, 2026."],
+    ["yes", "Academy of Health Sciences at Prince George's Community College", "A high school program held at Prince George's Community College, for students entering grade 9, by application and essay. Applications for 2027 to 2028 closed November 11, 2026."],
+    ["yes", "Dual enrollment", "College courses for students in grades 11 and 12, or the summer before grade 11, with at least a 2.6 unweighted GPA, mainly at Prince George's Community College. PGCPS pays tuition, fees, and textbooks. Apply through your high school counselor."]
+   ],
    "35":[
     ["yes","TAG in Regular Classrooms (TRC)","Differentiated instruction in the regular classroom."],
     ["yes","TAG Pull-Out Program","At least two hours a week."],
@@ -7336,29 +7344,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.e4fc00db.json","e4fc00db019fc371e8013834895430717df0dd55095535418daa5c5b42e8bd9b"],
- "es":["lang/es.17d5e4aa.json","17d5e4aa23485fd77b69831f99cf107b135b058d9a45585bdd7db035a96889e1"],
- "fr":["lang/fr.0d0fbab2.json","0d0fbab2a600f1b50ef6b86afea1e19426f9c3a207c585d63f76984e51838897"],
- "ko":["lang/ko.cffd3389.json","cffd33894c530a9c7468ec3e5ef7a1405a022faed39ff78c666506cd1273c5e2"],
- "pt":["lang/pt.386394f7.json","386394f7cf9bd35292c1d703188e8084e9d074dccba602ce33c0c6b7fb9125e7"],
- "vi":["lang/vi.6cd36220.json","6cd3622064f312bb5e6814af12fde1dbefdb02e3641aa895508d7682ad4f0127"],
- "zh":["lang/zh.e25b40f9.json","e25b40f963c094b67a924255d972fdceef0eb59380b7287c4cd8d73cf7d678f7"],
- "ar":["lang/ar.44e7f26a.json","44e7f26af9af348641dd4a8d52067159c9002628bb1459fcb2de5626d05b870e"],
- "bn":["lang/bn.f9edc756.json","f9edc7569ec1eb8a018bdd0fb6cb74da2d1f635bcfa2267f7e89d43da6c7af28"],
- "my":["lang/my.335e4de5.json","335e4de5a33c190a769a912403108a4f429b08d3bc6fa669be3cfdab07abdda9"],
- "zh-Hant":["lang/zh-Hant.a529c824.json","a529c8248206753ec8273c2ccd1c086d1bab9c09fb8dd1c62efcc6bfa669cb1a"],
- "prs":["lang/prs.d39529a9.json","d39529a93a952b3d24a61c21312cf88f196ffa600abbe5f8d6b584e576b3746d"],
- "gu":["lang/gu.45fa23ec.json","45fa23ecdc252eece5fb4bdbafb896391723427e8e8a40f33f99addae628ee09"],
- "ht":["lang/ht.54d408ad.json","54d408ad39061b8cd0b6aaaff673f1c46f032b8be53f6ef4e9e53074ba1bb1cd"],
- "he":["lang/he.d143d308.json","d143d308a88e03b912a96dd0bcb25e5e16dac8d8fdc672b939502ddc7cf122e2"],
- "hi":["lang/hi.9b0492a9.json","9b0492a980d256fb68ef37beafa0778b94aec879643e1dcc8d692cda390ecd4d"],
- "ja":["lang/ja.4f8bb5c1.json","4f8bb5c12a14ffc5db6aa84afdc9b3776b2392a11217a7c6610020434f0f7612"],
- "ne":["lang/ne.9b1d437a.json","9b1d437af850c9549dc0483c0bfadf50fe7b494ec87a15e61f3e20033dcaf545"],
- "ps":["lang/ps.e2d1063c.json","e2d1063cbc38bc177d8488b93cdb2eb30fb505e8e71a1ff5e33c0518d0c1492c"],
- "pl":["lang/pl.ff2c7d8e.json","ff2c7d8ea3d23e6f506dece7c8435a0135ec52d7b4c62499f59901845f96cb99"],
- "ru":["lang/ru.e9130eab.json","e9130eaba05aa3fd4963741518d1119afca4117047612748e598c6002323e72b"],
- "tl":["lang/tl.0730ceee.json","0730ceee046fdea579e30abe70b595920bfb2beda983a640f03df23719b8fbdd"],
- "tr":["lang/tr.00b6b69a.json","00b6b69a5f30c02a96349ae11c4bd3488bdb1d66c15b574643b674e7cfe47c5c"],
- "ur":["lang/ur.e0b94853.json","e0b948536e56e83d601400e7872999d1f7d4fb63aade43379d14cdf051fbcf89"],
- "yo":["lang/yo.b73a43c4.json","b73a43c4ee56609c60b3a33c998e1b42ef3017f52c3e14c4039c2742fc677383"]
+ "am":["lang/am.5821ace4.json","5821ace46839005231cf40325c8b17b0ba28d2a3f7e412d639ba9866d526220b"],
+ "es":["lang/es.c83f66da.json","c83f66daa70368addd8bda4d908d673ff18bc7f4e59f97bdc737d8262d1cb34d"],
+ "fr":["lang/fr.936621c3.json","936621c338a4a35d30b2344c447cff17b6428c99d70ebab20455bc8df3f39c94"],
+ "ko":["lang/ko.23404bad.json","23404badcb80cb0e040e00ae424e9f951babc2c4ca432701c1d01fc326da97a0"],
+ "pt":["lang/pt.605bd1af.json","605bd1afd550c335a9df5d879e5778ce6311ffadb684638540da286e3b271e94"],
+ "vi":["lang/vi.7789712f.json","7789712f89d4d3348949b860e4f9797ac2cce33a27bb5aa5644b98478f647405"],
+ "zh":["lang/zh.55eca22a.json","55eca22aab15e8187f8d7e37d9fbeb37bb3960a9f7e5907588fb4157d4716948"],
+ "ar":["lang/ar.d8a30fda.json","d8a30fda5e759dffd78f086bc6dac3eb25c1d9baf113b8a7c51bc7833accba57"],
+ "bn":["lang/bn.a41d0a52.json","a41d0a529d64ef34b9f80fcee3a69b8a524a530a2505a076ef83ad7794d435e6"],
+ "my":["lang/my.a0910553.json","a09105536498d03b1188b177ef5fdebae492a4133778d06b975b82aab58e1921"],
+ "zh-Hant":["lang/zh-Hant.1e892ae8.json","1e892ae8089fd8342dc446ffd72d6e092d31611e2c3cc61745561b15c5e1a427"],
+ "prs":["lang/prs.5623fa00.json","5623fa00f9ee3a3ca17dac37f20853478e5e3f188ac0950079f06922fd3b60e7"],
+ "gu":["lang/gu.d597bec7.json","d597bec7ed942fb0eceb314a3a553a4f586016ae24f98e354857295a4f3cf952"],
+ "ht":["lang/ht.9301dd0a.json","9301dd0a4292bf66d9658b6da7e3091bf0d7cb739b2e0a1545c1e03f52a87cdd"],
+ "he":["lang/he.ac1795f0.json","ac1795f006a1e74716a11ad1f9d594b12bb33667607faf9e5c0eaf22c73050c9"],
+ "hi":["lang/hi.33824bb1.json","33824bb127562b35a98313cf19d2d213b257aa322e86786a315b71849712aa49"],
+ "ja":["lang/ja.733160ad.json","733160ad98f688d8e90a46d88f4a5c1b16cf3064b08f03889af9727e5d8e03eb"],
+ "ne":["lang/ne.aaf7daa6.json","aaf7daa6a593e2714bfbaebba9a03afa3c1f4d4d8ab2caf3e5f2840d1c666ee3"],
+ "ps":["lang/ps.887302ae.json","887302ae093dd260c228b235cc5ae93e0800c3e69ef38619335b71f96c614272"],
+ "pl":["lang/pl.b59566b7.json","b59566b71033cb52238e42e2f84ca2cb1c02fe6613b5f851e168ea79d6c94791"],
+ "ru":["lang/ru.b233b1d9.json","b233b1d9952b8fab8595cf50d4d75735fd574d872dcd1855ab369c1dc9145406"],
+ "tl":["lang/tl.ff0e90c3.json","ff0e90c326a472ce234f0b8ed5ce5459be30cd1a80e585cf1ef3687fe1f921a1"],
+ "tr":["lang/tr.b9688820.json","b96888205edaf4e700858f0b76173e2e201c9efe34ab968af74e4e31f04bf2b3"],
+ "ur":["lang/ur.87488cd6.json","87488cd6f9d56a3f1c3317ee6a9c14c8c6251492c1733ae52a108409a4dc1dd1"],
+ "yo":["lang/yo.29166487.json","291664870e0cf2564a41cf9cb5146f1d23d283ff82f1b0840038a4299dc3a809"]
 };
