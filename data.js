@@ -4348,7 +4348,7 @@ const D={
   "locator":{"url":"https://gis.mcpsmd.org/SchoolAssignmentTool2/AddressInput.xhtml","kind":"addr"}
  },
  "princegeorges":{
-  "srcDocs":"Administrative Procedure 6142.2, the High School Specialty Programs chart, and the Dual Enrollment page",
+  "srcDocs":"Administrative Procedure 6142.2, the High School Specialty Programs chart, the Dual Enrollment page, and the 3D Scholars page",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/prince-georges-county",
    "first":"2026-08-25",
@@ -4543,6 +4543,7 @@ const D={
    ["Also listed",{"name":"Shawanda Spivey","role":"Talented and Gifted Instructional Specialist","phone":"301-808-3790","email":"Shawanda.spivey@pgcps.org"}],
    ["Office address","TAG Office: 1601 McCormick Drive, Upper Marlboro, MD 20774"],
    ["Specialty programs",{"name":"Lorrie Armfield","role":"Coordinating Supervisor for Specialty Programs","phone":"301-808-8256","email":"lorrie.armfield@pgcps.org"}],
+   ["Dual enrollment",[{"name":"Dr. Olivia Pearson","role":"Supervisor","email":"olivia.pearson@pgcps.org"},{"name":"Dual Enrollment office","phone":"301-499-9222","email":"Dual.Enrollment@pgcps.org"}]],
    ["At your school","School TAG coordinator (first contact for screening questions)"],
    [
     "AP coordinators",
@@ -4563,6 +4564,7 @@ const D={
     ["yes", "International Baccalaureate", "Offered at several high schools for students entering grade 9 or 10, by application and essay. Students continuing from a TAG Center do not need to apply. Applications for 2027 to 2028 closed November 11, 2026."],
     ["yes", "Science and Technology program", "At Charles H. Flowers, Eleanor Roosevelt, and Oxon Hill high schools, for students entering grade 9 or 10. PGCPS 8th graders are considered automatically, and private school and homeschool students apply. Applications for 2027 to 2028 closed October 9, 2026."],
     ["yes", "Academy of Health Sciences at Prince George's Community College", "A high school program held at Prince George's Community College, for students entering grade 9, by application and essay. Applications for 2027 to 2028 closed November 11, 2026."],
+    ["yes", "3D Scholars at Charles H. Flowers High School", "For incoming 9th graders, with 50 seats. Students start college courses at the beginning of grade 11 and earn credits toward an associate's degree while in high school. They then receive a scholarship to University of Maryland Global Campus to earn a bachelor's degree, which the program says can cost less than $10,000 in total. Courses of study are Business Administration, Criminal Justice, and Computer Networks and Cybersecurity. Applications are screened, and final selections are made by lottery. Applications for 2027 to 2028 have closed. Questions go to 3Dscholars@pgcps.org."],
     ["yes", "Dual enrollment", "College courses for students in grades 11 and 12, or the summer before grade 11, with at least a 2.6 unweighted GPA, mainly at Prince George's Community College. PGCPS pays tuition, fees, and textbooks. Apply through your high school counselor."]
    ],
    "35":[
@@ -7472,29 +7474,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.e0ff9ce9.json","e0ff9ce952918f98142039ff95faf0dee80fbc51aded935880ea04d8b2d69deb"],
- "es":["lang/es.21e97d72.json","21e97d72a5badeefd59c6cbc43f4f4b02f6b3cbc0c29eb5e20e7871ef3a2a49d"],
- "fr":["lang/fr.2f38b0e5.json","2f38b0e5aac539f92111c13bcd16c9117dd1a6219ac3e176fedc9a04d01c2f66"],
- "ko":["lang/ko.6049107b.json","6049107b78ad7b889f7ac3c87e430a2ec1d38ce38132dfa861a7858995c89e08"],
- "pt":["lang/pt.771b4c2b.json","771b4c2b1b1b8091fac6409ae4fba5e9ddf9bb551fad584ef43eac58ada36147"],
- "vi":["lang/vi.74fe9a03.json","74fe9a03b6dfdfba0c322c67b4ef900171d87852dfe7e6be522d90eb29a210dd"],
- "zh":["lang/zh.399c9311.json","399c9311d5f8fe826a06b40ea2e987d6ca09b0375ad1d7a670ec2733fce20834"],
- "ar":["lang/ar.0572c471.json","0572c47104de3b6c310a6a7e1f09c7e5c35059eec9daf0d5474c579737185421"],
- "bn":["lang/bn.69628005.json","6962800563664659afc2086da7cde045542ac746863297b758153f3fd47a81a3"],
- "my":["lang/my.c24d7430.json","c24d743055670fbb32105ec9e9795f125f5266de83f0dd60c529aeed7194e842"],
- "zh-Hant":["lang/zh-Hant.ce47d91d.json","ce47d91d8a223483cb3d0a24bd603ee496248d9645ea2ca1011870f40fac2023"],
- "prs":["lang/prs.f9b7f296.json","f9b7f2964db9c680b9c169a1d26b65d143c985a5defa06042d35cf96c44a1be0"],
- "gu":["lang/gu.21e08b3c.json","21e08b3c7e7f617c969225bd8af625bf0e683f7a9c4d609ad9c9d9bed6b875c8"],
- "ht":["lang/ht.f07d3c79.json","f07d3c7939665c863626ec2d7853efcd8741759bd992815c61440007cf0bc682"],
- "he":["lang/he.3a320a53.json","3a320a5337c3d5e82dd46b1b96c505098d48915f84294436b4cade5d1dee4ee3"],
- "hi":["lang/hi.97e57037.json","97e57037f02a77c07d3f62cd2bfdaa45d7453e72b6cac35bf181769ad1e5a708"],
- "ja":["lang/ja.f0cd375f.json","f0cd375fd21c6035320be9bf3119d9ff7e92f35534da625520b2c0fad538e368"],
- "ne":["lang/ne.ba5a2149.json","ba5a2149377285e6928228afb5854063b56600bf699168012058626d5fd1b1ca"],
- "ps":["lang/ps.a832db07.json","a832db07b173543dcf8cd6d19a3be0ed57ea125a0579b1fd88aba0202bdea390"],
- "pl":["lang/pl.4eeb3548.json","4eeb35480c82ddf96d3af89f01523035cb9e776182200fbb87ab54f0355c9865"],
- "ru":["lang/ru.91e9e8d0.json","91e9e8d0cdee1949076098a95a6622d313d652d0d0181418e4baf1bc2aa7cf02"],
- "tl":["lang/tl.39ed179d.json","39ed179d6803fb362aeecbe496fa6a47a8fd0496d5b7e085f98b28065334f693"],
- "tr":["lang/tr.608a5cd2.json","608a5cd2199481de42069b45fa1648e7f3de5b7cd4257904bb1546b7f44c6837"],
- "ur":["lang/ur.1801c1a8.json","1801c1a8c4e289125a78db641e6846428b1bfe4c5ab2fa1f13c94315aacb05df"],
- "yo":["lang/yo.63f1ad76.json","63f1ad76766dd634a37694a22e227af8442eb29392fb79d77ae2474f150a1706"]
+ "am":["lang/am.a451e209.json","a451e209e6f9a6f21ae63d3a69ea6e3e1f19f142de7f22a6279f1f7bb6b0c968"],
+ "es":["lang/es.3e96ad6e.json","3e96ad6ec12b766f0ff19bed586f75f7e1d64d2988be21e71b9926ed766c8ba8"],
+ "fr":["lang/fr.f7736aa5.json","f7736aa527a8e6a7d0b300b48dd3e7b0871a1bd213da9b4a4b7da049bbdbf8e2"],
+ "ko":["lang/ko.1cccd935.json","1cccd9358e830772534e02fe46abc98ede014e26b8eaac8e31f6c2054c34499a"],
+ "pt":["lang/pt.8cdea0cf.json","8cdea0cf9c9172aeb617d5723c3e4a3f7c09089d29d34bc8038605af585156f9"],
+ "vi":["lang/vi.b965ca1f.json","b965ca1fe11809a7048b8cebfe889014b8837024607c95ed763284348d9d78c1"],
+ "zh":["lang/zh.b0059f40.json","b0059f40d248b601abfb05829e233fdbe58e532b3fdb2b7362d4e53ddc753bcc"],
+ "ar":["lang/ar.2c5e0bb3.json","2c5e0bb34c8f9964d15d5437c45fff4914f65ebebe2e403824d164dddf16b07f"],
+ "bn":["lang/bn.e1746b12.json","e1746b12d6df81a4724f546f7af94cc2acf8fccc270e9bc9f84803fa3771664a"],
+ "my":["lang/my.901bc2a1.json","901bc2a173be7d314f19de6b785c045189b56e6fcfc5d978673e3152b9394af8"],
+ "zh-Hant":["lang/zh-Hant.193ba877.json","193ba877171986719a8513b66130a6c695b17a25049afc9ee1e734d4d137f42b"],
+ "prs":["lang/prs.4f95296a.json","4f95296a4b99efd3105649a8206c835dfd3bb2622852ce86db3fae9b3d7828e2"],
+ "gu":["lang/gu.076c9063.json","076c9063dcf38ec8cbf19225fb921e9711abd901f2facfc371fdfed328947241"],
+ "ht":["lang/ht.87533b76.json","87533b763daeb1071daacc5383822ec3ded380d42a58af8f547863024be42ea3"],
+ "he":["lang/he.315e6bbc.json","315e6bbc0b51eea06a4ee549b7766749cf205d6ad35a987430d70bdade061490"],
+ "hi":["lang/hi.a6dab8d7.json","a6dab8d77c1196bccbc9a3afb98552401a17a037d89285859668cc13de9930ee"],
+ "ja":["lang/ja.f1fc7fb7.json","f1fc7fb7f9e68b8821e757cb3d6f30425047f68fd24bef3790dee418330ecff8"],
+ "ne":["lang/ne.bebbde55.json","bebbde5567f67fe303dd87dec0d1cb8d5e3f1ea6c2238224601c002575ceec11"],
+ "ps":["lang/ps.586684f2.json","586684f21d2c3bd707b28e62cc83812fa81a814dedcb1d59a7ae6a53235cffe5"],
+ "pl":["lang/pl.2af79dc4.json","2af79dc462e30d0bb3ebd07c224fc216a2965bfd212942b2f9f216a9e9e6c4a2"],
+ "ru":["lang/ru.036606cd.json","036606cd8a5ca80899cefe5c267b419ecb1a03cae11c52fedd6bf869f2824d94"],
+ "tl":["lang/tl.c3780e48.json","c3780e48616088644385a54ab6ca93f005e5bd8743ae9d5e5cdf86a8610ae889"],
+ "tr":["lang/tr.fbbd923a.json","fbbd923a2fe8ecff8b699a4212979faa430de78f0d20d7300d797f9f2c88aa8e"],
+ "ur":["lang/ur.937e69ff.json","937e69ffba6b000801246e9a8aed051f26fa216e78a82d52d8e938a73812bd57"],
+ "yo":["lang/yo.ba969bc3.json","ba969bc3bd1f196446b1ac53aaa9a7f1b64bd615333aac6465b3d6e12bbed8a3"]
 };
