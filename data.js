@@ -886,9 +886,15 @@ const D={
    },
    {
     "name":"KIPP Harmony Academy",
-    "note":"GAL lead: Tamaria Crossdale & Brad Nornhold. Email as listed: tcrossdale@kippbaltimore.org & bnornhold@kippbaltimore.org or tcrossdale@bcps.k12.md.us & bnornhold@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
+    "note":"GAL lead: Tamaria Crossdale & Brad Nornhold. Email as listed: tcrossdale@kippbaltimore.org & bnornhold@kippbaltimore.org or tcrossdale@bcps.k12.md.us & bnornhold@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026. KIPP Baltimore's gifted page (updated October 30, 2025) says KIPP Harmony Academy serves PreK to grade 5 and KIPP Ujima Village Academy serves grades 6 to 8. All kindergarteners take the NNAT3 by the end of December, gifted students in grades 1 to 5 are grouped in GAL cluster homerooms, and middle school students can take honors courses, the Advanced Math Program (Algebra I in grade 8), and Advanced Reading Comprehension (English I in grade 9). General contact: info@kippbaltimore.org or 443-642-2027.",
     "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
     "urlLabel":"BCPS GAL leads list"
+   },
+   {
+    "name":"KIPP Ujima Village Academy",
+    "note":"KIPP Baltimore's gifted page (updated October 30, 2025) says KIPP Harmony Academy serves PreK to grade 5 and KIPP Ujima Village Academy serves grades 6 to 8. All kindergarteners take the NNAT3 by the end of December, gifted students in grades 1 to 5 are grouped in GAL cluster homerooms, and middle school students can take honors courses, the Advanced Math Program (Algebra I in grade 8), and Advanced Reading Comprehension (English I in grade 9). General contact: info@kippbaltimore.org or 443-642-2027.",
+    "url":"https://kippbaltimore.org/gifted-advanced-academics/",
+    "urlLabel":"KIPP Baltimore gifted page"
    },
    {
     "name":"Lakeland Elementary/Middle",
@@ -1294,7 +1300,7 @@ const D={
    ["IB coordinators",[{"name":"John Neubauer","email":"JJNeubauer@bcps.k12.md.us","role":"PYP, MYP, DP"}]]
   ],
   "grades":{
-   "35":[
+   "35":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
     ["yes","Cluster grouping with enrichment","Jacob's Ladder, Project M2 and M3, William and Mary units, and Renzulli Learning."],
     [
      "yes",
@@ -1308,7 +1314,7 @@ const D={
      "Whole grade requests go to the Teaching and Learning Office. Subject acceleration needs its approval before placement. Use the online forms on the GAL page (English, French, Spanish)."
     ]
    ],
-   "68":[
+   "68":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
     [
      "yes",
      "Honors in all core subjects",
@@ -1317,7 +1323,7 @@ const D={
     ["yes","Advanced Academics schools and the Ingenuity Project","Selective, by application through school choice."],
     ["ask","Subject acceleration or credit by exam","Request through the GAL page."]
    ],
-   "912":[
+   "912":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
     [
      "yes",
      "Honors and AP at all high schools",
@@ -1327,7 +1333,7 @@ const D={
     ["yes","International Baccalaureate at Baltimore City College",""],
     ["yes","Dual enrollment and mentorships",""]
    ],
-   "k2":[
+   "k2":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
     ["yes","Universal NNAT3 screening in kindergarten","First semester, given by the school."],
     [
      "yes",
@@ -5476,7 +5482,8 @@ const SCHOOLS={
    ["John Ruhrah Elementary/Middle","K"],
    ["Johnston Square Elementary","E"],
    ["Joseph C. Briscoe Academy","X"],
-   ["KIPP Harmony Academy","K"],
+   ["KIPP Harmony Academy","E"],
+   ["KIPP Ujima Village Academy","M"],
    ["Katherine Johnson Global Academy","S"],
    ["Lakeland Elementary/Middle","K"],
    ["Lakewood Elementary","E"],
@@ -7476,29 +7483,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.590ed0dd.json","590ed0ddc2bba0d650022971aef0616b3cb8539e52bcb2c3e853689cc757594f"],
- "es":["lang/es.e0c493b8.json","e0c493b83996360080dff5b4d62cc0ae29035d3ec3cedef034afb9695bff1f3d"],
- "fr":["lang/fr.8940315e.json","8940315e7780b75c98eef2aa8854527cc4a2c267b72687000ce2f44854810ddc"],
- "ko":["lang/ko.9aeaeb40.json","9aeaeb40a7276b4056cd3eb86de06f28f919fcbc1a6782882c14bf21073f38ac"],
- "pt":["lang/pt.39f8c0ec.json","39f8c0ecc0b0b51c9f09f82fa123a11b58d5fdd25c4a8153451865f44f3e68e3"],
- "vi":["lang/vi.ccf7e8be.json","ccf7e8bebd3b4034e5756f620385f3a4d3afbee99c0e735f6d625892dab8d708"],
- "zh":["lang/zh.8750169e.json","8750169e1be39be57983ba16fbef87198229108a5365469822f2f7b58cd93830"],
- "ar":["lang/ar.6362b203.json","6362b20388472a3c691bf1d9eb2c47e1ce16758790c50c634145130504b9259a"],
- "bn":["lang/bn.d99df6e2.json","d99df6e20ce8fb506e777c428e3f9abaff14b32d10765da17e0c6fc15efd6626"],
- "my":["lang/my.218e47df.json","218e47dfbcda02d8502504a4f13aac7ec1630c045b85d6e73bf32b9c6d1ae987"],
- "zh-Hant":["lang/zh-Hant.1498b00d.json","1498b00d0cc5463ddba1aa159f7adc9fd7d2c01606a73c0dfed6a1e4dd0cb564"],
- "prs":["lang/prs.92a0180e.json","92a0180e48f9e671e7d4c20172cb7b1959444e5ee826b5ce58ca207653b095bd"],
- "gu":["lang/gu.a8b78671.json","a8b786713b6f76646f5eaa1542885dda80d24631ae6078e389df8080b26acdee"],
- "ht":["lang/ht.723f7f26.json","723f7f268948818f00a06cd89d9263dc226a2c51d9931bb2ee1d0bcb5deaa5e2"],
- "he":["lang/he.0763a192.json","0763a192f2bb3bb28bac435680c28bd2ada7fa5e2e57b68cf32bc0e80ecf7783"],
- "hi":["lang/hi.1dc4c61a.json","1dc4c61aeb73ec61f143533405b6386dc5f7abbf2c18eea0266474a9b1f6614a"],
- "ja":["lang/ja.f69aaf47.json","f69aaf474916e71c9bc72f1ca8847788cb78e61ae9d2bfc1398b668001bcbd49"],
- "ne":["lang/ne.b092112e.json","b092112e3d8454c7624cfc975ecaa67390fb241fa10fa84142251b324487942b"],
- "ps":["lang/ps.12600365.json","12600365ab5b81eecb51ebe8d18dbab36fdc402e4447d134096cb066b3979e80"],
- "pl":["lang/pl.a544580d.json","a544580deb48aac3413c9df3aa5dd7db94f1afed8a22949b68258f6f3b74b9e7"],
- "ru":["lang/ru.ced0316c.json","ced0316c54b8e6906cf28904906314cc718c216f8897d4326adf7a66c4c8e4ae"],
- "tl":["lang/tl.2e1dd346.json","2e1dd3461241f15393dd3f9cb25bc1a2cbc43a371fa82bb0a85931b1526d16a0"],
- "tr":["lang/tr.54d88a79.json","54d88a79dcd75503e6d71478a1efdb66b79f3f60e61116a26544f7ae52211efa"],
- "ur":["lang/ur.59c50ed7.json","59c50ed778388f07752f178a6c2d2beb610c9ce71e9a94e4ec4af6a1136f1d32"],
- "yo":["lang/yo.a5cca8c2.json","a5cca8c233b4ac0bb767009053c606d0aa5ef6fccf0cd4483e894d1b0a5e5127"]
+ "am":["lang/am.d7d65ab5.json","d7d65ab5e3c8045fc68ef9a4d487905f05fcc472cee289707a16cfdc6dd5be4a"],
+ "es":["lang/es.daf8693b.json","daf8693bb105cc9a6fa1088aa2ab19429095192ff4ce8723cc96c6d237a0b3fb"],
+ "fr":["lang/fr.f0b9ad14.json","f0b9ad144e5c8c1a56e7aaa919b5e4c955abeba83648bcadf3c1d73ecb8b92d9"],
+ "ko":["lang/ko.fff7f9d1.json","fff7f9d193bdd23b6a2215104686d2452c215f7c9055141e8144cf0e89fe11e5"],
+ "pt":["lang/pt.618364d1.json","618364d1e06c2cec0f911862d28c72b333e6fa60d2ef52c15696f3485d8b4a7b"],
+ "vi":["lang/vi.a5f7d294.json","a5f7d294174efbcafb675522ac2473cec177a526858ed5328241d2f31fa1d057"],
+ "zh":["lang/zh.83cdde1b.json","83cdde1baa8a9f9efaf4007db3b0d94cd4fb03c5497a17a84d97dca1df8fbeb5"],
+ "ar":["lang/ar.893e6c32.json","893e6c32ccbba7632487b84ebb0b2ed9acb346344fa1084e1e3f27f69b68b177"],
+ "bn":["lang/bn.08c10d30.json","08c10d30ade17057120e867b34a321d0e5f16f8cd6e063bd6054113040b24e45"],
+ "my":["lang/my.9ee46e69.json","9ee46e69803ff4222ea9b34fd6708af4b8f929f4754cf01ff7cb55bc0ac5bca8"],
+ "zh-Hant":["lang/zh-Hant.0034acd6.json","0034acd6496ac8f09797ee6edf3b4565e9ce0f4e50bcc5d6cb30c7776fb7eb02"],
+ "prs":["lang/prs.7f3b3cd0.json","7f3b3cd08bebc6ea664c87510afb95ee69fe15d56b0b32b4137472d609df6f5b"],
+ "gu":["lang/gu.9c6500f0.json","9c6500f0a6ac9dc17fc227d1a7c67e27ba4c22d92e05edfb3a09e9606e6062cf"],
+ "ht":["lang/ht.65d5a032.json","65d5a032a9dc2cc541f08ae8e2e3d7efe25b2787996fe06d65fb7983a149bdbf"],
+ "he":["lang/he.0edbcda2.json","0edbcda2ac7dec9beac0e18fafede559dadc7f47ff33a4f8d5ae7b54e47c4af5"],
+ "hi":["lang/hi.9de3b080.json","9de3b080b4031f85bebab4602d6eaced793e55b177503e1ab52e4d33f6effd22"],
+ "ja":["lang/ja.e9a9d521.json","e9a9d521e7407c5ecfe4cc47bb596c51234a2519787b6b0f165b0a58dd3c4fd2"],
+ "ne":["lang/ne.cdc51f7e.json","cdc51f7edf48d4668fa2fec2934c0489f9216e5d17f635c9a0b13c6b6e7b5e26"],
+ "ps":["lang/ps.a56b868c.json","a56b868c3525b5237d49444efb5e2f1e30555d9ce1aafbbee83150883803df00"],
+ "pl":["lang/pl.37956ed9.json","37956ed970d1e60496532445dbe50854489bddf700bbb88e12175afe9f8511cd"],
+ "ru":["lang/ru.86532e76.json","86532e76a15bb44666f9fc1137bd678ca452235b91e1b654b521b2ee08dd631c"],
+ "tl":["lang/tl.adc60a62.json","adc60a62fef0eaf2e1386e23bce73a2d4b3c91b8c9a32bcc07f1816d87bb98bb"],
+ "tr":["lang/tr.9bf163d3.json","9bf163d37a06398fa41ee5349a4ccdeaa9cc33c55cc918ffabb585fab87d9eba"],
+ "ur":["lang/ur.06387ac6.json","06387ac6a5262b052d07dc5a7a0110fc3e35912bf4234e80c284bfcf306eb49d"],
+ "yo":["lang/yo.4b9271e7.json","4b9271e71f8edf87e3a16028b1a80e3a34e57e880176357f19e3a4e4e5f81960"]
 };
