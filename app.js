@@ -1002,13 +1002,26 @@ function appealGreeting(to){
   if(!t||/^(district|school)$/i.test(t)) return "[name]";
   return /^(school )?principal$/i.test(t)?"Principal":t;
 }
+/* The principal an appeal letter is addressed to: only where the system sends appeals to the principal, the family named a school
+   that matches one on our list, and that system's website names its principal. Otherwise null, and the letter keeps its general greeting.
+   No Mr., Ms., or Dr.: "Dear Principal Lee" is right for everyone and guesses nothing. */
+function principalOf(st,d){
+  const plain=s=>s.toLowerCase().replace(/[.,'\u2019]/g,"").replace(/[-\/]/g," ").replace(/\bschool\b/g,"").replace(/\s+/g," ").trim();
+  const q=plain(st.school||"");
+  if(!q||!d.appeal||!/\bprincipal$/i.test(d.appeal.to||"")||!own(PRINCIPALS,st.d)) return null;
+  const names=PRINCIPALS[st.d].names,k=Object.keys(names).find(n=>plain(n)===q);
+  if(!k) return null;
+  const [first,last]=names[k].split("|");
+  return {full:first+" "+last,last:last.replace(/,? (Jr|Sr|II|III)\.?$/,"")};
+}
 function letterText(type,st,d){
   const now=new Date();
   const school=st.school||"[School name]";
   const gl=gradeLabel(st.gr,"en");
   const who=coordName(d)||"[GT coordinator]";
   const sName=schoolContactName(schoolHit(d,st));
-  const toName=sName||(st.school?"":coordName(d))||"[Principal or GT contact name]";
+  const prin=type==="appeal"?principalOf(st,d):null;
+  const toName=prin?prin.full:sName||(st.school?"":coordName(d))||"[Principal or GT contact name]";
   const salut=sName||(st.school?"":coordName(d))||"[name]";
   const today=now.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
   const head=[(APP.aud==="student"?"[A parent or guardian should send this letter.]\n\n":"")+today,"",toName,school,d.name,""];
@@ -1025,7 +1038,7 @@ function letterText(type,st,d){
       "","If a parent referral form is needed, please send it to me. I would also like to know who at "+d.short+" I can contact with questions ("+who+" is listed as the district GT coordinator)."];
   }else if(type==="appeal"){
     const a=d.appeal||{}, dl=d.appeal?appealDeadline(a,st.appealDate,now):null;
-    body=["Subject: Appeal of the GT identification decision for [child's name]","","Dear "+appealGreeting(a.to)+",","",
+    body=["Subject: Appeal of the GT identification decision for [child's name]","","Dear "+(prin?"Principal "+prin.last:appealGreeting(a.to))+",","",
       "I am appealing the decision about [child's name], in "+gl+", dated [date of decision letter or meeting].",
       ...(d.appeal?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days?" I understand the deadline is "+fmtDate(dl.date)+
         ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision")+".":"")]:["I could not find "+possessive(d.short)+
@@ -1056,6 +1069,7 @@ function refreshLetter(force){
   if(APP.letterDirty&&!force){$("letter-stale").hidden=(key===APP.letterFor);return;}
   if(!own(D,st.d)) return;   /* no school system chosen, or it was left out of the data: there is no letter to write yet */
   ta.value=inEnglish(()=>letterText($("letter-type").value,st,enOf(D[st.d])));
+  $("letter-name-note").hidden=!($("letter-type").value==="appeal"&&principalOf(st,enOf(D[st.d])));
   APP.letterDirty=false; APP.letterFor=key; $("letter-stale").hidden=true;
 }
 function nameFieldsChanged(){
