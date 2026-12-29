@@ -851,14 +851,14 @@ function renderPrivateSchool(i){
   const box=document.createElement("div");
   box.append(el("p","",bits.join(" · ")));
   box.append(el("p","note",esc(tr("Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests."))));
-  box.append(el("p","note",esc(tr("We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
+  box.append(el("p","note",esc(tr(s[8]==="m"?"This school is on MSDE's list of approved nonpublic schools. We have not read its website, so ask the school directly about advanced work.":"We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
   box.append(el("h3","",esc(tr("What to ask the school"))));
   const ol=el("ol","qs","");
   ["Does the school have a gifted or advanced program, and which grades does it cover?","How do you apply, and which tests or other measures does the school use?","Does the school consider testing or identification done by the public school system?","What are the deadlines, the cost, and the financial aid?"].forEach(q=>ol.append(el("li","",esc(tr(q)))));
   box.append(ol);
   if(dd){const b=el("button","copy alt mt8",esc(trf("See what {d} offers its public school students",{d:dd.short})));b.type="button";
     b.addEventListener("click",()=>{$("district").value=key;APP.touched=true;districtChanged(false);safeRender();showResults();});box.append(b);}
-  box.append(el("p","note",esc(trf("From the AIMS member directory and the schools' own websites, {m}. Only schools that belong to AIMS are listed, so other private schools are not shown.",{m:tr("December 2026")}))));
+  box.append(el("p","note",esc(trf(s[8]==="m"?"From MSDE's list of approved nonpublic schools, {m}. Schools that offer only preschool or kindergarten are not listed.":"From the AIMS member directory and the schools' own websites, {m}.",{m:tr("December 2026")}))));
   $("pick").replaceChildren(...box.childNodes);$("pick").hidden=false;
   writeHash({d:"p:"+i});
 }
@@ -1411,7 +1411,7 @@ function zipNote(){   /* writes the line under the ZIP box and returns the schoo
   note.textContent=more.length?trf("ZIP {z} is in {n}, but part of it is in {m}. Confirm which school system serves your address.",{z,n:D[k].name,m:more.join(LIST_COMMA[APP.lang]||", ")}):k?trf("ZIP {z} is in {n}. ZIP codes near county lines can belong to another school system, so confirm with your school system.",{z,n:D[k].name}):tr("That ZIP code is not in our Maryland list.");
   return k;
 }
-function syncDropdownLabels(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools (AIMS members)");
+function syncDropdownLabels(){const a=$("grp-pub"),b=$("grp-priv");if(a)a.label=tr("Public school systems");if(b)b.label=tr("Private schools");
   const ot=$("o-title");if(ot&&!$("district").value)ot.textContent=tr("What this school system offers");
   const d0=$("district").options[0];if(d0&&d0.value==="")d0.textContent=tr("Choose your school system");
   const c0=$("compare").options[0];if(c0&&c0.value==="")c0.textContent=tr("No comparison");}
