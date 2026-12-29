@@ -5336,6 +5336,7 @@ const SCHOOLS={
    ["Monarch Academy Annapolis ES","E"],
    ["Monarch Global Academy PCS Laurel Campus","Q"],
    ["Nantucket Elementary","E"],
+   ["New Village Academy","H"],
    ["North County High","H"],
    ["North Glen Elementary","E"],
    ["Northeast High","H"],
