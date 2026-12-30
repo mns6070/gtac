@@ -68,6 +68,7 @@
           <label class="chip"><input type="radio" name="kind" id="k-private" value="private"><span>Private school</span></label>
           <label class="chip"><input type="radio" name="kind" id="k-home" value="home"><span>Homeschool</span></label>
         </div>
+        <p class="note">Not in school yet, or moving to Maryland? Choose the kind of school your child will attend.</p>
       </fieldset>
 
       <fieldset class="open" id="fs-priv" hidden>
@@ -112,8 +113,8 @@
       <fieldset>
         <legend><span class="n" data-dyn>5</span>Has your child been identified as GT?</legend>
         <div class="chips" role="radiogroup" aria-label="Identification status" aria-describedby="gt-note">
-          <label class="chip"><input type="radio" name="status" id="s-yes" value="yes"><span>Yes, by this school system</span></label>
-          <label class="chip"><input type="radio" name="status" id="s-other" value="other"><span>Yes, by a different school system or state</span></label>
+          <label class="chip"><input type="radio" name="status" id="s-yes" value="yes"><span id="s-yes-t" data-dyn>Yes, by this school system</span></label>
+          <label class="chip"><input type="radio" name="status" id="s-other" value="other"><span id="s-other-t" data-dyn>Yes, by a different school system or state</span></label>
           <label class="chip"><input type="radio" name="status" id="s-no" value="no"><span>No, not identified</span></label>
           <label class="chip"><input type="radio" name="status" id="s-unsure" value="unsure"><span>Not sure</span></label>
         </div>
@@ -239,6 +240,7 @@
         <label class="note mt8" for="letter-type">Type of letter</label>
         <select id="letter-type">
           <option value="referral">Ask for GT screening or referral</option>
+          <option value="services">Ask about services for a child already identified</option>
           <option value="appeal">Appeal a decision</option>
           <option value="records">Ask for records or transfer of identification</option>
           <option value="acceleration">Ask for an acceleration review</option>
