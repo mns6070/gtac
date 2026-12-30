@@ -106,7 +106,7 @@ const RESOURCES=[
   ["COMAR 13A.04.07.02, the state identification rules","https://regs.maryland.gov/us/md/exec/comar/13A.04.07.02","The exact text of Maryland's identification requirements."]
 ];
 /* All state that changes while the page is used lives here (the form itself holds the rest). */
-const APP={lang:"en",aud:"parent",touched:false,letterDirty:false,letterFor:"",errors:[],busy:{},sortKey:"name",sortDir:1,tableStale:true,toastTimer:null};
+const APP={lang:"en",aud:"parent",touched:false,letterDirty:false,letterFor:"",letterShown:"",drafts:{},errors:[],busy:{},sortKey:"name",sortDir:1,tableStale:true,toastTimer:null};
 const LANG_LIST=[["en","English","en","en-US"],["es","Español","es","es-US"],["fr","Français","fr","fr-FR"],["vi","Tiếng Việt","vi","vi-VN"],["zh","中文（简体）","zh-Hans","zh-CN"],["ko","한국어","ko","ko-KR"],["am","አማርኛ","am","am-ET"],["pt","Português","pt","pt-BR"],["ar","العربية","ar","ar-u-nu-latn"],["bn","বাংলা","bn","bn-BD-u-nu-latn"],["my","မြန်မာ","my","my-MM-u-nu-latn"],["zh-Hant","中文（繁體）","zh-Hant","zh-TW"],["prs","دری","fa-AF","fa-AF-u-ca-gregory-nu-latn"],["gu","ગુજરાતી","gu","gu-IN"],["ht","Kreyòl ayisyen","ht","ht-HT"],["he","עברית","he","he-IL"],["hi","हिन्दी","hi","hi-IN"],["ja","日本語","ja","ja-JP"],["ne","नेपाली","ne","ne-NP-u-nu-latn"],["ps","پښتو","ps","ps-AF-u-ca-gregory-nu-latn"],["pl","Polski","pl","pl-PL"],["ru","Русский","ru","ru-RU"],["tl","Tagalog","tl","fil-PH"],["tr","Türkçe","tr","tr-TR"],["ur","اردو","ur","ur-PK"],["yo","Yorùbá","yo","yo-NG"]];
 const RTL_LANGS=new Set(["ar", "prs", "he", "ps", "ur"]);   /* languages written right to left */
 const LANG_DATA={};   /* a language pack is {dict:{English text:translation},rich:{key:html}}.
@@ -187,6 +187,7 @@ const STEPS={
  meeting:{p:"Request a meeting with the classroom teacher and the school's GT contact.",s:"Ask a parent or guardian to help you set up a meeting with your teacher and the school's GT contact."},
  letter:{p:"Use the letter template below to put your request in writing.",s:"Ask a parent or guardian to use the letter template below to put a request in writing."},
  twoe:{p:"Bring your child's IEP or 504 team into the conversation.",s:"Ask your IEP or 504 team to join the conversation."},
+ evaluate:{p:"If you think your child may need an IEP or 504 plan, ask for an evaluation in writing. One of the letters below does that.",s:"If you think you may need an IEP or 504 plan, ask a parent or guardian to request an evaluation in writing. One of the letters below does that."},
  nonpublic:{p:"Contact the district GT coordinator first, since screening for students outside a district public school may run through the district office.",
    s:"Ask a parent or guardian to contact the district GT coordinator first, since screening for students outside a district public school may run through the district office."},
  transfer:{p:"Gather records from the previous school, such as identification letters and test results, before you meet.",s:"Ask a parent or guardian to gather records from your last school, such as identification letters and test results."},
@@ -578,7 +579,7 @@ function leftText(dt,now){
   if(n===0) return tr("That is today.");
   return trf("That was {n} days ago. Ask right away whether the district will still accept an appeal.",{n:-n});
 }
-function appealDeadline(a,dateStr,now){
+function appealDeadline(a,dateStr,now,noForm){   /* noForm: the date question is hidden, so the text does not send the family to it */
   const today=startOfDay(now);
   if(a.recurring&&a.recurring.length){
     const y=today.getFullYear(),all=[];
@@ -595,7 +596,7 @@ function appealDeadline(a,dateStr,now){
       const dt=new Date(dateStr+"T00:00:00"); dt.setDate(dt.getDate()+a.days);
       return {date:dt,text:trf("{date} ({n} {unit} from {from}). {left}",{date:fmtDate(dt),n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision"),left:leftText(dt,now)})};
     }
-    return {date:null,text:trf("{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")})};
+    return {date:null,text:trf(noForm?"{n} {unit} from {from}.":"{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")})};
   }
   return {date:null,text:tr("No deadline is published. Ask for it in writing.")};
 }
@@ -635,6 +636,7 @@ function syncKind(){
   $("priv-note").textContent=APP.privMiss?tr("No private school on our list matches that name. Check the spelling, or mark the box below."):"";
   $("s-yes-t").textContent=tr(k==="public"?"Yes, by this school system":"Yes, by this public school system");
   $("s-other-t").textContent=tr(k==="public"?"Yes, by a different school system or state":"Yes, by another school, school system, or state");
+  $("appeal-fold").hidden=$("s-yes").checked;
   const sn=$("sys-note");sn.hidden=k==="public";
   sn.textContent=k==="public"?"":i>=0&&dk&&dk===privArea(i)?trf("{s} is in the {d} area, so we chose that school system. If you live in another one, choose it here.",{s:PRIVATE.schools[i][0],d:D[dk].short}):tr("Choose the school system where you live.");
   return k==="private"?{a:num.priv,b:num.district,c:num.grade,d:num["s-yes"]}:{a:num.district,b:num.grade,c:num["s-yes"]};
@@ -658,7 +660,7 @@ function state(){
   if(s==="yes"||was) c=c.filter(x=>x!=="missed");
   if(g==="912") c=c.filter(x=>x!=="transition");
   let cmp=$("compare").value; if(cmp===$("district").value||!own(D,cmp)) cmp="";
-  return {d:$("district").value,cmp,gr,gn,g,s,c,k,out,was,priv:privPick(),privName:k==="private"&&privPick()<0?$("priv").value.trim().slice(0,MAXLEN.school):"",school:out?"":($("school").value||"").trim().slice(0,MAXLEN.school),appealDate:$("appeal-date").value||""};
+  return {d:$("district").value,cmp,gr,gn,g,s,c,k,out,was,priv:privPick(),privName:k==="private"&&privPick()<0?$("priv").value.trim().slice(0,MAXLEN.school):"",school:out?"":($("school").value||"").trim().slice(0,MAXLEN.school),appealDate:s==="yes"?"":$("appeal-date").value||""};   /* a child identified by this system has no identification decision to appeal: the date question is hidden and a date typed earlier is not used */
 }
 function stepText(k){if(!own(STEPS,k))return "";return tr(STEPS[k][studentMode()?"s":"p"]);}
 function qList(k){const g=own(Q,k)?Q[k]:{p:[],s:[]};return (studentMode()?g.s:g.p).map(tr);}
@@ -683,6 +685,7 @@ function build(st){
   if(!st.out) steps.push(stepText("meeting"));
   steps.push(stepText("letter"));
   if(st.c.includes("twoe")) steps.push(stepText("twoe"));
+  else if(mayNeedPlan(st)) steps.push(stepText("evaluate"));
   if(!appealing(st)&&(st.c.includes("missed")||st.appealDate)) steps.push(stepText("appeal"));
   steps.push(stepText("essa"));
   steps.push(stepText("language"));
@@ -807,11 +810,10 @@ const NO_APPEAL="Maryland requires a written appeals process. We did not find on
 const appealing=st=>!!st.appealDate;   /* the family entered the date of a decision */
 function renderExtra(d,st,now,ex){
   if(d.appeal){
-    const a=d.appeal, dl=appealDeadline(a,st.appealDate,now);
+    const a=d.appeal, dl=appealDeadline(a,st.appealDate,now,st.s==="yes");
     const uc=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
     const to=uc(a.to?(a.to+(a.how?", "+a.how:"")):(a.how||""));
-    /* Without a date or a mismatch, a family whose child is already identified has nothing to appeal, so the section is there but folded. */
-    const folded=(!st.appealDate&&st.s==="yes"&&!st.c.includes("mismatch"))||(!st.appealDate&&!st.c.includes("missed")&&!st.c.includes("mismatch"));   /* folded unless a date is entered or a sign of a missed or mismatched service is ticked */
+    const folded=!st.appealDate&&!st.c.includes("missed")&&!st.c.includes("mismatch");   /* folded unless a date is entered or a sign of a missed or mismatched service is ticked */
     const sec=el(folded?"details":"section","block");
     if(folded){sec.append(el("summary","",esc(tr("Appealing a decision"))));}
     else sec.append(el("h3","",esc(tr("Appealing a decision"))));
@@ -836,7 +838,8 @@ function msdeYearHTML(d){
   return "<p>"+esc(trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(m.first)),last:fmtDate(ymdLocal(m.last))}))+"</p><p>"+
     esc(tr("School calendars can change. Check your school system's calendar for closings and breaks."))+" "+msdeLink(d)+"</p>";
 }
-const MSDE_2E="https://msde.maryland.gov/media/20702";
+const MSDE_2E="https://msde.maryland.gov/media/20702",MSDE_GT_FAQ="https://msde.maryland.gov/media/20691",MSDE_SPED_GUIDE="https://msde.maryland.gov/media/22800",
+  MSDE_SPED="https://msde.maryland.gov/academics/special-education",MSDE_SPED_DIRECTORS="https://msde.maryland.gov/academics/special-education/school-system-special-education-directors";
 function detailRow(tag,t,linkLabel){
   return svcRow("info",tr(tag),"<p>"+linkifyContact("",t.note)+"</p>"+(t.contact?'<div class="cx">'+contactHTML("",t.contact)+"</div>":"")+(safeUrl(t.url)?"<p>"+extLink(safeUrl(t.url),esc(tr(linkLabel)))+"</p>":""));
 }
@@ -1040,7 +1043,7 @@ function render(){
   {const stt=document.querySelector('input[name="status"]:checked');$("answers-text").textContent=[kindLabel(st),d.short,gl,stt&&stt.nextElementSibling?stt.nextElementSibling.textContent:""].filter(Boolean).join(" · ");$("answers-line").hidden=false;}
   $("sum-contact").replaceChildren(...sumC.childNodes); $("sum-date").replaceChildren(...sumD.childNodes); $("sum-step").replaceChildren(...sumS.childNodes);
   if(APP.touched) $("status").textContent=trf("Results updated for {d}, {g}.",{d:d.name,g:gl});
-  if(!APP.letterPicked) $("letter-type").value=appealing(st)?"appeal":st.was?"records":st.s==="yes"?"services":"referral";   /* until the family picks a letter, offer the one their answers call for */
+  if(!APP.letterPicked) $("letter-type").value=letterFor(st);   /* until the family picks or edits a letter, offer the one their answers call for */
   writeHash(st);
   renderLocator(st.d);
   studentizeDom();
@@ -1076,7 +1079,7 @@ function summaryLocal(st){
     [d.name,gradeLabel(st.gr),st.school||kindLabel(st)].filter(Boolean).join(" · "),fmtDate(now)+" · "+trf("Details checked {c}.",{c:d.checked}),$("proto-text").textContent,$("mt-note").textContent,"",
     h("What Maryland requires of every school system"),...[...document.querySelectorAll("#law-list li")].map(x=>"- "+x.textContent.trim()),"",
     ...(st.out?["- "+tr("Not enrolled")+": "+outsideNote(d,st).text,""]:[]),trf("What {d} offers at this grade",{d:d.short})+":",...(st.out?["- "+tr(OUT_SVC)]:[]),...items.map(([t,b,p])=>"- "+(generic?tr("General question")+": ":t==="ask"?tr("Ask about: "):"")+tr(b)+(p?": "+tr(p):"")),"- "+tr("Screening")+": "+d.screening];
-  if(d.appeal){const a=d.appeal;L.push("- "+tr("Appealing a decision")+": "+[a.to,a.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(a,st.appealDate,now).text);}
+  if(d.appeal){const a=d.appeal;L.push("- "+tr("Appealing a decision")+": "+[a.to,a.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(a,st.appealDate,now,st.s==="yes").text);}
   else L.push("- "+tr("Appeals")+": "+tr("Maryland requires a written appeals process. We did not find one on the pages we reviewed for this school system. Ask the school or the GT coordinator for it in writing."));
   if(st.out) L.push("- "+tr(OUT_DATES));
   d.dates.filter(x=>dateFits(d,x,st.gn)).forEach(x=>L.push("- "+dateEntry(x,now)[1]));
@@ -1105,7 +1108,7 @@ function summary(){
     ...(st.out?["Not enrolled: "+outsideNote(d,st).text,""]:[]),"What the district lists:",...(st.out?["- "+OUT_SVC]:[]),...off,"- Screening: "+d.screening
   ];
   if(appealsGap(d)) lines.push("- Appeals: Maryland requires a written appeals process. It was not found on the pages reviewed, so ask for it in writing.");
-  if(d.appeal){const dl=appealDeadline(d.appeal,st.appealDate,new Date());lines.push("- Appeals: send to "+(d.appeal.to||"the school")+". Deadline: "+dl.text);}
+  if(d.appeal){const dl=appealDeadline(d.appeal,st.appealDate,new Date(),st.s==="yes");lines.push("- Appeals: send to "+(d.appeal.to||"the school")+". Deadline: "+dl.text);}
   if(st.out) lines.push("- "+OUT_DATES);
   d.dates.filter(x=>dateFits(d,x,st.gn)).forEach(x=>lines.push("- Date: "+dateEntry(x,new Date())[1]));
   const mE=((D_EN&&D_EN[st.d])||d).msde,enDay=v=>ymdLocal(v).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
@@ -1148,8 +1151,8 @@ function appealGreeting(to){
   if(!t||/^(district|school)$/i.test(t)) return "[name]";
   return /^(school )?principal$/i.test(t)?"Principal":t;
 }
-/* The principal an appeal letter is addressed to: only where the system sends appeals to the principal, the family named a school
-   that matches one on our list, and that system's website names its principal. Otherwise null, and the letter keeps its general greeting.
+/* The principal an appeal or an evaluation request is addressed to: only where the system sends appeals to the principal (the systems whose names
+   we collected), the family named a school that matches one on our list, and that system's website names its principal. Otherwise null, and the letter keeps its general greeting.
    No Mr., Ms., or Dr.: "Dear Principal Lee" is right for everyone and guesses nothing. */
 function principalOf(st,d){
   const plain=s=>s.toLowerCase().replace(/[.,'\u2019]/g,"").replace(/[-\/]/g," ").replace(/\bschool\b/g,"").replace(/\s+/g," ").trim();
@@ -1160,7 +1163,31 @@ function principalOf(st,d){
   const [first,last]=names[k].split("|");
   return {full:first+" "+last,last:last.replace(/,? (Jr|Sr|II|III)\.?$/,"")};
 }
-function letterText(type,st,d){
+/* A child with a learning difference or disability and no plan marked: the family may want an evaluation. */
+function mayNeedPlan(st){return !st.c.includes("twoe")&&(st.c.includes("gt2e")||st.c.includes("el3e"));}
+/* The letter the family's answers call for. */
+function letterFor(st){return appealing(st)?"appeal":st.was?"records":st.c.includes("twoe")?"plan":mayNeedPlan(st)?"evaluation":st.s==="yes"?"services":"referral";}
+const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+", and "+a[a.length-1];
+const PLAN_BLANK="[an IEP or a 504 plan]";
+/* What the family marked under "Tell us more", in the letter's words. It only repeats what was marked and never replaces their own examples. */
+const SEEING_TEXT={bored:"is bored or already knows the material",subject:"is far ahead in one subject",missed:"shows advanced ability"};
+function seeingLines(st){
+  const see=Object.keys(SEEING_TEXT).filter(k=>st.c.includes(k)).map(k=>SEEING_TEXT[k]),str=Object.keys(STRENGTH_LABEL).filter(k=>st.c.includes(k)).map(k=>STRENGTH_LABEL[k].toLowerCase());
+  return [...(see.length?["[Child's name] "+andList(see)+"."]:[]),...(str.length?["Strengths: "+str.join("; ")+"."]:[])];
+}
+/* Questions a letter adds for what the family marked. */
+function markedQuestions(st,keys){
+  const T={transition:"[Child's name] moves up to a new school level next year. What screening or placement decisions come with that, and by what date?",
+    fulltime:"Is there a GT center, magnet, or other selective program at this grade, and how and when do families apply?",
+    planTest:"[Child's name] has "+PLAN_BLANK+". Which of its accommodations will be used in testing?",
+    planFit:"[Child's name] also has "+PLAN_BLANK+". How will that plan and GT services work together?",
+    planKeep:"[Child's name] has "+PLAN_BLANK+". How will its supports continue?",
+    el3e:"[Child's name] is an English learner. How will that be taken into account?"};
+  return keys.filter(k=>st.c.includes(/^plan/.test(k)?"twoe":k)).map(k=>T[k]);
+}
+const numbered=a=>a.map((x,i)=>(i+1)+". "+x);
+function letterText(type,st,d){return fillLetterNames(letterDraft(type,st,d));}
+function letterDraft(type,st,d){
   const now=new Date();
   const own1=st.priv>=0?PRIVATE.schools[st.priv][0]:st.privName||"[School name]";   /* only used for a private school child */
   const school=st.k==="private"?own1:st.school||"[School name]";
@@ -1168,10 +1195,11 @@ function letterText(type,st,d){
   const now1=home?"homeschooled in "+gl:"in "+gl+(st.k==="private"?" at "+own1:"");
   const who=coordName(d)||"[GT coordinator]";
   const sName=schoolContactName(schoolHit(d,st));
-  const prin=type==="appeal"?principalOf(st,d):null;
+  const evalu=type==="evaluation",prin=type==="appeal"||evalu?principalOf(st,d):null,has=k=>st.c.includes(k);
   const offc=type==="appeal"&&!st.out&&d.appeal&&!prin?appealGreeting(d.appeal.to):"[name]";   /* the office an appeal goes to, when it names one */
   const appealTo=prin?prin.full:offc!=="[name]"?offc:"";
-  const toName=type==="appeal"?appealTo||coordName(d)||"[GT coordinator]":sName||(st.school?"":coordName(d))||"[Principal or GT contact name]";
+  const evalTo=st.out?"Special Education Director or Child Find Office":"Principal";   /* MSDE's guide for parents: the principal or teacher at a public school, otherwise this director or office */
+  const toName=evalu?(prin?prin.full:evalTo):type==="appeal"?appealTo||coordName(d)||"[GT coordinator]":sName||(st.school?"":coordName(d))||"[Principal or GT contact name]";
   const salut=sName||(st.school?"":coordName(d))||"[name]";
   const today=now.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
   const head=[(APP.aud==="student"?"[A parent or guardian should send this letter.]\n\n":"")+today,"",toName,...(st.out?[]:[school]),d.name,""];
@@ -1180,24 +1208,51 @@ function letterText(type,st,d){
   const contactLine="I would also like to know who at "+d.short+" I can contact with questions ("+who+" is listed as the district GT coordinator).",toCoord=toName===who;
   if(type==="services"){
     const its=offersFor(d,st.g,st.gn,"yes"),lst=its.generic?[]:its.items.filter(x=>x[0]==="yes").map(x=>x[1]);
+    const fit=!has("mismatch")?"Which other services could fit, and how are students placed in them?":(st.out?"The current school work does":"The current services do")+" not match my child's needs. Which other services could fit, and how are students placed in them?";
     body=["Subject: GT services for [child's name], "+gl,"","Dear "+salut+",","",
-      "[Child's name], currently "+now1+", has been identified as gifted and talented. I am writing to ask about services this year.","",
-      "Please tell me:",...(st.out?["1. Which GT services, if any, are open to a child who is not enrolled in your schools?"]:["1. Which GT services does [child's name] receive now, and how much time each week?"]),"2. Which other services could fit, and how are students placed in them?","3. How and when are services reviewed, and how will I hear about progress?",
+      "[Child's name], currently "+now1+", has been identified as gifted and talented. I am writing to ask about services this year.",...seeingLines(st),"",
+      "Please tell me:",...numbered([st.out?"Which GT services, if any, are open to a child who is not enrolled in your schools?":"Which GT services does [child's name] receive now, and how much time each week?",fit,"How and when are services reviewed, and how will I hear about progress?",
+        ...markedQuestions(st,["transition","fulltime","planFit","el3e"])]),
       ...(lst.length?["","Your public materials list for this grade: "+lst.join("; ")+"."]:[]),
       ...(toCoord?[]:["",contactLine])];
+  }else if(type==="plan"){
+    const idd=st.s==="yes"?"[Child's name] has also been identified as gifted and talented.":st.was?"[Child's name] was also identified as gifted and talented at [previous school, district, or state].":st.s==="unsure"?"I am not sure whether [child's name] has been identified as gifted and talented.":"[Child's name] has not been identified as gifted and talented.";
+    const who2="Who coordinates between GT staff and special education or 504 staff?";
+    body=["Subject: GT services and the IEP or 504 plan for [child's name], "+gl,"","Dear "+salut+",","",
+      "[Child's name], currently "+now1+", has "+PLAN_BLANK+". "+idd+" I am writing to ask how the plan and gifted and talented (GT) services can work together.",
+      ...(st.out?[]:["","The Maryland State Department of Education says twice exceptional students, who qualify for GT and also have an IEP or 504 plan, \"are entitled to all G/T programs and services, as well as their mandated accommodations.\""]),"",
+      "Please tell me:",...numbered([
+        ...(st.out?["Which GT screening or services, if any, are open to a child who is not enrolled in your schools?","Which of the plan's accommodations would be used in any GT testing?"]
+          :st.was?["Does that identification count here, and which records do you need?","Which of the plan's accommodations would be used in any new GT testing?","How will GT services and the plan's supports work together?"]
+          :st.s==="yes"?["How do [child's name]'s GT services and the plan's supports work together now?","Can GT services be written into the plan?","Do the plan's accommodations apply in GT classes and in GT testing?"]
+          :[...(st.s==="unsure"?["Has [child's name] been screened or identified for GT, and what were the results?"]:[]),"Which of the plan's accommodations will be used in GT screening and testing?","If [child's name] is identified, how will GT services and the plan's supports work together?"]),
+        who2,...markedQuestions(st,["el3e"])]),
+      ...(st.out?[]:["","Please share this letter with [child's name]'s IEP or 504 team."])];
+  }else if(evalu){
+    const again=has("twoe"),idd=st.s==="yes"?"[Child's name] has been identified as gifted and talented.":st.was?"[Child's name] was identified as gifted and talented at [previous school, district, or state].":"";
+    body=["Subject: "+(again?"Request for a new evaluation of [child's name], ":st.out?"Request to evaluate [child's name] for special education, ":"Request to evaluate [child's name] for an IEP or 504 plan, ")+gl,"","Dear "+(prin?"Principal "+prin.last:evalTo)+",","",
+      again?"[Child's name], currently "+now1+", has "+PLAN_BLANK+". I am asking for a new evaluation to find out whether that plan still fits."
+        :st.out?"I am asking the school system to evaluate [child's name], currently "+now1+", for special education. I am concerned that a disability may be affecting my child's learning."
+        :"I am asking the school to evaluate [child's name], currently "+now1+", for an IEP or a 504 plan. I am concerned that a disability may be affecting my child's learning. If the two evaluations are separate, please treat this letter as my request for both.",
+      ...(idd?[idd]:[]),(st.k==="home"?"I":"At home and in class I")+" am seeing: [two or three specific examples].",
+      ...(again?[]:["","Maryland's guide to the special education process says school systems must look for, identify, and evaluate children who need special education, including "+(st.k==="home"?"children who are home schooled.":st.k==="private"?"children in private schools.":"children \"suspected of having a disability even though they are passing from grade to grade.\"")]),"",
+      "Please tell me:",...numbered(["What are the next steps, and when can we meet?","Which consent forms do I need to sign, and when will testing be finished?","If you decide not to evaluate, what are the reasons? Please send them to me in writing.",
+        ...(st.out&&!again?["Is a 504 plan or other support open to a child who is not enrolled in your schools?"]:[]),...markedQuestions(st,["el3e"])])];
   }else if(type==="referral"){
+    const seen=seeingLines(st);
     body=["Subject: Request for GT screening or referral for [child's name], "+gl,"","Dear "+salut+",","",
       "I am writing to ask that [child's name], currently "+now1+", be considered for gifted and talented identification.",
-      (home?"I":"At home and in class I")+" am seeing: [two or three specific examples].","",
+      ...seen,(seen.length?"For example, "+(home?"I":"at home and in class I"):home?"I":"At home and in class I")+" am seeing: [two or three specific examples].","",
       "Maryland's rules (COMAR 13A.04.07) call for identification using multiple measures and for results to be shared in writing. Please tell me:",
-      st.out?"1. Which screening or referral steps are open to a child who is not enrolled in your schools, and by what dates?":"1. Which screening or referral steps apply to my child, and by what dates?","2. Which measures will be used?","3. When can I expect the results in writing?",
+      ...numbered([st.out?"Which screening or referral steps are open to a child who is not enrolled in your schools, and by what dates?":"Which screening or referral steps apply to my child, and by what dates?","Which measures will be used?","When can I expect the results in writing?",
+        ...markedQuestions(st,["planTest","el3e","transition","fulltime"])]),
       ...(st.out&&outsideNote(d,st).found?["","Your public materials say: "+outsideNote(d,st).text]:[]),
       ...(!st.out&&openDateSentence(d,now,st.gn)?["","Your public dates say: "+openDateSentence(d,now,st.gn)]:[]),
       ...(!st.out&&screenFor(d,st.gn).rel?["","Your public materials say: "+screenFor(d,st.gn).rel]:[]),
       "","If a parent referral form is needed, please send it to me."+(toCoord?"":" "+contactLine)];
   }else if(type==="appeal"){
     const a=d.appeal||{}, dl=d.appeal?appealDeadline(a,st.appealDate,now):null;
-    body=["Subject: Appeal of "+(st.s==="yes"&&!st.out?"a GT decision":"the GT identification decision")+" for [child's name]","","Dear "+(prin?"Principal "+prin.last:toName)+",","",
+    body=["Subject: Appeal of "+(st.s==="yes"?"a GT decision":"the GT identification decision")+" for [child's name]","","Dear "+(prin?"Principal "+prin.last:toName)+",","",
       "I am appealing the decision about [child's name], in "+gl+", dated "+(/^\d{4}-\d{2}-\d{2}$/.test(st.appealDate||"")?ymdLocal(st.appealDate).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date of decision letter or meeting]")+".",
       ...(d.appeal?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days?" I understand the deadline is "+fmtDate(dl.date)+
         ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision")+".":"")]:["I could not find "+possessive(d.short)+
@@ -1210,27 +1265,53 @@ function letterText(type,st,d){
       "[Child's name] was identified or served as gifted and talented at [previous school, district, or state] and is now "+(st.out?now1:"in "+gl+" at "+school)+".",
       "Please send me copies of any GT screening results, identification letters, and service plans in [child's name]'s record.",
       "I would also like to know how "+d.short+" recognizes an identification made elsewhere, which records you need from the previous school, and how services can start without a gap.",
+      ...(has("twoe")?["[Child's name] also has "+PLAN_BLANK+", so please tell me which records you need for that plan too."]:[]),
       ...(d.transfer?["","Your public materials say: "+d.transfer]:[])];
   }else{
     const ac=acceleratedSentence(d);
     body=["Subject: Request for an acceleration review for [child's name]","","Dear "+salut+",","",
-      "I am asking for a review of [subject or whole grade] acceleration for [child's name], currently "+now1+".",
+      "I am asking for a review of [subject or whole grade] acceleration for [child's name], currently "+now1+".",...seeingLines(st),
       "The evidence I can share includes [work samples, assessment results, teacher comments].","",
-      "Please tell me:","1. What steps and forms are involved, and who decides?","2. What evidence is needed and by what date?","3. Whether there is a trial period, and how it is reviewed.",
+      "Please tell me:",...numbered(["What steps and forms are involved, and who decides?","What evidence is needed and by what date?","Whether there is a trial period, and how it is reviewed.",...markedQuestions(st,["planKeep"])]),
       ...(ac?["","Your public materials say: "+ac]:[])];
   }
-  return fillLetterNames([...head,...body,...close].join("\n"));
+  return [...head,...body,...close].join("\n");
 }
-/* What the letter text was written for. If the family edits the letter and then changes any of these, the edited text is kept
-   (we never overwrite their words) but a notice says it may no longer match, with a button to replace it. */
-function letterKey(st){return JSON.stringify([st.d,st.k,st.priv,st.privName,st.gr,st.s,[...st.c].sort(),st.school,$("letter-type").value]);}
+/* What the letter on the page was written from: the draft before names are filled in, without today's date. An edited letter is never overwritten;
+   the notice shows only when a new letter from the family's answers would really read differently. */
+function letterSource(type,st,d){return type+"\n"+letterDraft(type,st,d).replace(/^(\[A parent[^\n]*\n\n)?[^\n]*\n/,"$1");}
+function letterNotes(type,st,d){
+  const prin=(type==="appeal"||type==="evaluation")&&!!principalOf(st,d),n=$("letter-src-note"),quoted=(type==="plan"&&!st.out)||(type==="evaluation"&&!st.c.includes("twoe"));
+  $("letter-name-note").hidden=!prin;
+  const p=[];
+  if(type==="evaluation"){
+    p.push(esc(tr("The state's guide says this request goes to the principal or teacher at a public school. For a child who isn't enrolled in one, it goes to the school system's special education director or Child Find office.")));
+    if(st.k==="private") p.push(esc(tr("The state says families who plan to stay in a private school usually ask the school system where that school is located, and that the choice is always the family's.")));
+  }
+  if(quoted) p.push(esc(tr("This letter uses the state's words from:"))+" "+(type==="plan"?extLink(MSDE_GT_FAQ,esc(tr("MSDE Gifted and Talented FAQ"))):extLink(MSDE_SPED_GUIDE,esc(tr("Special Education Process, the state's guide for parents")))));
+  if(type==="evaluation"){
+    if(st.out) p.push(extLink(MSDE_SPED_DIRECTORS,esc(tr("Special education director for each school system"))));
+    p.push(extLink(MSDE_SPED,esc(tr("MSDE special education page, with guides in other languages"))));
+  }
+  setHTML(n,p.map(x=>"<p>"+x+"</p>").join("")); n.hidden=!p.length;
+}
 function refreshLetter(force){
-  const ta=$("letter-text"),st=state(),key=letterKey(st);
-  if(APP.letterDirty&&!force){$("letter-stale").hidden=(key===APP.letterFor);return;}
+  const ta=$("letter-text"),st=state(),type=$("letter-type").value;
   if(!own(D,st.d)) return;   /* no school system chosen, or it was left out of the data: there is no letter to write yet */
-  ta.value=inEnglish(()=>letterText($("letter-type").value,st,enOf(D[st.d])));
-  $("letter-name-note").hidden=!($("letter-type").value==="appeal"&&principalOf(st,enOf(D[st.d])));
-  APP.letterDirty=false; APP.letterFor=key; $("letter-stale").hidden=true;
+  const d=enOf(D[st.d]),src=inEnglish(()=>letterSource(type,st,d));
+  letterNotes(type,st,d);
+  if(APP.letterDirty&&!force){$("letter-stale").hidden=(src===APP.letterFor);return;}
+  ta.value=inEnglish(()=>letterText(type,st,d));
+  APP.letterDirty=false; APP.letterFor=src; APP.letterShown=type; delete APP.drafts[type]; $("letter-stale").hidden=true;
+}
+/* The family picked another type of letter. A letter they edited is kept and comes back when they pick its type again. */
+function letterTypeChanged(){
+  const type=$("letter-type").value,was=APP.letterShown;
+  APP.letterPicked=true;
+  if(APP.letterDirty&&was) APP.drafts[was]={text:$("letter-text").value,src:APP.letterFor};
+  const kept=own(APP.drafts,type)?APP.drafts[type]:null;
+  if(!kept){APP.letterDirty=false;refreshLetter(true);return;}
+  $("letter-text").value=fillLetterNames(kept.text);APP.letterFor=kept.src;APP.letterShown=type;APP.letterDirty=true;refreshLetter(false);
 }
 function nameFieldsChanged(){
   if(APP.letterDirty){$("letter-text").value=fillLetterNames($("letter-text").value);return;}
@@ -1288,7 +1369,7 @@ function startOver(){
   document.querySelectorAll("#f .checks input").forEach(c=>{c.checked=false;});
   $("district").value="";
   ["l-parent","l-child","l-contact"].forEach(id=>{$(id).value="";});$("letter-text").value="";$("letter-stale").hidden=true;
-  $("f").classList.remove("collapsed");APP.letterPicked=false;APP.letterDirty=false;
+  $("f").classList.remove("collapsed");APP.letterPicked=false;APP.letterDirty=false;APP.drafts={};
   $("district").dispatchEvent(new Event("change",{bubbles:true}));
   window.scrollTo(0,0);$("k-public").focus();
 }
@@ -1711,9 +1792,9 @@ function wireButtons(){
   $("report").addEventListener("click",guard("report",exclusive("report",reportCorrection)));
 }
 function wireLetter(){
-  $("letter-type").addEventListener("change",guard("letter",()=>{APP.letterPicked=true;APP.letterDirty=false;refreshLetter(true);}));
+  $("letter-type").addEventListener("change",guard("letter",letterTypeChanged));
   ["l-parent","l-child","l-contact"].forEach(id=>$(id).addEventListener("input",guard("letter names",nameFieldsChanged)));
-  $("letter-text").addEventListener("input",()=>{APP.letterDirty=true;});
+  $("letter-text").addEventListener("input",()=>{APP.letterDirty=true;APP.letterPicked=true;});   /* editing a letter picks it, so its type no longer follows the answers */
   $("letter-regen").addEventListener("click",guard("letter",()=>{refreshLetter(true);$("letter-text").focus();}));
   $("letter-copy").addEventListener("click",guard("letter copy",exclusive("lcopy",()=>copyText($("letter-text").value))));
   $("letter-download").addEventListener("click",guard("letter download",exclusive("ldl",()=>{const d=currentDistrict();if(!d){chooseFirst();return;}return downloadDocx("gt-letter-"+$("letter-type").value+"-"+slug(d.short)+".docx",$("letter-text").value,false);})));

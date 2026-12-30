@@ -147,7 +147,7 @@
         </div>
       </details>
 
-      <details class="fold" data-scope="inputs">
+      <details class="fold" data-scope="inputs" id="appeal-fold">
         <summary><span class="n pm" aria-hidden="true"></span><span class="st">Appealing a decision? (optional)</span><span class="count"></span></summary>
         <div class="foldbody">
           <label class="note" for="appeal-date">Date of the decision letter or review meeting</label>
@@ -241,6 +241,8 @@
         <select id="letter-type">
           <option value="referral">Ask for GT screening or referral</option>
           <option value="services">Ask about services for a child already identified</option>
+          <option value="plan">Ask how GT services fit with an IEP or 504 plan</option>
+          <option value="evaluation">Ask for an IEP or 504 plan evaluation</option>
           <option value="appeal">Appeal a decision</option>
           <option value="records">Ask for records or transfer of identification</option>
           <option value="acceleration">Ask for an acceleration review</option>
@@ -248,6 +250,7 @@
         <p id="letter-stale" class="note" role="status" hidden>You edited this letter for a different school system, grade, or set of choices, so it may no longer match your results. <button type="button" class="copy alt" id="letter-regen">Replace it with a new letter</button></p>
         <textarea id="letter-text" data-dyn lang="en" dir="ltr" maxlength="6000" rows="16" aria-label="Letter text"></textarea>
         <p id="letter-name-note" class="note" role="status" hidden>The principal's name comes from the school system's website, checked in December 2026. Confirm it before sending the letter.</p>
+        <div id="letter-src-note" class="note" data-dyn hidden></div>
         <div class="btns btns-left"><button type="button" class="copy" id="letter-copy">Copy letter</button><button type="button" class="copy alt" id="letter-download">Download letter</button></div>
       </details>
       </div>
