@@ -26,10 +26,11 @@ const LEVEL_NOTE={partial:"This school system publishes only some details online
   limited:"This school system publishes little about GT services online. The items below are general questions every family can raise with the GT contact."};
 const GRADE_LABEL={k2:"PreK to grade 2","35":"Grades 3 to 5","68":"Grades 6 to 8","912":"Grades 9 to 12"};
 const BANDS=["k2","35","68","912"];
-const BAND_GRADES={k2:[0,1,2],"35":[3,4,5],"68":[6,7,8],"912":[9,10,11,12]};
+const BAND_GRADES={k2:[-1,0,1,2],"35":[3,4,5],"68":[6,7,8],"912":[9,10,11,12]};
 const GRADE_LIST=["pk","k","1","2","3","4","5","6","7","8","9","10","11","12"];
 const BAND_DEFAULT={k2:"1","35":"4","68":"7","912":"10"};
-function gradeNum(v){return v==="pk"||v==="k"?0:(+v||0);}
+function gradeNum(v){return v==="pk"?-1:v==="k"?0:(+v||0);}   /* PreK is -1, so what is only for kindergarten is not shown to it */
+const gradeKey=n=>n===-1?"pk":n===0?"k":String(n);
 function bandOf(n){return n<=2?"k2":n<=5?"35":n<=8?"68":"912";}
 function gradeLabel(v,lang){const l=lang||APP.lang;if(v==="pk")return trIn(l,"PreK");if(v==="k")return trIn(l,"Kindergarten");return trIn(l,"Grade {n}").split("{n}").join(v);}
 const LEVEL_GRADES={R:["pk"],Y:["8","9","10","11","12"],X:["6","7","8","9","10","11","12"],W:["k","1","2","3","4","5","6","7","8","9","10","11","12"],E:["pk","k","1","2","3","4","5"],M:["6","7","8"],
@@ -388,11 +389,11 @@ function validateCore(key,d){   /* returns false when the entry had to be droppe
   if(!d.fullTimeStatus) d.fullTimeStatus="no";
   return true;
 }
-/* "3-5" or "2,6" as a set of grades; "*" (or nothing) is every grade, returned as null */
+/* "3-5" or "2,6" as a set of grades; "*" (or nothing) is every grade, returned as null. 0 is PreK and kindergarten, k only kindergarten, p only PreK */
 function fitGrades(t){
   if(t==null||t==="*") return null;
   const set=new Set();
-  String(t).split(",").forEach(x=>{const m=/^(\d+)(?:-(\d+))?$/.exec(x.trim());if(m)for(let i=+m[1];i<=+(m[2]||m[1]);i++)set.add(i);});
+  String(t).split(",").forEach(x=>{const m=/^(\d+|k|p)(?:-(\d+))?$/.exec(x.trim());if(m){const lo=m[1]==="p"?-1:m[1]==="k"?0:+m[1];for(let i=lo;i<=(m[2]?+m[2]:lo);i++)set.add(i);if(m[1]==="0")set.add(-1);}});
   return set;
 }
 /* FIT (data.js) says which grades and families each entry is for. The rules are attached to the record here, so every view reads the same ones. */
@@ -401,8 +402,8 @@ function applyFit(key,d){
   d.fit={items:{},dates:[],screening:[],scr:f.scr?[...fitGrades(f.scr)]:d.scr?d.scr.g.slice():[],said:f.said?fitGrades(f.said):new Set(),route:f.route?fitGrades(f.route):new Set(),transfer:(f.transfer||[]).map(fitGrades),ft:fitGrades(f.ft),mag:fitGrades(f.mag||f.ft),how:say(f.how),out:{home:fitGrades((f.out||{}).home),private:fitGrades((f.out||{}).private)},contacts:{},twoe:f.twoe||"",lines:null,quote:f.quote||{},gone:f.gone||{},ctr:f.ctr||[],ctrIn:f.ctrIn||"",way:(f.way||[]).map(w=>({g:fitGrades(w.g),i:w.i||[],t:w.t||""})),first:f.first?{g:fitGrades(f.first.g),k:f.first.k}:null};
   (f.way||[]).forEach(w=>{if(!(w.t||w.i&&w.i.every(i=>(d.screeningS||[])[i]))) warn(key+": FIT way names no screening sentence");});
   if(f.first&&!d.contact.some(c=>c[0]===f.first.k)) warn(key+": FIT names no contact "+f.first.k);
-  if(f.lines){d.fit.lines={};Object.keys(f.lines).forEach(x=>{const y=f.lines[x],o=typeof y==="string"?{g:y}:y;d.fit.lines[x]={g:fitGrades(o.g),until:o.until||"",then:o.then||""};});}
-  {const all=new Set(),walk=x=>{if(typeof x==="string")splitSentences(x).forEach(y=>all.add(y));else if(x&&typeof x==="object")Object.values(x).forEach(walk);};walk([d.transfer,d.fulltime,d.ftd,d.twoe,d.el3e,d.appeal,d.grades,d.screeningS,d.nonpublic,d.homeschool,d.transferS]);const has=x=>all.has(x);
+  if(f.lines){d.fit.lines={};Object.keys(f.lines).forEach(x=>{const y=f.lines[x],o=typeof y==="string"?{g:y}:y;d.fit.lines[x]={g:fitGrades(o.g),until:o.until||"",then:o.then||"",past:o.past||""};});}
+  {const all=new Set(),walk=x=>{if(typeof x==="string")splitSentences(x).forEach(y=>all.add(y));else if(x&&typeof x==="object")Object.values(x).forEach(walk);};walk([d.transfer,d.fulltime,d.ftd,d.twoe,d.el3e,d.appeal,d.grades,d.screeningS,d.nonpublic,d.homeschool,d.transferS,Object.values(f.lines||{}).map(y=>[y.then,y.past])]);const has=x=>all.has(x);
     [f.lines,f.quote].forEach(m=>Object.keys(m||{}).forEach(x=>{if(!has(x)) warn(key+": FIT names no sentence "+x);}));
     Object.keys(f.gone||{}).forEach(k=>{if(!d.contact.some(c=>c[0]===k)) warn(key+": FIT names no contact "+k);});}
   Object.keys(f.items||{}).forEach(k=>{const i=k.indexOf("|"),b=k.slice(0,i),t=k.slice(i+1);
@@ -563,9 +564,9 @@ const VIEW=new WeakMap();
 function lineText(en,loc,gn,L,sep){
   if(typeof en!=="string"||!en) return loc;
   const s=splitSentences(en),now=new Date();let same=true;const out=[];
-  s.forEach(x=>{const r=own(L,x)?L[x]:null;
-    if(!r||(!r.g||r.g.has(gn))&&!(r.until&&now>new Date(r.until))){out.push(x);return;}
-    same=false;if(r.then) out.push(r.then);});
+  s.forEach(x=>{const r=own(L,x)?L[x]:null,mine=!r||!r.g||r.g.has(gn);
+    if(!r||mine&&!(r.until&&now>new Date(r.until))){out.push(x);return;}
+    const y=mine&&r.past||r.then;same=false;if(y) out.push(y);});
   return same?loc:out.map(x=>loc===en?x:trNote(x)).join(sep);
 }
 const movedOf=st=>st.was&&!keptOf(st);   /* identified by another school or school system */
@@ -591,9 +592,9 @@ function transferFor(d,gn){
 }
 /* The appeal steps that hold for this child. null: none are published for a GT decision at this grade, and appealGapText says what is known. */
 function appealOf(d,gn){const e=enOf(d).appeal;return !e||e.only||(e.grades&&!e.grades.includes(gn))?null:d.appeal;}
-function appealGapText(d){
-  const e=enOf(d).appeal;
-  if(e&&e.only) return tr("The appeal steps this school system publishes are for acceleration decisions only. Ask the school or the GT coordinator for the appeals process in writing.");
+function appealGapText(d,gn){
+  const en=enOf(d),e=en.appeal,acc=!e&&(en.screeningS||[]).some((x,i)=>/acceler/i.test(x)&&/\bappeal/i.test(x)&&(g=>!g||g.has(gn))((en.fit.screening[i]||{}).g));   /* acc: the only appeal it describes is in what it says about acceleration */
+  if(acc||e&&e.only) return tr("The appeal steps this school system publishes are for acceleration decisions only. Ask the school or the GT coordinator for the appeals process in writing.");
   if(e&&e.grades) return trf("The appeal steps this school system publishes are for grades {a} to {b} only. Ask the school or the GT coordinator for the appeals process in writing.",{a:e.grades[0],b:e.grades[e.grades.length-1]});
   return tr(NO_APPEAL);
 }
@@ -619,8 +620,8 @@ function gradesIn(sentence){
   const set=new Set();
   const upTo12=n=>{for(let i=n;i<=12;i++)set.add(i);};
   const pk=s.match(/pre-?k\s+to\s+(\d+)/i);
-  if(pk){for(let i=0;i<=+pk[1];i++)set.add(i);}
-  else if(/pre-?k|kindergart/i.test(s)){set.add(0);}
+  if(pk){for(let i=-1;i<=+pk[1];i++)set.add(i);}
+  else{if(/pre-?k/i.test(s))set.add(-1);if(/(?<!pre-?)kindergart/i.test(s))set.add(0);}
   s=s.replace(/\bafter\s+grade\s+(\d+)/gi,(m,n)=>{upTo12(+n+1);return "";});
   s=s.replace(/\b(?:begins?|starting|starts?|from)\s+(?:in\s+)?(?:late\s+)?grade\s+(\d+)(?!\s*(?:to|through)\b)/gi,(m,n)=>{upTo12(+n);return "";});
   const re=/\bgrades?\s+((?:(?:\d{1,2}|K)\b(?:\s*(?:,?\s*(?:and|or)|,|to|through)\s*)?)+)/gi;
@@ -649,7 +650,7 @@ function screenFor(d,gn,st){
     const r=en.fit.screening[i]||{g:null};
     if(!x) return;   /* nothing in it is for this grade */
     if(r.kind==="p"||r.priv&&!(st&&st.k==="private")||r.pub&&st&&st.out||here&&!r.id||r.only&&!here) return;
-    if(r.g&&!r.g.has(gn)){const up=[...r.g].filter(n=>n>gn).sort((a,b)=>a-b);if(!here&&up[0]<=gn+4){const w=up.length<4&&[...gradesIn(x)].some(n=>n<=gn)?up.map(n=>trf("Grade {n}",{n})).join(LIST_COMMA[APP.lang]||", ")+": ":"";oth.push((w===ahead?"":w)+t[i]);if(w)ahead=w;}return;}   /* the sentence also names a grade this child has passed: say first which one is still ahead */
+    if(r.g&&!r.g.has(gn)){const up=[...r.g].filter(n=>n>gn).sort((a,b)=>a-b);if(!here&&up[0]<=Math.max(gn,0)+4){const w=up.length<4&&[...gradesIn(x)].some(n=>n<=gn)?up.map(n=>gradeLabel(gradeKey(n))).join(LIST_COMMA[APP.lang]||", ")+": ":"";oth.push((w===ahead?"":w)+t[i]);if(w)ahead=w;}return;}   /* the sentence also names a grade this child has passed: say first which one is still ahead */
     if(rel.length&&CONTINUES.test(x))rel[rel.length-1].t+=sep+t[i];else rel.push({t:t[i],k:SCREEN_ORDER.indexOf(r.kind),own:!!r.g&&!r.id&&!r.g.has(0)});
   });
   rel.sort((a,b)=>a.k-b.k||b.own-a.own).forEach(o=>relList.push(o.t));   /* by subject, and within one what is about this grade in particular first */
@@ -666,10 +667,10 @@ function screenLine(d,gn){
   const f=enOf(d).fit;
   if(f.said.has(gn)) return null;   /* the sentences under it already say how screening works at this grade */
   if(!d.scr) return null;
-  const left=f.scr.filter(n=>n>=gn).sort((a,b)=>a-b);
+  const left=f.scr.filter(n=>n>=gn||n<0&&gn===0).sort((a,b)=>a-b);
   if(!left.length) return {label:"",text:tr(f.route.has(gn)?"Regular GT screening happens in earlier grades, but your child can still be considered at this grade.":"This school system's regular GT screening happens in earlier grades."),passed:true,ask:!f.route.has(gn)};
   const run=left.length>2&&left[left.length-1]-left[0]===left.length-1;
-  return {label:left.length===f.scr.length?"Grades screened:":"GT screening in this grade or later:",text:left.length===f.scr.length?scrText(d):run?trf("Grades {a} to {b}",{a:left[0],b:left[left.length-1]}):left.map(n=>gradeLabel(n===0?"k":String(n))).join(LIST_COMMA[APP.lang]||", "),passed:false,ask:false};
+  return {label:left.length===f.scr.length?"Grades screened:":"GT screening in this grade or later:",text:left.length===f.scr.length?scrText(d):run?trf("Grades {a} to {b}",{a:left[0],b:left[left.length-1]}):left.map(n=>gradeLabel(gradeKey(n))).join(LIST_COMMA[APP.lang]||", "),passed:false,ask:false};
 }
 const late=(d,st)=>(l=>!!l&&l.passed)(screenLine(d,st.gn));   /* the regular screening is over for this child's grade */
 const ASK_LATE="Ask the school or the GT coordinator whether a student in this grade can still be considered, and how.";
@@ -707,17 +708,22 @@ function fmtDate(dt){if(APP.lang==="ht")return (dt.getDate()===1?"1ye":dt.getDat
 function dateEntry(x,now){
   const s=x.start?new Date(x.start):null,e=x.end?new Date(x.end):null;
   const sT=x.startText||x.start,eT=x.endText||x.end,to=e&&!x.noEnd;   /* noEnd: the label says when it is due, because no exact day is published */
+  if(x.news||x.due&&!to) return [now>e?"Closed":"Upcoming",onePeriod(x.label+".")];   /* news: something the school system sends home */
+  if(x.due) return now>e?["Closed",trf("{label}: the deadline was {when}.",{label:x.label,when:eT})]:["Upcoming",trf("{label}: due {end}.",{label:x.label,end:eT})];   /* due: a reply or an appeal, not a window that opens */
   if(e&&now>e) return ["Closed",trf("{label}: closed {when}. Check the district page for the next cycle.",{label:x.label,when:eT})];
   if(s&&now<s) return ["Upcoming",trf("{label}: opens {start}{end}.",{label:x.label,start:sT,end:to&&eT!==sT?trf(" and closes {end}",{end:eT}):""})];
   return ["Open now",trf("{label}: open now{end}.",{label:x.label,end:to?trf(", closes {end}",{end:eT}):""})];
 }
 /* more on a date: t says what it is or what to do, u is where to apply. */
-const moreText=x=>x.more&&x.more.t||"",moreLink=x=>x.more&&safeUrl(x.more.u)?extLink(safeUrl(x.more.u),esc(tr("How to apply"))):"";
+const moreName=x=>x.due?"Read this on the district website":"How to apply";   /* applications are over when only a reply is due */
+const moreText=x=>x.more&&x.more.t||"",moreLink=x=>x.more&&safeUrl(x.more.u)?extLink(safeUrl(x.more.u),esc(tr(moreName(x)))):"";
 const moreHTML=x=>[esc(moreText(x)),moreLink(x)].filter(Boolean).map(t=>"<p>"+t+"</p>").join("");
-const morePlain=x=>[moreText(x),x.more&&safeUrl(x.more.u)?tr("How to apply")+": "+safeUrl(x.more.u):""].filter(Boolean).map(t=>" "+t).join("");
+const morePlain=x=>[moreText(x),x.more&&safeUrl(x.more.u)?tr(moreName(x))+": "+safeUrl(x.more.u):""].filter(Boolean).map(t=>" "+t).join("");
 /* This year's date for a grade the child reaches next year: when it is, not that it is open. */
 const AHEAD_NOTE="These dates are for this school year. Look for new ones when your child reaches that grade.";
-function aheadText(x){
+const PAST_DATES="The dates here are from the school year that has ended. Ask the school for the new ones.";
+function aheadText(x,past){
+  if(past||x.news||x.due) return dateEntry(x,new Date())[1];
   const s=x.start&&(x.startText||x.start),e=x.end&&!x.noEnd&&(x.endText||x.end),l=x.label;
   return s&&e&&s!==e?trf("{label}: this year, {start} to {end}.",{label:l,start:s,end:e}):e&&!s?trf("{label}: this year, until {end}.",{label:l,end:e}):s?trf("{label}: this year, {start}.",{label:l,start:s}):onePeriod(l+".");
 }
@@ -728,20 +734,20 @@ const dateLabelEn=(d,x)=>((enOf(d).dates||[])[d.dates.indexOf(x)]||x).label;
 function liveDates(d,st,now){
   const t0=v=>new Date(v).getTime();
   const l=d.dates.filter(x=>{const f=dateFor(d,x,st);return f.to==="mine"||f.idOnly&&!f.ahead&&movedOf(st);}).map(x=>({x,e:dateEntry(x,now),en:dateLabelEn(d,x)})).filter(o=>o.e[0]!=="Closed");
-  return l.sort((a,b)=>(b.e[0]==="Open now")-(a.e[0]==="Open now")||(a.e[0]==="Open now"?(a.x.end?t0(a.x.end):1e15)-(b.x.end?t0(b.x.end):1e15):t0(a.x.start)-t0(b.x.start)));
+  return l.sort((a,b)=>(b.e[0]==="Open now")-(a.e[0]==="Open now")||(a.e[0]==="Open now"?(a.x.end?t0(a.x.end):1e15)-(b.x.end?t0(b.x.end):1e15):t0(a.x.start||a.x.end)-t0(b.x.start||b.x.end)));
 }
 /* The date within 45 days that belongs in the steps: a nomination, an application, or a test. */
 const TEST_DATE=en=>SEEK_DATE.test(en)&&!NOMINATE_DATE.test(en);   /* a test the school gives, not something to apply for */
 const outDate=(d,st,now)=>liveDates(d,st,now).find(o=>!ACCEL_DATE.test(o.en)&&!SEEK_DATE.test(o.en))||null;   /* a date an outside family may still be able to use */
 function dateStep(d,st,now){
-  const by=o=>new Date(o.e[0]==="Open now"?o.x.end||8.64e15:o.x.start);
-  return liveDates(d,st,now).filter(o=>!ACCEL_DATE.test(o.en)&&!(st.out&&SEEK_DATE.test(o.en))&&daysBetween(startOfDay(now),startOfDay(by(o)))<=45).sort((a,b)=>(b.e[0]==="Open now")-(a.e[0]==="Open now")||by(a)-by(b))[0]||null;   /* what is due now comes before what starts soon */
+  const by=o=>new Date(o.e[0]==="Open now"?o.x.end||8.64e15:o.x.start||o.x.end);
+  return liveDates(d,st,now).filter(o=>!o.x.news&&!ACCEL_DATE.test(o.en)&&!(st.out&&SEEK_DATE.test(o.en))&&daysBetween(startOfDay(now),startOfDay(by(o)))<=45).sort((a,b)=>(b.e[0]==="Open now")-(a.e[0]==="Open now")||by(a)-by(b))[0]||null;   /* what is due now comes before what starts soon */
 }
 /* The grades a date is for, read from its English label. An empty set means the label names none, so the date is for everyone. */
 function dateGrades(label){
   const s=String(label).replace(/\bkindergarten to grade (\d+)/gi,"grades K to $1").replace(/\b(\d+)(?:st|nd|rd|th) grade\b/gi,"grade $1").replace(/\bearly entrance to first grade\b/gi,"kindergarten");
   const set=gradesIn(s.replace(/grades K to/gi,"grades 0 to"));
-  if(!set.size&&/^elementary\b/i.test(s)) [0,1,2,3,4,5].forEach(n=>set.add(n));
+  if(!set.size&&/^elementary\b/i.test(s)) [-1,0,1,2,3,4,5].forEach(n=>set.add(n));
   return set;
 }
 /* Dates about being screened, tested, or nominated: not for a child who is already identified. */
@@ -749,6 +755,7 @@ const SEEK_DATE=/screen|nominat|cogat|nnat|olsat|characteristics scale/i;
 /* Where a date goes for this child: "mine", "other" (the next grade, or only after identification; idOnly says which), or "no" (left out). */
 function dateFor(d,x,st){
   const e=enOf(d),i=d.dates.indexOf(x),en=(e.dates||[])[i]||x,r=(e.fit.dates||[])[i],here=hereOf(st),g=r&&r.g?r.g:dateGrades(en.label);
+  if(x.news&&(new Date()>new Date(x.end)||!g.has(st.gn))) return {to:"no"};   /* sent home already, or to another grade */
   if(r&&r.k&&r.k!==st.k) return {to:"no"};   /* k: the kind of school whose families can use it */
   if(here&&(r&&r.who==="seek"||!(r&&r.who)&&SEEK_DATE.test(en.label))) return {to:"no"};
   const w=fitsWho(r,st.gn,here);
@@ -757,6 +764,11 @@ function dateFor(d,x,st){
   return w==="id"?{to:"other",idOnly:true}:{to:"mine"};
 }
 const dateFits=(d,x,st)=>dateFor(d,x,st).to==="mine";
+/* Every date the results show for this child this year. idOnly: only for a child who is identified. The calendar and the saved plan use the same list. */
+const datesShown=(d,st)=>d.dates.map(x=>({x,f:dateFor(d,x,st)})).filter(o=>o.f.to==="mine"||o.f.to==="other"&&!o.f.ahead);
+const datesAhead=(d,st)=>d.dates.map(x=>({x,f:dateFor(d,x,st)})).filter(o=>o.f.to==="other"&&o.f.ahead);
+const ifId=f=>f.idOnly?tr("If identified")+": ":"";
+const yearOver=(d,now)=>!!d.msde&&now>new Date(d.msde.last+"T23:59:59");   /* the school year these dates are for has ended */
 function daysBetween(a,b){return Math.round((b-a)/86400000);}
 function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function leftText(dt,now){
@@ -767,12 +779,14 @@ function leftText(dt,now){
   if(n===0) return tr("That is today.");
   return trf("That was {n} days ago. Ask right away whether the district will still accept an appeal.",{n:-n});
 }
-const formPlain=a=>a.form&&safeUrl(a.url)?tr("The form")+": "+safeUrl(a.url)+" ":"";   /* where the appeal form is, for a copied plan */
 /* A counted day on a weekend or a holiday every office keeps: the school system may be closed, so the appeal has to go before it. */
 const OFF_DAY=dt=>!(dt.getDay()%6)||["1-1","7-4","11-11","12-25"].includes((dt.getMonth()+1)+"-"+dt.getDate());
 const dayLeft=(dt,now)=>leftText(dt,now)+(OFF_DAY(dt)&&startOfDay(dt)>startOfDay(now)?" "+tr("That day is a weekend or a holiday, so send your appeal before then."):"");
+const ODD_DATE="Check the year in the date you entered, because that day has not come yet.";
+const oddDate=(v,now)=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")&&!isNaN(Date.parse(v))&&new Date(v+"T00:00:00")>startOfDay(now);
+const withOdd=(t,odd)=>odd?t+(/[。！？]$/.test(t)?"":" ")+tr(ODD_DATE):t;
 function appealDeadline(a,dateStr,now,noForm){   /* noForm: the date question is hidden, so the text does not send the family to it */
-  const today=startOfDay(now);
+  const today=startOfDay(now),odd=oddDate(dateStr,now);
   if(a.recurring&&a.recurring.length){
     const y=today.getFullYear(),all=[];
     [y,y+1].forEach(yy=>a.recurring.forEach(md=>{const [m,dd]=md.split("-").map(Number);all.push(new Date(yy,m-1,dd));}));
@@ -780,9 +794,10 @@ function appealDeadline(a,dateStr,now,noForm){   /* noForm: the date question is
     const next=all.find(x=>x>=today)||all[all.length-1];
     const n=daysBetween(today,next);
     const list=a.recurring.map(md=>{const [m,dd]=md.split("-").map(Number);return fmtMonthDay(new Date(2000,m-1,dd));}).join(LIST_COMMA[APP.lang]||", ");
-    return {date:next,text:trf("Next filing date: {date} ({left}). Dates each year: {list}.",{date:fmtDate(next),left:n===0?tr("today"):trf("in {n} days",{n}),list})};
+    return {date:next,text:withOdd(trf("Next filing date: {date} ({left}). Dates each year: {list}.",{date:fmtDate(next),left:n===0?tr("today"):trf("in {n} days",{n}),list}),odd)};
   }
   if(a.days){
+    if(odd) return {date:null,text:withOdd(trf("{n} {unit} from {from}.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")}),true)};
     const valid=/^\d{4}-\d{2}-\d{2}$/.test(dateStr||"")&&!isNaN(Date.parse(dateStr));
     if(valid){
       const dt=new Date(dateStr+"T00:00:00");
@@ -796,7 +811,7 @@ function appealDeadline(a,dateStr,now,noForm){   /* noForm: the date question is
     }
     return {date:null,text:trf(noForm?"{n} {unit} from {from}.":"{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")})};
   }
-  return {date:null,text:tr(dateStr?"No deadline is published, so send your appeal as soon as you can, and ask for the deadline in writing.":"No deadline is published. Ask for it in writing.")};
+  return {date:null,text:withOdd(tr(dateStr?"No deadline is published, so send your appeal as soon as you can, and ask for the deadline in writing.":"No deadline is published. Ask for it in writing."),odd)};
 }
 /* What a listed service's tag says, the same in the results, the side by side table, and the copies. en: its English details, which say when applications have closed. */
 const CLOSED_ITEM=/\bapplications (?:for [\w ]+ )?(?:have )?closed\b|\bthe deadline was\b/i;
@@ -963,7 +978,7 @@ function build(st){
   if(!st.out) steps.push(stepText("final"));
   if(!ap&&st.s!=="yes") steps.push(stepText(gap?"appealgap":"appeal"));
   const nom=nomD&&!st.was&&soon.e[0]==="Open now";
-  if(soon) steps.splice(nom?0:1,0,trf(st.out?"Don't miss this date. {date} Ask the GT coordinator whether it applies to your child.":nom?'Don\'t miss this date. {date} To nominate your child, send the school the letter "{letter}" below.':TEST_DATE(soon.en)?"Don't miss this date. {date} Ask the school whether your child will be tested, and when you will get the results.":soon.x.more?"Don't miss this date. {date} {more}":"Don't miss this date. {date} Ask the school how to take part.",{date:soon.e[1],letter:tr("Ask for GT screening or referral"),more:[moreText(soon.x),soon.x.more&&soon.x.more.u?tr("\"Dates to know\" above has the link to apply."):""].filter(Boolean).join(" ")}));
+  if(soon) steps.splice(nom?0:1,0,trf(st.out?"Don't miss this date. {date} Ask the GT coordinator whether it applies to your child.":nom?'Don\'t miss this date. {date} To nominate your child, send the school the letter "{letter}" below.':TEST_DATE(soon.en)?"Don't miss this date. {date} Ask the school whether your child will be tested, and when you will get the results.":soon.x.more?"Don't miss this date. {date} {more}":"Don't miss this date. {date} Ask the school how to take part.",{date:soon.e[1],letter:tr("Ask for GT screening or referral"),more:[moreText(soon.x),soon.x.more&&soon.x.more.u&&!soon.x.due?tr("\"Dates to know\" above has the link to apply."):""].filter(Boolean).join(" ")}));
   return {d,qs:[...new Set(qs)],steps};
 }
 function sourceLine(d){
@@ -1192,7 +1207,7 @@ function renderExtra(d,st,now,ex){
     if(safeUrl(a.url)) sec.append(el("p","",extLink(safeUrl(a.url),esc(tr(a.form?"Open the page that has the form":"Read this on the district website")))));
     ex.append(sec);
   }else if(appealing(st)){   /* no steps published: a family that wants to appeal is told so here, and what to do about it */
-    const sec=block(false,"Appealing a decision");sec.append(el("p","",esc([appealGapText(d),...more].join(d.sep||" "))));ex.append(sec);
+    const sec=block(false,"Appealing a decision");sec.append(el("p","",esc([appealGapText(d,st.gn),...more].join(d.sep||" "))));ex.append(sec);
   }
   if(acc){const sec=block(true,"Appealing an acceleration decision");sec.append(el("div","",steps(d.appeal,appealDeadline(d.appeal,"",now,true))));ex.append(sec);}
   if(st.k==="private"){const sec=el("section","block");sec.append(el("h3","",esc(kindLabel(st))));sec.append(...privateFacts(st.priv,"h4").childNodes);ex.append(sec);}
@@ -1227,16 +1242,20 @@ function showEmptyState(){
   }
   const ids=[["a",pv&&!privAnswered()],[pv?"b":"a",!own(D,$("district").value)],[pv?"c":"b",!$("grade").value],[pv?"d":"c",!document.querySelector('input[name="status"]:checked')]].filter(x=>x[1]).map(x=>nums[x[0]]);
   const started=threeAnswered()>0;
-  $("r-title").textContent=started?trf("Questions left to answer: {list}",{list:ids.join(LIST_COMMA[APP.lang]||", ")}):trf(pv?"Start by answering questions {a}, {b}, {c}, and {d}":"Start by answering questions {a}, {b}, and {c}",nums);
+  $("r-title").textContent=started?trf(ids.length>1?"Still to answer: questions {list}":"Still to answer: question {list}",{list:ids.join(LIST_COMMA[APP.lang]||", ")}):trf(pv?"Start by answering questions {a}, {b}, {c}, and {d}":"Start by answering questions {a}, {b}, and {c}",nums);
   pk.replaceChildren(el("p","",esc(tr(pv?"Then you will see:":"Choose your school system, your child's grade, and whether your child has been identified as GT. Then you will see:"))));
   const pl=el("ul"); ["What your school system offers at that grade","Who to contact, with phone and email where published","Questions to ask and your next steps","A letter you can edit and send yourself"].forEach(t=>pl.append(el("li","",esc(tr(t))))); pk.append(pl);
   }
+const GENERAL_NOTE="This school system's public pages do not describe services for this grade band. The items below are general questions every family can raise, not information from the district.";
+const TRANSFER_ASK="This school system's public pages do not say whether identification from another district or state carries over. Ask what records to bring.";
+const twoeAsk=m=>m.length?trf("Listed services that mention it: {list}.",{list:m.join("; ")}):tr("This school system's public pages do not describe services for twice exceptional students. Ask who coordinates between special education and GT staff.");
+const elAsk=()=>tr("The district's public pages do not describe how English learner and GT services work together.")+" "+tr("Ask the GT contact and the English learner staff to work together on your child's services.");
 function buildOffer(d,st,now){
   const off=document.createElement("div");
   /* The options are grouped by what the family is trying to do: svc = services the child can use, ident = getting identified or recognized, dts = dates, ahead = the next level. */
   const svc=document.createElement("div"),ident=document.createElement("div"),dts=document.createElement("div"),ahead=document.createElement("div");
   const here=hereOf(st),after=document.createElement("div"),{items,en:itemsEn,who,seek,generic}=offersFor(d,st.g,st.gn,here);
-  if(generic) off.append(el("p","notice",esc(tr("This school system's public pages do not describe services for this grade band. The items below are general questions every family can raise, not information from the district."))));
+  if(generic) off.append(el("p","notice",esc(tr(GENERAL_NOTE))));
   const sch=schoolInfo(d,st),schBox=document.createElement("div"); if(sch) schBox.append(el("div","sch",sch));   /* the school's own facts and contact: a group of its own, not one of the services */
   const fits=strengthFits(st,{items,en:itemsEn,seek,generic});
   let one2e=-1;
@@ -1247,13 +1266,12 @@ function buildOffer(d,st,now){
       if(enOf(d).fit.twoe==="own"||st.c.includes("el")) r.lastChild.prepend(...el("div","","<b>"+esc(items[i][1])+"</b>"+parasHTML(items[i][2])).childNodes);}
   } else if(plan){
     const m=generic?[]:matchList(items,TWOE_RE,itemsEn);
-    svc.append(askRow("Twice exceptional","<p>"+esc(m.length?trf("Listed services that mention it: {list}.",
-      {list:m.join("; ")}):tr("This school system's public pages do not describe services for twice exceptional students. Ask who coordinates between special education and GT staff."))+"</p>"+guide));
+    svc.append(askRow("Twice exceptional","<p>"+esc(twoeAsk(m))+"</p>"+guide));
   }
   if(st.c.includes("el")){   /* an English learner who also has a disability or a plan is what schools call 3e */
     const el3=plan?"English learner (3e)":"English learner";
     if(d.el3e) svc.append(detailRow(el3,d.el3e,"English learner page on the district website"));
-    else svc.append(askRow(el3,"<p>"+esc(tr("The district's public pages do not describe how English learner and GT services work together.")+" "+tr("Ask the GT contact and the English learner staff to work together on your child's services."))+"</p>"));
+    else svc.append(askRow(el3,"<p>"+esc(elAsk())+"</p>"));
   }
   const later=[],top=[],rest=[],shut=[],ctr=st.c.includes("fulltime")?centerHTML(d,st.gn):"";let now1=0;
   fits.order.forEach(n=>{
@@ -1270,16 +1288,17 @@ function buildOffer(d,st,now){
     esc(tr("No screening details for this grade band were published."))+"</p>")+(sp.oth?'<p class="other-grades scr-sub"><b>'+esc(tr("Future grades:"))+'</b></p>'+parasHTML(sp.oth):"")));
   {const slot=ident.querySelector(".slot");if(slot&&sp.relList.length)slot.replaceWith(screenBullets(sp.relList));}
   later.forEach(r=>ident.append(r));
-  if(!appealOf(d,st.gn)&&st.s!=="yes"&&!st.appealDate) ident.append(askRow("Appeals","<p>"+esc([appealGapText(d),...appealExtra(d,st.gn)].join(d.sep||" "))+"</p>"));
+  if(!appealOf(d,st.gn)&&!st.appealDate) ident.append(askRow("Appeals","<p>"+esc([appealGapText(d,st.gn),...appealExtra(d,st.gn)].join(d.sep||" "))+"</p>"));
   if(st.c.includes("fulltime")) svc.append(ctr?svcRow("info",tr("Center, magnet, or selective"),ctr):svcRow("info",tr("Center, magnet, or selective"),parasHTML(fullTimeText(d,st.gn))));
   else if(d.fullTimeStatus==="yes"&&(!enOf(d).fit.ft||enOf(d).fit.ft.has(st.gn))) svc.append(svcRow("info",tr("Center, magnet, or selective"),"<p>"+esc(tr("This school system lists a GT center or magnet program. Tick \"I want to learn about GT center, magnet, and selective programs\" for details."))+"</p>"));
   const counts=document.createElement("div"),tf=transferFor(d,st.gn);   /* counts: does an identification made before still hold? */
   if(st.out&&st.s==="yes") counts.append(svcRow("ask",tr("Ask about"),"<p>"+esc(tr(KEPT_ASK))+"</p>"));
-  if(st.c.includes("transfer")) counts.prepend(tf?svcRow("info",tr("Transfer"),parasHTML(tf)):askRow("Transfer","<p>"+esc(tr("This school system's public pages do not say whether identification from another district or state carries over. Ask what records to bring."))+"</p>"));
+  if(st.c.includes("transfer")) counts.prepend(tf?svcRow("info",tr("Transfer"),parasHTML(tf)):askRow("Transfer","<p>"+esc(tr(TRANSFER_ASK))+"</p>"));
   /* every date for this grade has its own state, and one that only an identified child can use says so: open, then upcoming, then closed. Next year's dates follow as one short list */
   const sorted=d.dates.map(x=>({x,f:dateFor(d,x,st)})),RANK={"Open now":0,"Upcoming":1,"Closed":2},ahd=sorted.filter(o=>o.f.to==="other"&&o.f.ahead);
   sorted.filter(o=>o.f.to==="mine"||o.f.to==="other"&&!o.f.ahead).map(o=>({...o,s:dateEntry(o.x,now)[0]})).sort((a,b)=>RANK[a.s]-RANK[b.s]).forEach(({x,f,s})=>dts.append(svcRow(s==="Closed"?"info":"now",tr(s),dateHTML(x,now,f.to==="other"?tr("If identified")+": ":"")+(s==="Closed"?"":moreHTML(x)))));
-  if(ahd.length){const r=svcRow("info",tr("Future grades"),"<p>"+esc(tr(AHEAD_NOTE))+'</p><div class="slot"></div>');r.querySelector(".slot").replaceWith(screenBullets(ahd.map(({x,f})=>(f.idOnly?tr("If identified")+": ":"")+aheadText(x))));dts.append(r);}
+  if(ahd.length){const r=svcRow("info",tr("Future grades"),(yearOver(d,now)?"":"<p>"+esc(tr(AHEAD_NOTE))+"</p>")+'<div class="slot"></div>');r.querySelector(".slot").replaceWith(screenBullets(ahd.map(({x,f})=>(f.idOnly?tr("If identified")+": ":"")+aheadText(x,yearOver(d,now)))));dts.append(r);}
+  if(dts.childNodes.length&&yearOver(d,now)) dts.prepend(svcRow("ask",tr("Ask about"),"<p>"+esc(tr(PAST_DATES))+"</p>"));
   if(d.msde) dts.append(svcRow("info",tr("School year"),msdeYearHTML(d)));
   if(st.c.includes("transition")){
     const nb=nextBand(st.gn), nxt=offersFor(d,nb,st.gn,here,true), seen=new Set(itemsEn.map(x=>x[1])),same=new Set(items.map(x=>x[1]+"|"+x[2]));
@@ -1352,13 +1371,13 @@ function buildSummaries(d,st,now,steps){
   const dd=d.dates.filter(x=>dateFits(d,x,st)),live=liveDates(d,st,now),nextD=live.find(o=>!ACCEL_DATE.test(o.en))||live[0],here=hereOf(st),
     sF=enOf(d).fit.scr,first1=!here&&sF.length&&st.gn<Math.min(...sF)?Math.min(...sF):null,when=!here&&!movedOf(st)&&!late(d,st)&&sF.includes(st.gn);   /* when: this grade is screened, and no date was found */
   const gone=!here&&dd.some(x=>dateEntry(x,now)[0]==="Closed"&&SEEK_DATE.test(dateLabelEn(d,x)))?"The GT dates for this grade have passed for this school year. Ask the school whether your child can still be considered now, and when.":"";
-  const noDate=gone?tr(gone):when?trf('This school system screens children in this grade, but it lists no exact dates. Ask the school when, and see "{h}" below.',{h:tr(st.was?"If your child has to be screened again":"Getting identified")}):"";
+  const noDate=gone?tr(yearOver(d,now)?PAST_DATES:gone):when?trf('This school system screens children in this grade, but it lists no exact dates. Ask the school when, and see "{h}" below.',{h:tr(st.was?"If your child has to be screened again":"Getting identified")}):"";
   const entry=o=>"<b>"+esc(tr(o.e[0]))+"</b>"+dateHTML(o.x,now)+moreHTML(o.x);
   if(nextD&&ACCEL_DATE.test(nextD.en)) setHTML(sumD,(here?"":"<p>"+esc(noDate||tr("No regular GT screening is listed for this grade. Ask the school how your child can be considered now."))+"</p>")+entry(nextD)+"<p>"+
     esc(tr(EARLY_DATE.test(nextD.en)?"This date is for starting school early. It is not a GT screening date.":/^(Written requests for )?grade accel/i.test(nextD.en)?"This date is for moving up a whole grade early. It is not a GT screening date.":"This date is for moving up a grade or a subject early. It is not a GT screening date."))+"</p>");
   else if(nextD) setHTML(sumD,entry(nextD));
   else if(noDate) setHTML(sumD,"<p>"+esc(noDate)+"</p>");
-  else setHTML(sumD,"<p>"+esc(tr(dd.length?"Nothing is open right now. Check the district page for the next cycle.":hereOf(st)&&st.gn<12?"No dates are listed for students who are already identified. Ask the school when classes and services for next year are decided.":!hereOf(st)&&d.dates.some(x=>{const f=dateFor(d,x,st);return f.to==="other"&&!f.ahead;})?"The dates listed for this grade are for children who are already identified. See Dates to know.":d.dates.length||late(d,st)||hereOf(st)?"No dates are listed for this grade. Ask the school for its deadlines.":first1!=null?trf("First GT screening: {g}. Ask the school for the dates.",{g:gradeLabel(first1===0?"k":String(first1))}):"No dates are published. Ask the school when the next screening window is."))+"</p>");
+  else setHTML(sumD,"<p>"+esc(tr(dd.length?"Nothing is open right now. Check the district page for the next cycle.":hereOf(st)&&st.gn<12?"No dates are listed for students who are already identified. Ask the school when classes and services for next year are decided.":!hereOf(st)&&d.dates.some(x=>{const f=dateFor(d,x,st);return f.to==="other"&&!f.ahead;})?"The dates listed for this grade are for children who are already identified. See Dates to know.":!(first1===0&&st.gn<0)&&d.dates.length||late(d,st)||hereOf(st)?"No dates are listed for this grade. Ask the school for its deadlines.":first1!=null?trf("First GT screening: {g}. Ask the school for the dates.",{g:gradeLabel(gradeKey(first1))}):"No dates are published. Ask the school when the next screening window is."))+"</p>");
   if(st.out){   /* the dates listed are for enrolled students. One to apply by may still be open to this child */
     const o=outDate(d,st,now),on=outsideNote(d,st);
     setHTML(sumD,"<p>"+(st.was&&!on.found?esc(tr(o?"This school system's dates are for its own students.":d.dates.some(x=>dateFor(d,x,st).to!=="no")?KEPT_DATES:OUT_NODATE)):linkifyContact("",on.text))+"</p>"+(o?entry(o)+"<p>"+esc(tr(OUT_DATE1))+"</p>":""));
@@ -1368,7 +1387,7 @@ function buildSummaries(d,st,now,steps){
     const a=appealOf(d,st.gn),t=tr("Appealing a decision");
     if(a){const dl=appealDeadline(a,st.appealDate,now),to=[a.to,a.how].filter(Boolean).join(", ");
       setHTML(sumD,"<b>"+esc(t)+"</b><p"+(dl.date?' class="due"':"")+">"+deadlineHTML(dl)+"</p>");setHTML(sumS,"<p>"+esc(t)+"</p><p>"+linkifyContact("",st.out?tr(APPEAL_OUT):tr(a.meet?"Start with":"Send it to")+": "+(a.meet||to))+"</p>");}
-    else{setHTML(sumS,"<p>"+esc(appealGapText(d))+"</p>");setHTML(sumD,"<b>"+esc(t)+"</b><p>"+esc(tr("No deadline is published, so write right away to ask how to appeal and by when."))+"</p>");}
+    else{setHTML(sumS,"<p>"+esc(appealGapText(d,st.gn))+"</p>");setHTML(sumD,"<b>"+esc(t)+"</b><p>"+esc(withOdd(tr("No deadline is published, so write right away to ask how to appeal and by when."),oddDate(st.appealDate,now)))+"</p>");}
   }
   return {sumC,sumD,sumS};
 }
@@ -1464,7 +1483,7 @@ function safeRender(){
 const STU_VERB={has:"have",is:"are",was:"were",does:"do",reaches:"reach",enrolls:"enroll",attends:"attend",needs:"need",moves:"move"};   /* "your child has" is "you have" for a student */
 function stuWords(t){
   if(!(studentMode())) return t;
-  return String(t).replace(/\b([Yy])our child (has|is|was|does|reaches|enrolls|attends|needs|moves)\b/g,(m,y,v)=>y+"ou "+STU_VERB[v]).replace(/\byour child's\b/g,"your").replace(/\bYour child's\b/g,"Your").replace(/\byour child\b/g,"you").replace(/\bYour child\b/g,"You");
+  return String(t).replace(/\b([Yy])our child (has|is|was|does|reaches|enrolls|attends|needs|moves)\b/g,(m,y,v)=>y+"ou "+STU_VERB[v]).replace(/\byour child's\b/g,"your").replace(/\bYour child's\b/g,"Your").replace(/\byour child\b/g,"you").replace(/\bYour child\b/g,"You").replace(/\ba child who does not attend\b/g,"a student who does not attend").replace(/\ba child who is not enrolled\b/g,"a student who is not enrolled");
 }
 function studentizeDom(){
   if(!(studentMode())) return;
@@ -1490,17 +1509,41 @@ function schoolLines(d,st){
   if(safeUrl(h.url)) out.push(tr(h.urlLabel||"Staff directory (GT teacher)")+": "+h.url);
   return out;
 }
+/* What the page says about moving in, a second need, and English learners, for the saved plan. */
+function planMore(d,st,o){
+  const out=[],put=(k,t)=>out.push("- "+tr(k)+": "+t),plan=st.c.includes("twoe")||st.c.includes("ld"),of=t=>[t.note,onePeriod(contactPlain(t.contact)+"."),safeUrl(t.url)].filter(x=>x&&x!==".").join(" ");
+  if(st.c.includes("transfer")) put("Transfer",transferFor(d,st.gn)||tr(TRANSFER_ASK));
+  if(plan) put("Twice exceptional",(d.twoe?of(d.twoe):twoeAsk(o.generic?[]:matchList(o.items,TWOE_RE,o.en)))+" "+tr("Maryland State Department of Education guide to twice exceptional learners")+": "+MSDE_2E);
+  if(st.c.includes("el")) put(plan?"English learner (3e)":"English learner",d.el3e?of(d.el3e):elAsk());
+  return out;
+}
+/* The appeal steps in the saved plan: the same facts, in the same order, as the block on the page. */
+function planAppeal(title,a,dl,st,more){
+  const uc=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t,to=a.meet||[a.to,a.how].filter(Boolean).join(", "),out=["- "+tr(title)+":"],put=(k,t)=>{if(t)out.push("  - "+tr(k)+": "+(/[.!?。।።။۔]$/.test(t)?t:t+"."));};
+  if(st.out) out.push("  - "+tr(APPEAL_OUT));
+  put(a.meet?"Start with":"Send it to",st.out&&to?trf("For its own students: {to}",{to}):uc(to));
+  if(a.form||safeUrl(a.url)) out.push("  - "+(a.form?tr("The form")+": "+a.form+" ":tr("Read this on the district website")+": ")+(safeUrl(a.url)||""));
+  put("Deadline",dl.text);put("Include",uc(a.include||""));put("What happens next",uc(a.next||""));
+  more.forEach(t=>out.push("  - "+t));
+  return out;
+}
+function planDates(d,st,now,pre){
+  const ahead=datesAhead(d,st);
+  return [...(yearOver(d,now)?["- "+tr(PAST_DATES)]:[]),...datesShown(d,st).map(({x,f})=>"- "+pre+ifId(f)+dateEntry(x,now)[1]+morePlain(x)),
+    ...ahead.map(({x,f})=>"- "+tr("Future grades")+": "+ifId(f)+aheadText(x,yearOver(d,now))),...(ahead.length&&!yearOver(d,now)?["- "+tr(AHEAD_NOTE)]:[])];
+}
 /* The plan in another language, made only from words the page already has in that language. */
 function summaryLocal(st){
   const {d,qs,steps}=build(st),o=offersFor(d,st.g,st.gn,hereOf(st)),{items,generic,who}=o,fits=strengthFits(st,o),ap=appealOf(d,st.gn),acc=(enOf(d).appeal||{}).only,scr=screenSummary(d,st),now=new Date(),h=t=>tr(t).trim()+":",L=["GT Pathways Finder",
     [d.name,gradeLabel(st.gr),st.school||kindLabel(st)].filter(Boolean).join(" · "),fmtDate(now)+" · "+trf("Details checked {c}.",{c:d.checked}),$("proto-text").textContent,$("mt-note").textContent,"",
     h("What Maryland requires of every school system"),...[...document.querySelectorAll("#law-list li")].map(x=>"- "+x.textContent.trim()),"",h("What Maryland recommends"),...[...document.querySelectorAll("#law-rec li")].map(x=>"- "+x.textContent.trim()),"",
-    ...(st.out?["- "+tr("Not enrolled")+": "+(keptOf(st)?tr(KEPT_ASK):outsideNote(d,st).text),""]:[]),trf("What {d} offers at this grade",{d:d.short})+":",...(st.out?["- "+tr(OUT_SVC)]:[]),...fits.order.map(i=>{const [t,b,p]=items[i];return "- "+(g=>g==="Offered"?"":g==="Ask about"?tr("Ask about: "):tr(g)+": ")(itemTag(t,who[i],o.en[i][2],generic)[1])+tr(b)+fitText(fits.line[i],p&&tr(p));}),...(fits.none?["- "+tr("Strengths")+": "+fits.none]:[]),...(scr?["- "+tr("Screening")+": "+scr]:[])];
-  if(ap){const a=ap;L.push("- "+tr("Appealing a decision")+": "+[a.to,a.how].filter(Boolean).join(", ")+". "+formPlain(a)+tr("Deadline")+": "+[appealDeadline(a,st.appealDate,now,st.s==="yes").text,...appealExtra(d,st.gn)].join(d.sep||" "));}
-  else if(st.s!=="yes") L.push("- "+tr("Appeals")+": "+[appealGapText(d),...appealExtra(d,st.gn)].join(d.sep||" "));
-  if(acc) L.push("- "+tr("Appealing an acceleration decision")+": "+[d.appeal.to,d.appeal.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(d.appeal,"",now,true).text);
+    ...(st.out?["- "+tr("Not enrolled")+": "+(keptOf(st)?tr(KEPT_ASK):outsideNote(d,st).text),""]:[]),trf("What {d} offers at this grade",{d:d.short})+":",...(st.out?["- "+tr(OUT_SVC),"- "+tr(OUT_WHO)]:[]),...(generic?["- "+tr(GENERAL_NOTE)]:[]),...fits.order.map(i=>{const [t,b,p]=items[i];return "- "+(g=>g==="Offered"?"":g==="Ask about"?tr("Ask about: "):tr(g)+": ")(itemTag(t,who[i],o.en[i][2],generic)[1])+tr(b)+fitText(fits.line[i],p&&tr(p));}),...(fits.none?["- "+tr("Strengths")+": "+fits.none]:[]),...(scr?["- "+tr("Screening")+": "+scr]:[])];
+  L.push(...planMore(d,st,o));
+  if(ap) L.push(...planAppeal("Appealing a decision",ap,appealDeadline(ap,st.appealDate,now,st.s==="yes"),st,appealExtra(d,st.gn)));
+  else L.push("- "+tr("Appeals")+": "+[appealGapText(d,st.gn),...appealExtra(d,st.gn)].join(d.sep||" "));
+  if(acc) L.push(...planAppeal("Appealing an acceleration decision",d.appeal,appealDeadline(d.appeal,"",now,true),st,[]));
   if(st.out) L.push("- "+tr(OUT_DATES));
-  d.dates.filter(x=>dateFits(d,x,st)).forEach(x=>L.push("- "+dateEntry(x,now)[1]+morePlain(x)));
+  L.push(...planDates(d,st,now,""));
   if(d.msde) L.push("- "+trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(d.msde.first)),last:fmtDate(ymdLocal(d.msde.last))})+" "+tr("School calendars can change. Check your school system's calendar for closings and breaks."));
   L.push("",h("Next steps"),...steps.map((x,i)=>(i+1)+". "+x),"",h("Questions to ask"),...qs.map(x=>"- "+x));
   const sl=schoolLines(d,st); if(sl.length) L.push("",h(st.k==="private"?"Private school":"Your school"),...sl.map(x=>"- "+x));
@@ -1544,13 +1587,14 @@ function summary(){
     "",
     "Maryland requires (COMAR 13A.04.07): identification by grade 3, multiple measures, results in writing, a written appeals process, universal screening that identifies at least 10 percent of students in each school system, a continuum of services, and annual public reporting of GT programs in the Local ESSA Consolidated Strategic Plan.",
     "",
-    ...(st.out?["Not enrolled: "+(keptOf(st)?KEPT_ASK:outsideNote(d,st).text),""]:[]),"What the district lists:",...(st.out?["- "+OUT_SVC]:[]),...off,...(scr?["- Screening: "+scr]:[])
+    ...(st.out?["Not enrolled: "+(keptOf(st)?KEPT_ASK:outsideNote(d,st).text),""]:[]),"What the district lists:",...(st.out?["- "+OUT_SVC,"- "+OUT_WHO]:[]),...(generic?["- "+GENERAL_NOTE]:[]),...off,...(scr?["- Screening: "+scr]:[])
   ];
-  if(ap){const dl=appealDeadline(ap,st.appealDate,new Date(),st.s==="yes");lines.push("- Appeals: send to "+(ap.to||"the school")+". "+formPlain(ap)+"Deadline: "+[dl.text,...appealExtra(d,st.gn)].join(" "));}
-  else if(st.s!=="yes") lines.push("- Appeals: "+[appealGapText(d),...appealExtra(d,st.gn)].join(" "));
-  if((enOf(d).appeal||{}).only) lines.push("- Appealing an acceleration decision: send to "+d.appeal.to+". Deadline: "+appealDeadline(d.appeal,"",new Date(),true).text);
+  lines.push(...planMore(d,st,o));
+  if(ap) lines.push(...planAppeal("Appealing a decision",ap,appealDeadline(ap,st.appealDate,new Date(),st.s==="yes"),st,appealExtra(d,st.gn)));
+  else lines.push("- Appeals: "+[appealGapText(d,st.gn),...appealExtra(d,st.gn)].join(" "));
+  if((enOf(d).appeal||{}).only) lines.push(...planAppeal("Appealing an acceleration decision",d.appeal,appealDeadline(d.appeal,"",new Date(),true),st,[]));
   if(st.out) lines.push("- "+OUT_DATES);
-  d.dates.filter(x=>dateFits(d,x,st)).forEach(x=>lines.push("- Date: "+dateEntry(x,new Date())[1]+morePlain(x)));
+  lines.push(...planDates(d,st,new Date(),"Date: "));
   const mE=((D_EN&&D_EN[st.d])||d).msde,enDay=v=>ymdLocal(v).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
   if(mE) lines.push("- School year (MSDE): first day "+enDay(mE.first)+", last day "+enDay(mE.last)+". Calendars can change, so check the school system's calendar.");
   lines.push("","Next steps:",...steps.map((x,i)=>(i+1)+". "+x),"","Questions:",...qs.map(x=>"- "+x));
@@ -1698,7 +1742,7 @@ function letterDraft(type,st,d){
       "[Child's name], currently "+now1+", has been identified as gifted and talented. I am writing to ask about services this year.",...seeingLines(st),"",
       "Please tell me:",...numbered([st.out?"Which GT services, if any, are open to a child who is not enrolled in your schools?":"Which GT services does [child's name] receive now, and how much time each week?",fit,"How and when are services reviewed, and how will I hear about progress?",
         ...markedQuestions(st,["transition","fulltime","planFit","el"],d)]),
-      ...(lst.length?["","Your public materials list for this grade: "+lst.join("; ")+"."]:[]),
+      ...(lst.length&&!st.out?["","Your public materials list for this grade: "+lst.join("; ")+"."]:[]),
       ...(toCoord?[]:["",contactLine])];
   }else if(type==="plan"){
     const idd=st.s==="yes"?"[Child's name] has also been identified as gifted and talented.":st.was?"[Child's name] was also identified as gifted and talented at [previous school, district, or state].":st.s==="unsure"?"I am not sure whether [child's name] has been identified as gifted and talented.":"[Child's name] has not been identified as gifted and talented.";
@@ -1738,11 +1782,10 @@ function letterDraft(type,st,d){
   }else if(type==="appeal"){
     const a=ap||{}, dl=ap?appealDeadline(a,st.appealDate,now):null;
     body=["Subject: Appeal of "+(st.s==="yes"?"a GT decision":"the GT identification decision")+" for [child's name]","","Dear "+(prin?"Principal "+prin.last:/^\[/.test(toName)?"[name]":toName)+",","",
-      "I am appealing a decision about [child's name], who is "+now2+". The decision is dated "+(/^\d{4}-\d{2}-\d{2}$/.test(st.appealDate||"")?ymdLocal(st.appealDate).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date of decision letter or meeting]")+". I disagree because [your reason].",
-      ...(ap&&a.meet&&a.days?["The school principal and team reviewed the decision and met with me on [date of the meeting]. Under "+possessive(d.short)+" process, I have "+a.days+" "+(a.unit||"days")+" from that meeting to appeal in writing to "+a.to+"."]:ap&&a.meet?["Under "+possessive(d.short)+" process, an appeal starts with an informal conference with the teacher or principal. When can we meet?"]:ap?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days&&!dl.open?" I understand the deadline is "+fmtDate(dl.date)+
+      "I am appealing a decision about [child's name], who is "+now2+". The decision is dated "+(/^\d{4}-\d{2}-\d{2}$/.test(st.appealDate||"")&&!oddDate(st.appealDate,now)?ymdLocal(st.appealDate).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date of decision letter or meeting]")+". I disagree because [your reason].",
+      ...(ap&&st.out?["The appeal steps "+d.short+" publishes are for its own students. [Child's name] does not attend your schools, so please tell me where this appeal should go and by what date."]:ap&&a.meet&&a.days?["The school principal and team reviewed the decision and met with me on [date of the meeting]. Under "+possessive(d.short)+" process, I have "+a.days+" "+(a.unit||"days")+" from that meeting to appeal in writing to "+a.to+"."]:ap&&a.meet?["Under "+possessive(d.short)+" process, an appeal starts with an informal conference with the teacher or principal. When can we meet?"]:ap?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days&&!dl.open?" I understand the deadline is "+fmtDate(dl.date)+
         ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision").replace("your child's","the")+".":"")]:[(apE.only?"The appeal steps I found online are for acceleration decisions only":apE.grades?"The appeal steps I found online are for grades "+apE.grades[0]+" to "+apE.grades[apE.grades.length-1]+" only":"I could not find "+possessive(d.short)+
         " appeals steps online")+", so please tell me in writing how to appeal and by what date."]),
-      ...(st.out&&ap?["[Child's name] does not attend your schools, so please tell me if this appeal should go to someone else."]:[]),
       ...(ap&&/\bform\b/i.test((a.to||"")+" "+(a.how||""))?["I know that the appeal also needs your form. Please tell me if anything in it is missing."]:[]),
       "I am including "+(a.include?a.include.replace(/, but not .*$/,"").replace(/^a reason and /,""):"[new information such as work samples or outside testing]")+".","",
       "Please also send me in writing:","1. The measures and scores that were used.","2. The reason for the decision.","3. The next step and its deadline."];
@@ -1754,14 +1797,14 @@ function letterDraft(type,st,d){
       "Please tell me:",...numbered([st.out?"Does that identification count while [child's name] is not enrolled in your schools?":"Does that identification count here, or will new screening be needed?","Which records do you need, and where should I send them?",
         st.out?"Which GT services, if any, are open to a child who is not enrolled in your schools?":"How can services start without a gap?",...outAsk(d,st,now),...more]),
       ...(has("twoe")?["","[Child's name] also has "+PLAN_BLANK+", so please tell me which records you need for that plan too."]:[]),
-      ...(transferFor(d,st.gn)?quoteAsk(quoted(d,transferFor(d,st.gn)),"What do I still need to send or do?"):[])];
+      ...(transferFor(d,st.gn)&&!st.out?quoteAsk(quoted(d,transferFor(d,st.gn)),"What do I still need to send or do?"):[])];
   }else{
     const ac=acceleratedSentence(d,st.gn);
     body=["Subject: Request for an acceleration review for [child's name]","","Dear "+salut+",","",
       "I am asking for a review of [subject or whole grade] acceleration for [child's name], currently "+now1+".",...seeingLines(st),
       "The evidence I can share includes [work samples, assessment results, teacher comments].","",
       "Please tell me:",...numbered(["What steps and forms are involved, and who decides?","What evidence is needed and by what date?","Whether there is a trial period, and how it is reviewed.",...markedQuestions(st,["planKeep"])]),
-      ...(ac?quoteAsk(quoted(d,ac),"How does that apply to [child's name]?"):[])];
+      ...(ac&&!st.out?quoteAsk(quoted(d,ac),"How does that apply to [child's name]?"):[])];
   }
   return [...head,...body,...close].join("\n");
 }
@@ -1933,9 +1976,13 @@ function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;")
 function ymd(dt){return dt.getFullYear()+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0");}
 function calendarEvents(st){
   const d=forGrade(D[st.d],st.gn,movedOf(st)),now=new Date(),ev=[],loc=isLocal();
-  d.dates.filter(x=>dateFits(d,x,st)).forEach(x=>{
-    if(x.end&&new Date(x.end)>=now) ev.push({date:new Date(x.end),title:d.short+": "+x.label+(loc?"":" closes"),note:(st.out?tr(OUT_DATES)+" ":"")+(loc?dateEntry(x,now)[1]:x.endText||"")});
-    if(x.start&&new Date(x.start)>=now) ev.push({date:new Date(x.start),title:d.short+": "+x.label+(loc?"":" opens"),note:(st.out?tr(OUT_DATES)+" ":"")+(loc?dateEntry(x,now)[1]:x.startText||"")});
+  datesShown(d,st).forEach(({x,f})=>{
+    const y=enOf(d).dates[d.dates.indexOf(x)]||x,t0=startOfDay(now),title=d.short+": "+ifId(f)+x.label,out=st.out?tr(OUT_DATES)+" ":"",whole=dateEntry(x,now)[1]+morePlain(x),
+      vague=t=>!!t&&!/\d,/.test(t),   /* "April 2027": no exact day is published */
+      add=(v,month,words,note)=>{const q=new Date(v);let day=q;if(month){const one=new Date(q.getFullYear(),q.getMonth(),1);day=one<t0?t0:one;}
+        if(q>=now&&!ev.some(o=>o.x===x&&+startOfDay(o.date)===+startOfDay(day))) ev.push({x,date:day,title:title+(loc?"":words),note:out+(loc||x.due||x.news||x.noEnd?whole:note+(month?".":""))+(month&&!loc&&!x.noEnd?" No exact day is published, so ask the school.":"")});};
+    if(x.end){const m=x.noEnd||vague(y.endText);add(x.end,m,x.noEnd||x.news?"":x.due?": due":m?" ("+(y.startText===y.endText?"":"closes in ")+x.endText+")":" closes",x.endText||"");}   /* the 1st, so there is time to ask */
+    if(x.start&&!x.news&&new Date(x.start)>=now){const m=vague(y.startText);add(x.start,m,m?" (opens in "+x.startText+")":" opens",x.startText||"");}
   });
   const ap=appealOf(d,st.gn);   /* only for a family with a decision in hand */
   if(ap&&appealing(st)){const dl=appealDeadline(ap,st.appealDate,now);if(dl.date&&dl.date>=startOfDay(now))ev.push({date:dl.date,title:d.short+": "+(loc?tr("Appealing a decision"):"appeal deadline"),note:dl.text});}
@@ -1955,7 +2002,7 @@ function makeICS(events){
 function downloadCalendar(){
   const d=currentDistrict(); if(!d){chooseFirst();return;}
   const st=state(),ev=calendarEvents(st);
-  if(!ev.length){toast(tr("No upcoming dates for this school system. Ask the school for its deadlines."));return;}
+  if(!ev.length){toast(tr("There are no dates to add for this grade. Ask the school for its deadlines."));return;}
   const text=makeICS(ev);return saveFile("gt-dates-"+slug(d.short)+".ics",[text],"text/calendar",text);
 }
 function reportMessage(){
@@ -2029,7 +2076,7 @@ function renderAll(){
       tr_.append(td);
     });
     const td=el("td");const b=el("button");b.textContent=tr("Open");b.type="button";b.className="open";b.setAttribute("aria-label",tr("Open")+" "+r.d.name);b.addEventListener("click",
-      ()=>{$("district").value=r.k;APP.touched=true;syncControls();refreshSchools();safeRender();showResults();});td.append(b);tr_.append(td);
+      ()=>{if($("district").value!==r.k){$("district").value=r.k;districtChanged(false);}APP.touched=true;syncControls();refreshSchools();safeRender();showResults();});td.append(b);tr_.append(td);
     tb.append(tr_);
   });
   t.append(tb);
@@ -2325,7 +2372,7 @@ function wireForm(){
     APP.nearAll=$("zip").value;renderNear();const b=$("near-list").querySelectorAll("button")[NEAR.first];if(b)b.focus();
   }));
   /* the address bar can be edited by hand or with Back and Forward; the page follows it (replaceState in writeHash does not fire this) */
-  window.addEventListener("hashchange",guard("hash",()=>{readHash();districtChanged(true);const after=()=>{buildGradeOptions();syncControls();safeRender();};if($("lang").value!==APP.lang||APP.applied!==APP.lang)return switchLanguage(APP.lang).then(after);after();}));
+  window.addEventListener("hashchange",guard("hash",()=>{const was=$("district").value;readHash();districtChanged($("district").value===was);const after=()=>{buildGradeOptions();syncControls();safeRender();};if($("lang").value!==APP.lang||APP.applied!==APP.lang)return switchLanguage(APP.lang).then(after);after();}));
   $("lang").addEventListener("change",guard("language",()=>switchLanguage($("lang").value)));
 }
 function wireNavigation(){

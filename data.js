@@ -4210,11 +4210,18 @@ const D={
     "endText":"February 12, 2027"
    },
    {
-    "label":"Grade 8 high school program applications, including Poolesville and Blair magnets (results last week of January 2027, acceptance and Level I appeal deadline February 12, 2027)",
+    "label":"Grade 8 high school program applications, including Poolesville and Blair magnets",
     "start":"2026-10-09T00:00:00",
     "startText":"October 9, 2026",
     "end":"2026-11-13T23:59:00",
     "endText":"November 13, 2026"
+   },
+   {
+    "label":"Grade 8 high school program invitations and Level I appeals (criteria based programs)",
+    "due":true,
+    "end":"2027-02-12T23:59:00",
+    "endText":"February 12, 2027",
+    "more":{"t":"This is for families who applied by November 13, 2026. Results come the last week of January 2027. Accept an invitation or send an appeal by this day.","u":"https://www.montgomeryschoolsmd.org/curriculum/specialprograms/high/"}
    }
   ],
   "fullTimeStatus":"yes",
@@ -4668,7 +4675,8 @@ const D={
   "essaYear":"2025 to 2026",
   "essaPage":312,
   "dates":[
-   {"label":"Grade 3 screening (letters go home in January)","start":"2026-10-01T00:00:00","startText":"October 2026","end":"2026-12-31T23:59:00","endText":"December 2026"},
+   {"label":"Grade 3 screening","start":"2026-10-01T00:00:00","startText":"October 2026","end":"2026-12-31T23:59:00","endText":"December 2026"},
+   {"label":"Grade 3 GT identification letters, sent home in January 2027 to students who are identified","news":true,"end":"2027-01-31T23:59:00","endText":"January 2027","noEnd":true,"more":{"t":"If no letter comes, ask the school for your child's results in writing."}},
    {"label":"Screening for new students in grades 4 and 5","start":"2026-09-01T00:00:00","startText":"September 2026","end":"2026-10-31T23:59:00","endText":"October 2026"}
   ],
   "url":"https://www.smcps.org/o/stmcps/page/gifted-talented",
@@ -4920,7 +4928,8 @@ const D={
     "more":{"t":"Invitations were mailed in December. If you did not get one and think your child should have, contact the Office of Advanced Programs right away."},
     "end":"2027-01-31T23:59:00","endText":"January 2027"},
    {"label":"Elementary Magnet Program tasks and interviews for 2027 to 2028","start":"2027-01-01T00:00:00","startText":"January 2027","end":"2027-02-28T23:59:00","endText":"February 2027"},
-   {"label":"Elementary Magnet Program placement letters for 2027 to 2028","start":"2027-02-01T00:00:00","startText":"February 2027","end":"2027-04-30T23:59:00","endText":"April 2027"}
+   {"label":"Elementary Magnet Program placement letters for 2027 to 2028","start":"2027-02-01T00:00:00","startText":"February 2027","end":"2027-04-30T23:59:00","endText":"April 2027"},
+   {"label":"Barbara Ingram School for the Arts acceptance, due in late February 2027 (ask for the exact day)","due":true,"end":"2027-02-28T23:59:00","endText":"February 2027","noEnd":true,"more":{"t":"This is for families who applied by December 5, 2026. Notices arrive in mid February."}}
   ],
   "url":"https://www.wcpsmd.com/departments/advanced-programs",
   "srcDocs":"the Advanced Programs web pages",
@@ -5190,7 +5199,7 @@ const D={
  }
 };
 /* FIT: which grades and which families an entry above is for. The page uses it to leave out what a child has passed or can't use.
-   grades      "3-5" or "2,6" (kindergarten and PreK are 0); "*" is every grade
+   grades      "3-5" or "2,6" (0 is PreK and kindergarten, k only kindergarten as in "k-8", p only PreK); "*" is every grade
    items       "band|title": g = the grades that can still use or apply for it, who = "id" (only for students already identified by the
                school system), "seek" (about getting identified), "not" (a service for students who are not identified),
                at = the grades the "who" holds for, when it isn't all of them
@@ -5211,50 +5220,50 @@ const D={
    out     the last grades the notes for private school and homeschool children are for: {"home":"0-5","private":"0-4"}
    Every t needs a translation in lang/, like any other sentence. */
 const FIT={
- "allegany":{"way":[{"g":"3-5","i":[2]}],"lines":{"Elementary enrichment is a weekly pull-out program.":"0-5"},"screening":["0-2","1-2","3-5","6-8","0-8","*","*"],"kind":"whhhrpo","said":"3-8"},
+ "allegany":{"way":[{"g":"3-5","i":[2]}],"lines":{"Elementary enrichment is a weekly pull-out program.":"0-5"},"screening":["0-2","1-2","3-5","6-8","0-8","*","*"],"kind":"whhhrpo","scr":"0-2","said":"3-8"},
  "annearundel":{"way":[{"g":"3-8","i":[8]}],
-  "lines":{"No full-time elementary GT program is listed.":"0-5"},
+  "lines":{"No full-time elementary GT program is listed.":"0-5","The application is emailed to families on January 4 and closes on January 31, 2027.":{"until":"2027-01-31T23:59:59","then":"Applications for this school year closed January 31, 2027."}},
   "items":{"k2|Grade acceleration":{"g":"0"},"35|Grade acceleration":{"say":{"g":"5","t":"Grade 5 students can seek full acceleration or content acceleration in reading or math."}},"68|Grade acceleration":{"g":"6-7"},"35|Intermediate ALPs":{"who":"id"},"35|Conditional placement":{"who":"not"},"68|Conditional placement in Advanced ELA":{"who":"not"},
    "68|Associate Pathway for 7th grade GT students (new)":{"g":"7","who":"id"},"68|Early College Access Program (ECAP)":{"g":"8","who":"id"},"912|Early College Access Program (ECAP)":{"g":"8-10","who":"id"},"912|Early College Access Program (ECAP) for students 16 and older":{"g":"10-12"}},
   "dates":{"Associate Pathway application":{"g":"7","who":"id"},"Information sessions for the Associate Pathway":{"g":"7","who":"id"}},
   "screening":["2","5","7","3-7i","2-7","2-7","2","0-2","3-8"],"kind":"wwwwrrrwa","route":"8",
   "contacts":{"Acceleration requests, K to 2":"0-2","Acceleration requests, grades 3 to 8":"3-8"}},
  "baltcity":{"way":[{"g":"0-12","i":[3]}],"ctr":["No full-time GT classroom."],"lines":{"Advanced Academics middle schools and the Ingenuity Project are selective programs through the school choice process, starting in grade 6; formal GAL identification is not required.":"0-8"},"items":{"k2|Individualized Learning Plan (ILP)":{"who":"id"},"912|Ingenuity Project at Baltimore Polytechnic Institute":{"g":"8-9"}},
-  "dates":{"Ingenuity Project applications":{"g":"5,6,8,9"}},"screening":["0","1-12","*","*"],"kind":"wwha","said":"1-12","route":"1-12"},
- "baltcounty":{"way":[{"g":"3-12","t":"Send the Parent Request for Advanced Academics Review. The form is on the district's Request for Review/Appeals page."}],"ctrIn":"Magnet programs","ctr":["No full-time GT classroom is listed."],"lines":{"High school programs include assessments.":"8-12","High school students can also self select advanced courses.":"8-12"},"quote":{"There are no published cutoffs.":"","From another BCPS school, the receiving school follows the sending school's Review and Referral Team recommendation.":""},"items":{"35|Advanced ELA":{"who":"id"},"912|Magnet programs":{"g":"8-11"}},"dates":{"Magnet applications":{"g":"0-11"}},"screening":["2,5","3-4","3i","6-8","*","2-5","3-4","2,5","*","*","6-12"],"kind":"wwkwhhhrrha",
+  "dates":{"Ingenuity Project applications":{"g":"5,6,8,9"}},"screening":["k","1-12","*","*"],"kind":"wwha","said":"1-12","route":"1-12"},
+ "baltcounty":{"way":[{"g":"3-12","t":"Send the Parent Request for Advanced Academics Review. The form is on the district's Request for Review/Appeals page."}],"ctrIn":"Magnet programs","ctr":["No full-time GT classroom is listed."],"lines":{"High school programs include assessments.":"8-12","High school students can also self select advanced courses.":"8-12"},"quote":{"There are no published cutoffs.":"","From another BCPS school, the receiving school follows the sending school's Review and Referral Team recommendation.":""},"items":{"k2|Early kindergarten entrance":{"g":"p"},"35|Advanced ELA":{"who":"id"},"912|Magnet programs":{"g":"8-11"}},"dates":{"Magnet applications":{"g":"0-11"}},"screening":["2,5","3-4","3i","6-8","*","2-5","3-4","2,5","*","*","6-12"],"kind":"wwkwhhhrrha",
   "said":"6-12","route":"3-12"},
  "calvert":{"quote":{"Ask which tests are used now.":""},"items":{"k2|Early admission":{"g":"0"}},"screening":["2,7","2,7","*i","0-3"],"kind":"whko","ft":"0-8"},
- "caroline":{"way":[{"g":"0-5","i":[2]}],"lines":{"Every elementary school uses pull-out enrichment and classroom differentiation.":"0-5"},"quote":{"The district lists these measures: cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input.":"Measures include cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input."},"screening":["2","2-5","0-5","2-5","*","0-8i"],"kind":"wharox","route":"3-5"},
+ "caroline":{"way":[{"g":"0-5","i":[2]}],"lines":{"Every elementary school uses pull-out enrichment and classroom differentiation.":"0-5"},"quote":{"The district lists these measures: cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input.":"Measures include cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input."},"screening":["2","2-5","0-5","2-5","*","k-8i"],"kind":"wharox","route":"3-5"},
  "carroll":{"way":[{"g":"3-8","i":[6]},{"g":"9-12","i":[2]}],"screening":["2,6","2,6","9-12","*","*","3-5,7-8","*","*"],"kind":"whwpphpm","route":"3-12"},
- "cecil":{"way":[{"g":"3-12","i":[3]}],"lines":{"Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10.":{"g":"0-10","then":"Open to students who met Maryland's College and Career Readiness standard by the end of grade 10."}},"items":{"35|GT coach services":{"who":"id"},"912|Early College Academy at Elkton and Perryville High Schools":{"g":"8"}},
-  "screening":["0-3","*","*","*","*","0-8i"],"kind":"whhwrx","said":"0-12","route":"3-12","contacts":{"At your school":"0-5","GT coaches by school":"0-5"}},
+ "cecil":{"way":[{"g":"3-12","i":[3]}],"lines":{"Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10.":{"g":"0-10","then":"Open to students who met Maryland's College and Career Readiness standard by the end of grade 10."}},"items":{"k2|Early admission to kindergarten":{"g":"p"},"35|GT coach services":{"who":"id"},"912|Early College Academy at Elkton and Perryville High Schools":{"g":"8"}},
+  "screening":["0-3","*","*","*","*","k-8i"],"kind":"whhwrx","said":"0-12","route":"3-12","contacts":{"At your school":"0-5","GT coaches by school":"0-5"}},
  "charles":{"way":[{"g":"0-8","i":[4]}],"quote":{"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.":"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence."},"dates":{"Referrals to be screened":{"g":"2-8","who":"seek"},"End of year acceleration requests":{"g":"0-11"}},"screening":["2-8","2","3-8","2-8","0-8","*","*i","*i","*","*"],"kind":"wwmhamxxrp"},
  "dorchester":{"way":[{"g":"3-8","i":[6]}],"gone":{"Office address (until January 4, 2027)":"2027-01-04T00:00:00"},"screening":["3","4-8","*","*","*","*","*","*","*","*","5-6"],"kind":"wwhahraohmm","said":"4-8","transfer":["*","5-6"],"ft":"0-8"},
- "frederick":{"lines":{"Every elementary school uses GT cluster grouping.":"0-5"},"items":{"k2|Early admission to PreK, kindergarten, or grade 1":{"g":"0"},"k2|Young Scholars":{"g":"0-1"},"35|Young Scholars":{"g":"0-1"},
+ "frederick":{"lines":{"Under Regulation 416-01, children who turn 5 between September 2 and October 16 can be assessed for early kindergarten entrance, with applications due May 15.":{"g":"p"},"Every elementary school uses GT cluster grouping.":"0-5"},"items":{"k2|Early admission to PreK, kindergarten, or grade 1":{"g":"0"},"k2|Young Scholars":{"g":"0-1"},"35|Young Scholars":{"g":"0-1"},
    "68|Highly Able Learner (HAL) cluster groups":{"say":{"g":"6-8","t":"Groups of about 3 to 10 students in Honors English, higher level math, and select science and social studies classes at every middle school."}}},
-  "out":{"home":"0-5"},"screening":["2-5","5","0-3","3-9","*i","*i"],"kind":"wwwwkh","transfer":["*","0-5","*"]},
+  "dates":{"Early kindergarten entrance applications":{"g":"p"}},"out":{"home":"0-5"},"screening":["2-5","5","0-3","3-9","*i","*i"],"kind":"wwwwkh","transfer":["*","0-5","*"]},
  "garrett":{"way":[{"g":"2-11","i":[2]}],"items":{"68|Honors courses":{"who":"id"}},"dates":{"GT nominations":{"g":"0-11","who":"seek"}},"screening":["2,6","*","*","*","*","2","6","*"],"kind":"whaarrrh","route":"3-11"},
  "harford":{"way":[{"g":"3-5","i":[3,4]}],"lines":{"No full-time elementary GT program is listed.":"0-5","High school magnet programs are the most intensive option listed.":"8-12"},"items":{"35|Math, reading, and problem-based learning services":{"who":"id"},"68|Advanced math and English Language Arts":{"who":"id"}},
   "dates":{"Window for grade and content acceleration":{"g":"0-11"}},"screening":["2,6","2-5","2-6","3-5","3-5","*","*","*i","*"],"kind":"whhaarpkm"},
  "howard":{"way":[{"g":"6-8","t":"In middle school you can submit a course request in HCPSS Connect, which enrolls your child in the class you request."}],"screening":["3","4-12","4-5","5-8","*"],"kind":"wwhhh","said":"4-12","route":"3-12"},
  "kent":{"quote":{"No parent referral process is published.":"","The local assessments page lists the CogAT for grade 2 each spring.":"The CogAT is given in grade 2 each spring."},"screening":["*","0-2","*","*i","2","*","*"],"kind":"owhrwao","said":"3-12","route":"3-12"},
- "montgomery":{"way":[{"g":"3-12","i":[11]}],"ctrIn":"Centers for Enriched Studies","lines":{"MCPS says the grade 3 details will be posted by January 2027.":"0-3","Students new to MCPS send documents by December 2, 2026.":{"until":"2026-12-02T23:59:59","then":"The deadline for students new to MCPS was December 2, 2026."},"Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held.":{"until":"2027-01-15T23:59:59","then":"Applications for this school year closed January 15, 2027."},"Round 2, for grades 9 to 11, is open until February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Round 2, for grades 9 to 11, closed February 12, 2027."}},"quote":{"MCPS says the grade 3 details will be posted by January 2027.":"The grade 3 details will be posted by January 2027."},"twoe":"own","items":{"35|Accelerated and enriched instruction":{"who":"id"},"35|Centers for Enriched Studies (grades 4 and 5)":{"say":{"g":"4-5","t":"Nine regional and four local centers.","from":3}},
+ "montgomery":{"way":[{"g":"3-12","i":[11]}],"ctrIn":"Centers for Enriched Studies","lines":{"MCPS says the grade 3 details will be posted by January 2027.":{"g":"0-3","until":"2027-01-31T23:59:59","past":"MCPS said it would post the grade 3 details by January 2027, so check its page."},"Applications for 2027 to 2028 closed November 6, 2026.":"0-11","Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Acceptance and Level I appeals (criteria based programs) were due February 12, 2027."},"Students new to MCPS send documents by December 2, 2026.":{"until":"2026-12-02T23:59:59","then":"The deadline for students new to MCPS was December 2, 2026."},"Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held.":{"until":"2027-01-15T23:59:59","then":"Applications for this school year closed January 15, 2027."},"Round 2, for grades 9 to 11, is open until February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Round 2, for grades 9 to 11, closed February 12, 2027."}},"quote":{"MCPS says the grade 3 details will be posted by January 2027.":"The grade 3 details will be posted by January 2027.","MCPS said it would post the grade 3 details by January 2027, so check its page.":""},"twoe":"own","items":{"35|Accelerated and enriched instruction":{"who":"id"},"35|Centers for Enriched Studies (grades 4 and 5)":{"say":{"g":"4-5","t":"Nine regional and four local centers.","from":3}},
    "68|Magnet programs":{"say":{"g":"6-8","t":"Humanities and Communication (Eastern and Martin Luther King Jr. Middle) and Math, Science, Computer Science (Roberto Clemente and Takoma Park Middle).","from":5}},"912|Early College":{"g":"10"},"912|Magnet and choice programs":{"g":"8"},"912|Magnet and choice programs, round 2":{"g":"9-11"}},
   "out":{"home":"0-5","private":"0-5"},"how":{"g":"4-5","from":3},"screening":["2","4,7","*","0-2","*","*","2-7","2","4,7","2-7","2-7","*"],"kind":"wwhhhahhhhra","scr":"2,4,7","route":"3-12","transfer":["*","4,7"],"ft":"0-5"},
- "princegeorges":{"ctrIn":"TAG Centers","lines":{"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program.":"0-6","Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP.":"0-6","Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses.":"5-12","Elementary TAG Centers: Accokeek Academy, Capitol Heights, Glenarden Woods, Heather Hills, Longfields, Mattaponi, and Valley View.":"0-5","Middle school TAG Centers: Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill.":"5-8","Apply during the application window under Dates to know.":"0-7","PGCPS 8th graders are considered automatically, and private school and homeschool students apply.":"0-8"},"items":{"k2|TAG Centers begin in grade 2":{"g":"1-2","who":"id"},"35|TAG in Regular Classrooms (TRC)":{"who":"id"},"35|TAG Pull-Out Program":{"who":"id"},"35|TAG Centers":{"who":"id"},
+ "princegeorges":{"ctrIn":"TAG Centers","lines":{"Applications for this school year closed December 11, 2026, and testing is on February 6, 2027.":{"until":"2027-02-06T23:59:59","then":"Applications for this school year closed December 11, 2026, and testing was on February 6, 2027."},"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program.":"0-6","Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP.":"0-6","Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses.":"5-12","Elementary TAG Centers: Accokeek Academy, Capitol Heights, Glenarden Woods, Heather Hills, Longfields, Mattaponi, and Valley View.":"0-5","Middle school TAG Centers: Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill.":"5-8","Apply during the application window under Dates to know.":"0-7","PGCPS 8th graders are considered automatically, and private school and homeschool students apply.":"0-8"},"items":{"k2|TAG Centers begin in grade 2":{"g":"1-2","who":"id"},"35|TAG in Regular Classrooms (TRC)":{"who":"id"},"35|TAG Pull-Out Program":{"who":"id"},"35|TAG Centers":{"who":"id"},
    "68|Attendance area TAG services":{"who":"id"},"68|TAG Centers":{"who":"id"},"912|International Baccalaureate":{"g":"8-9"},"912|Science and Technology program":{"g":"8-9"},
    "912|Academy of Health Sciences at Prince George's Community College":{"g":"8"},"912|3D Scholars at Charles H. Flowers High School":{"g":"8"}},
   "out":{"home":"0-7","private":"0-7"},"dates":{"Parent nominations for TAG screening":{"g":"1-7","who":"seek","k":"public"},"Grade 6 and 7 teacher and staff nominations":{"g":"6-7","who":"seek","k":"public"},"TAG Center lottery applications":{"g":"1-7","who":"id"}},
   "screening":["1","4","2,3,5","1-7","1-7e","6-7e","1-7","1-7","1-7","*I"],"kind":"wwmhaahhrk","route":"5-7","ft":"0-8","contacts":{"Dual enrollment":"8-12"}},
  "queenannes":{"way":[{"g":"2-8","t":"Use the nomination forms in the GT Handbook (A-1 for parents and teachers, A-2 for self nomination). Peers can nominate too."}],"screening":["*","3,5","*","*","*","*","*i"],"kind":"hwhrrpx","ft":"0-8"},
- "stmarys":{"way":[{"g":"6-8","i":[3]}],"lines":{"No full-time elementary GT program.":"0-5","High school academies are the most intensive option listed.":"8-12"},"screening":["3","4-5","3","6-8"],"kind":"wmwa",
+ "stmarys":{"way":[{"g":"6-8","i":[3]}],"lines":{"No full-time elementary GT program.":"0-5","High school academies are the most intensive option listed.":"8-12"},"dates":{"Grade 3 GT identification letters":{"g":"3","who":"seek","k":"public"}},"screening":["3","4-5","3","6-8"],"kind":"wmwa",
   "said":"4-8","route":"6-8"},
  "somerset":{"way":[{"g":"0-5","t":"Return the handbook's nomination form to your child's homeroom teacher. Teachers and community members can nominate too."}],"first":{"g":"0-5","k":"Also listed"},"lines":{"Grade acceleration is available through grade 7.":"0-7"},"items":{"k2|Early admission to kindergarten or grade 1":{"g":"0"}},"screening":["2-5","*","*","*","*","*"],"kind":"whhrpp","ft":"0-7"},
  "talbot":{"items":{"k2|Pull-out for NNAT-identified students":{"g":"1-2","who":"id"}},
-  "ft":"0-7","screening":["0-3","5","9","*","*","5","6-8","9","*","2-5","5","1-8"],"kind":"wwwhhhhhphwm","said":"6-9","transfer":["*","1-8"]},
+  "ft":"0-7","screening":["k-3","5","9","*","*","5","6-8","9","*","2-5","5","1-8"],"kind":"wwwhhhhhphwm","said":"6-9","transfer":["*","1-8"]},
  "washington":{"ctr":["The Elementary Magnet Program","Magnets are highly"],"lines":{"Barbara Ingram School for the Arts is a magnet high school.":"8-12","Placements run from December 2026 through January 2027.":{"until":"2027-01-31T23:59:59"},"Placement letters go out December 3 and 21, 2026, and in early January 2027.":{"until":"2027-01-31T23:59:59"},"Apply by December 5, 2026, with auditions and interviews in January and February.":{"until":"2026-12-05T23:59:59","then":"The deadline was December 5, 2026, and auditions and interviews are in January and February."}},"out":{"home":"0-5"},"ft":"0-11","mag":"0-5","how":{"g":"2-12","t":"Selection uses ability scores, performance data, a task with an interview, and a Gifted Behavior Survey from teachers. Report card grades are not considered. Elementary and middle magnets have several placement rounds."},
   "items":{"35|Elementary Magnet Program":{"who":"id"},"68|Merit courses":{"say":{"g":"6-8","t":"At every middle school."}},"68|Western Heights Avenue B":{"say":{"g":"6-8","t":"Creative and performing arts magnet.","from":5}},"912|Barbara Ingram School for the Arts":{"g":"8-11"}},
-  "dates":{"Elementary Magnet Program":{"g":"1-4","who":"id","at":"2-4"}},"screening":["0-5","*","*","*","1-4","5","1-5","*i"],"kind":"whhrrwwx","scr":"1,4,5","contacts":{"Magnet coordinators":"0-8"}},
+  "dates":{"Elementary Magnet Program":{"g":"1-4","who":"id","at":"2-4"},"Barbara Ingram School for the Arts":{"g":"8-11"}},"screening":["0-5","*","*","*","1-4","5","1-5","*i"],"kind":"whhrrwwx","scr":"1,4,5","contacts":{"Magnet coordinators":"0-8"}},
  "wicomico":{"way":[{"g":"2-8","i":[3]}],"quote":{"This school system's pages do not say whether an identification from elsewhere carries over.":"","Ask which records to bring.":"","For acceleration, a family that moved after April 15 can send a letter to request it, and only WCPS tests count (Acceleration Procedures).":"","Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math), and no cutoff percentiles are published.":"Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math)."},"out":{"private":"0-4"},"items":{"68|Signature Program admission":{"g":"5"},"912|Academic acceleration":{"g":"9-11"}},"dates":{"Academic acceleration requests":{"g":"0-11"}},"screening":["2","3-8","3-4","2-8","5","2","2-4p","*i"],"kind":"whhahrax","route":"3-8","ft":"0-5"},
  "worcester":{"way":[{"g":"4-9","i":[5]}],"quote":{"The district formally identifies students in the spring of grade 3.":"Students are formally identified in the spring of grade 3.","In PreK through grade 3 it uses the Primary Talent Development and Kingore Gifted Potential programs to look for gifted characteristics.":"In PreK through grade 3, the Primary Talent Development and Kingore Gifted Potential programs look for gifted characteristics."},"screening":["3","0-3","*","3","3","4-9","7","9-12","*"],"kind":"whohrawho","said":"4-12","route":"4-12"}
 };
@@ -8412,29 +8421,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.1730fe35.json","1730fe35423007e7a3ad79ffe8f0ef83f24be0ffaadaa9dc1bfb1f475ef021cc"],
- "es":["lang/es.455bfc13.json","455bfc13e2fa47f48ff37f8deb68562cb778f3190e059e1ea3c7f84665ce17fa"],
- "fr":["lang/fr.39430c12.json","39430c122292bb84e6eee65e00ba242b2110ecc647d8a6a53e7bce38afff9086"],
- "ko":["lang/ko.7a130a69.json","7a130a69e2ae2e9c76f165cc57d2c4ff1cb64513d97f24b6c02b75063375664b"],
- "pt":["lang/pt.17447436.json","174474367f1a2aba82d6f85622dd78cec3d098fb8734bf738b14999dca200e26"],
- "vi":["lang/vi.f22cb2f5.json","f22cb2f5026a000a14eb915d798dd7e4d8a209b295edc118c32ab5f95356ded3"],
- "zh":["lang/zh.1d626800.json","1d626800fa3168b262bcb6a56cb5319ff71220b84ae90891daa074ce106fb6a8"],
- "ar":["lang/ar.dc87147d.json","dc87147dcf990c57cfe51b75405a30af1c1b2a940d14cc39606b646c335f8a65"],
- "bn":["lang/bn.45d4da0d.json","45d4da0d9f3bc1125583d1ce38da596de5aa0676c34e032e9f6d34029f30451a"],
- "my":["lang/my.b5cd3550.json","b5cd35504f35f1cac64e6f746d739e377ac270450be36453ddf86fa7b4b7961c"],
- "zh-Hant":["lang/zh-Hant.faf3fc7c.json","faf3fc7ca0de452c7b78414009053bd576ce3667c19890b3d4a7206ce615ebdb"],
- "prs":["lang/prs.63e6979a.json","63e6979a60f4d969d18193f95bf2a8dada04f671ee13bdaa11d0b39973931812"],
- "gu":["lang/gu.9c1f9e46.json","9c1f9e460972f8bc26fea115a08bf1431015502e1c20def5583d652740e86007"],
- "ht":["lang/ht.be7fe726.json","be7fe7268737f639379db19ea39ef9bc9ab26d5dcea64c51f240f9097717eb71"],
- "he":["lang/he.094f43a2.json","094f43a2e97ac1e19f79f28f555b733049761061e5d586ecf063da465af10f19"],
- "hi":["lang/hi.a43a6932.json","a43a69329886075f61914b476844daefaf72c46cac17f3c8d90a4b98d323acad"],
- "ja":["lang/ja.9758fdb9.json","9758fdb908d18a66ab8f6cd9ecfbdc924f2a8f36c0a1d973abbd0dc552c01ccb"],
- "ne":["lang/ne.dbf1de95.json","dbf1de95a519460eb74e96fbaafa4fd3f4419ca3b459c011ca0b83fb00711c2f"],
- "ps":["lang/ps.80c846af.json","80c846af0bd091f4375a93c442bc1652b6b5c699e1c4d2145a00cfea31857c8b"],
- "pl":["lang/pl.2b25ed36.json","2b25ed36d8c619374f66dce4a5afb76328d7bd2c91431704c10015d84a0973fe"],
- "ru":["lang/ru.5c03d326.json","5c03d326b6ed49f2784d4485b722437ffb36f5aa75f45967d6a8f847e5ce04d2"],
- "tl":["lang/tl.2e2cb4d4.json","2e2cb4d4b6d1d06b5da084c68b3ee947d8bc7f77b927c2a49be3f52359af523a"],
- "tr":["lang/tr.cd9357ce.json","cd9357ce49c186e12d5ee4b7921a8589c2e9307f9e793aeaa92e83ebf5141de4"],
- "ur":["lang/ur.9d9f07c4.json","9d9f07c4417398546124c06b01e9ff2e83f9b09bc37e56da5c21bd15a17ae8fd"],
- "yo":["lang/yo.ae301006.json","ae3010069f08fda88cb6f3913f2df3256747a6031686af942f96ed5aac89262c"]
+ "am":["lang/am.c4b2d5e8.json","c4b2d5e834c254f0bb07a08c263237611eb2cb48a14a3802d39be4e0b06af531"],
+ "es":["lang/es.da248555.json","da248555c9df65fc699e18f94dbec600afe2facc236e49fa747e25b58d70e910"],
+ "fr":["lang/fr.8eb60ea9.json","8eb60ea99883c02da55e6ee57d1310028200fc4dc6d75f6e770998eaa4d619d1"],
+ "ko":["lang/ko.f4ea290a.json","f4ea290a5781640314a7e6d79c3f985bd54ee7e671ea7f8f36442d71269ed08c"],
+ "pt":["lang/pt.d1d159f2.json","d1d159f2bb3ed7585f7f1408b0149b22baa516053b9886b4fd36c2cdd1d603c6"],
+ "vi":["lang/vi.9689fc99.json","9689fc992e03375dea38f27d8b0c2bb0c473b161eae4cca4d9b9b9d0993ff7e2"],
+ "zh":["lang/zh.7c706ddc.json","7c706ddcbb7043b8c74ed38c928dfadb7d15afca8ef2da785d8a2f50064a2850"],
+ "ar":["lang/ar.f2241cff.json","f2241cff30321ea4e7865e62838b05012d51cc4d756949fabd92f2f709a24dee"],
+ "bn":["lang/bn.f702918b.json","f702918b5ec45009f8c55c1a09422ee733da4592c502453e05f4f476e3d9c04e"],
+ "my":["lang/my.97f211ed.json","97f211ed8a6f931bbdfb38c0ab511c088c1c9cb16c5e5aa2dd7fc678cd937bde"],
+ "zh-Hant":["lang/zh-Hant.27da5c61.json","27da5c616c85b36aa2c45d066045d358a4fffaeb703e77713f083439f4b92162"],
+ "prs":["lang/prs.5784c66a.json","5784c66a6a2f8b0c4bd18f47cd7c32a9b6a44411149a372bd9ea2b654ebe8c21"],
+ "gu":["lang/gu.935786f9.json","935786f9edfba8ef80c3e17ed8ff941bdbb03aa9ea12e44ad884fb491434d6e9"],
+ "ht":["lang/ht.07955f78.json","07955f7815379e4c9fd540df610605b6d06b92447e8704884cc454efb827e30c"],
+ "he":["lang/he.43d46be1.json","43d46be187ffe561e62f1ff5f7b0bc56d0203c4ff262ec64876282f26cb45ceb"],
+ "hi":["lang/hi.6e606d7f.json","6e606d7f13948cd4ac0443c8d84ad80df6f11dac7705b3d4a3d045a20c2c3438"],
+ "ja":["lang/ja.14427e9b.json","14427e9b7b26e19ae761459448a577ec706e7bfd03c1ac2ba49e9a931c695d26"],
+ "ne":["lang/ne.06c1a6c9.json","06c1a6c9f729a18500174daac963c875d3b0e5c7de81d7983351bd7256137175"],
+ "ps":["lang/ps.ebfa5d51.json","ebfa5d5186813729b24e507b352e6bfd314a9dd2f0c12233e566880d1b463b38"],
+ "pl":["lang/pl.5d15f8ef.json","5d15f8eff8cd1a73736131ad9a2e58aab63b98388a2ebd743c1c96aaf911ba53"],
+ "ru":["lang/ru.61bb10dd.json","61bb10dd5c136e8c8e0a3a2c1882510c9cf105c746ea90208a5ecf795e3b2b9d"],
+ "tl":["lang/tl.00aa3fdb.json","00aa3fdb5c5910a4138ed6c8883a3a7fd4f0a1411ba0f282f7fb781c1a190201"],
+ "tr":["lang/tr.c31d9775.json","c31d9775f84272719f7fbf98d16aeff6ab16d87ccae651db469ee7ba63e0d94f"],
+ "ur":["lang/ur.818202b7.json","818202b71c960ad3dd638f8608de17845231c63d76e834064f76fd1dfb88ed80"],
+ "yo":["lang/yo.0f7cbabb.json","0f7cbabbd09daeb67d970cf583f5dfe16af446f92f23f8cba044b89206f062df"]
 };
