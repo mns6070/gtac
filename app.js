@@ -195,7 +195,6 @@ const STEPS={
    s:"Ask a parent or guardian to ask the district GT coordinator whether your identification counts while you are not enrolled in a district public school."},
  transfer:{p:"Gather records from the previous school, such as identification letters and test results, before you meet.",s:"Ask a parent or guardian to gather records from your last school, such as identification letters and test results."},
  appeal:{p:"If you disagree with a decision, see the appeals details above, then use the letter template below.",s:"If you disagree with a decision, ask a parent or guardian to read the appeals details above and use the letter template below."},
- essa:{p:"Ask for the GT section of the district's Local Consolidated ESSA Program Application (ESSA Consolidated Strategic Plan) to see its identification process, services, and goals.",s:"Ask for the GT section of the district's Local Consolidated ESSA Program Application (ESSA Consolidated Strategic Plan) to see its identification process, services, and goals."},
  language:{p:"If English is not your first language, ask for an interpreter or translated documents for any meeting or letter.",s:"If English is not your first language, ask for an interpreter or translated documents for any meeting or letter."},
  final:{p:"If the school can't help, contact the district GT coordinator listed below.",s:"If the school can't help, ask a parent or guardian to contact the district GT coordinator listed below."}
 };
@@ -297,15 +296,19 @@ function contactPlain(v){
   if(v&&typeof v==="object") return [v.name,v.role,v.phone,v.email].filter(Boolean).join(", ");
   return typeof v==="string"?v.replace(/\s+/g," ").trim():"";
 }
+/* One person or office, the same everywhere on the page: the name, what they do, then each phone number and email on its own line. */
+function personHTML(p,under){
+  const list=v=>(Array.isArray(v)?v:[v]).filter(Boolean),parts=[];
+  if(p.name) parts.push('<span class="line name"><b>'+esc(p.name)+'</b></span>');
+  (under||[]).filter(Boolean).forEach(t=>parts.push('<span class="role">'+esc(t)+'</span>'));
+  list(p.phone).forEach(x=>parts.push('<span class="line">'+linkifyContact("Phone",x)+'</span>'));
+  list(p.email).forEach(x=>parts.push('<span class="line">'+linkifyContact("Email",x)+'</span>'));
+  return parts.length?'<span class="person">'+parts.join("")+'</span>':"";
+}
 function contactHTML(label,v,labelEn){   /* labelEn: the English label, when label is translated */
   if(Array.isArray(v)) return v.map(x=>contactHTML(label,x,labelEn)).join("");
   if(v&&typeof v==="object"){
-    const parts=[];
-    if(v.name) parts.push('<span class="line"><b>'+esc(v.name)+'</b></span>');
-    if(v.role&&String(v.role).trim().toLowerCase()!==String(label==null?"":label).trim().toLowerCase()) parts.push('<span class="role">'+esc(v.role)+'</span>');
-    if(v.phone) parts.push('<span class="line">'+linkifyContact("Phone",v.phone)+'</span>');
-    if(v.email) parts.push('<span class="line">'+linkifyContact("Email",v.email)+'</span>');
-    return parts.length?'<span class="person">'+parts.join("")+'</span>':"";
+    return personHTML(v,v.role&&String(v.role).trim().toLowerCase()!==String(label==null?"":label).trim().toLowerCase()?[v.role]:[]);
   }
   if(isAddress(v)) return addressHTML(v);
   if(typeof v==="string"){const nr=nameRoleHTML(v);if(nr) return nr;}   /* "Name, Job title": name in bold, title under it, like every structured contact */
@@ -319,7 +322,7 @@ function nameRoleHTML(v){   /* a plain "Name, Job title" string, shown the same 
   if(typeof v!=="string"||v.includes("@")||/\d[\d\s().-]{5,}\d/.test(v)) return "";   /* not an address or a phone number (a digit inside a job title such as "K-8" is fine) */
   const m=/^([^,]{3,60}),\s+(.+)$/.exec(v.trim());
   if(!m||m[1].trim().split(/\s+/).length>10||!PERSON_NAME.test(m[1].trim())) return "";   /* only something that reads as a person's name, so ordinary sentences with a comma stay plain */
-  return '<span class="person"><span class="line"><b>'+esc(m[1].trim())+'</b></span><span class="role">'+esc(m[2])+"</span></span>";
+  return personHTML({name:m[1].trim()},[m[2]]);
 }
 function coordName(d){
   const c=d.contact[0]; if(!c) return "";
@@ -804,19 +807,21 @@ function build(st){
   st.c.forEach(k=>{ if(own(Q,k)&&k!=="transfer"&&k!=="nonpublic") qs.push(...qList(k)); });
   if(isCharter(st)) qs.push(...qList("charter"));
   const steps=[];
+  /* The order a family works in: what to ask for and gather first, who to bring, the meeting, the letter, the school system's office, the appeal.
+     An appeal already under way comes first, because it has a deadline. The ESSA plan is background reading: it is in the sources and under Background. */
   if(appealing(st)) steps.push(stepText("appeal"));
   if(st.out) steps.push(stepText(st.was?"outwas":"nonpublic"));
-  if(st.was) steps.push(stepText("transfer"));
   if(!st.out&&!st.was&&st.s!=="yes") steps.push(stepText(st.s==="unsure"?"unsure":young?"young":"notid"));
+  if(st.was) steps.push(stepText("transfer"));
   if(st.c.includes("missed")) steps.push(stepText("missed"));
   steps.push(stepText("examples"));
+  steps.push(stepText("language"));
+  if(st.c.includes("twoe")) steps.push(stepText("twoe"));
   if(!st.out) steps.push(stepText("meeting"));
   steps.push(stepText("letter"));
-  if(st.c.includes("twoe")) steps.push(stepText("twoe"));
-  else if(mayNeedPlan(st)) steps.push(stepText("evaluate"));
-  steps.push(stepText("essa"));
-  steps.push(stepText("language"));
+  if(!st.c.includes("twoe")&&mayNeedPlan(st)) steps.push(stepText("evaluate"));
   if(!st.out) steps.push(stepText("final"));
+  if(!appealing(st)&&st.s!=="yes") steps.push(stepText("appeal"));
   return {d,qs:[...new Set(qs)],steps};
 }
 function sourceLine(d){
@@ -886,10 +891,6 @@ function schoolFacts(x){   /* grades and address, each only when the list has it
   return g||ad?"<p>"+esc(g)+(g&&ad?"</p><p>":"")+(ad?'<span class="ltr">'+esc(ad)+"</span>":"")+"</p>":"";
 }
 const FACTS_NOTE="Grades and addresses come from Maryland's list of public schools and the school systems' own lists, checked December 2026. Confirm them with the school.";
-function schoolNote(d){
-  const rc=reportCardLink(d);
-  return '<p class="other-grades">'+esc(tr("School list: Maryland State Report Card and district pages, checked September 2026."))+(d.schoolsIncomplete?" "+esc(tr("This school list may be incomplete. Ask the school office if yours is missing.")):"")+'</p>'+(rc?'<p class="other-grades">'+rc+'</p>':"");
-}
 const LOCATORS={};   /* each school system's "find your school" tool comes from its data (locator:{url,kind}); no school system is named in this code */
 Object.keys(D).forEach(k=>{const l=D[k]&&D[k].locator;if(l===undefined)return;if(l&&typeof l==="object"&&safeUrl(l.url)&&["addr","page","list"].includes(l.kind))LOCATORS[k]=[l.url,l.kind];else{warn(k+": locator needs an https url and kind addr, page, or list");delete D[k].locator;}});
 function renderLocator(key){
@@ -920,17 +921,100 @@ function schoolMatch(d,st){
   return r;
 }
 function schoolHit(d,st){return schoolMatch(d,st).hit;}
-function staffLink(hit){return safeUrl(hit.url)?"<p>"+extLink(safeUrl(hit.url),esc(tr(hit.urlLabel||"Staff directory (GT teacher)")))+"</p>":"";}
-function schoolContactHTML(hit){
-  if(!hit||!hit.note) return "";
-  return "<b>"+esc(hit.name)+"</b><p>"+linkifyContact("",hit.note)+"</p>"+staffLink(hit);
+/* ---- a school's GT contact. The data keeps it as one sentence per fact ("GT teacher: Name, email. Also serves X. From the list, checked May 2026.");
+   schoolContact() reads the English note into its parts, so the page can lead with the person and keep the source small. A note that names no one
+   (a magnet program site, "no GT teacher is listed") comes back with people empty and its sentences in about. ---- */
+const NOTE_SRC=/(?:^|\s)(From (?:the|a) [^.]*?, checked [A-Z][a-z]+ \d{4}\.)/;
+const NOTE_PHONE=/\(?\d{3}\)?[ .-]\d{3}[.-]\d{4}(?: ext\. \d+)?/g;
+const NOTE_LABEL=/^(?:(.*?[.])\s+)??([A-Z][A-Za-z ]{2,60}): (.+)$/;
+const NOTE_EMAIL=/[A-Za-z0-9._%+'’-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+function trNote(t){return isLocal()?locNote(t,s=>{const x=trIn(APP.lang,s);return x===s?null:x;}):t;}
+function notePeople(body){   /* "A & B, a@x & b@x", "A (grades 4-6), 410-555-0100": the people, each with their own emails */
+  const emails=body.match(NOTE_EMAIL)||[],phones=body.match(NOTE_PHONE)||[],out=[];
+  const at=body.search(/[A-Za-z0-9._%+'’-]+@|\(?\d{3}\)?[ .-]\d{3}[.-]\d{4}/),span=at<0?"":body.slice(at);
+  let who=(at<0?body:body.slice(0,at)).replace(/[\s,.(]+$/,"").trim();
+  who=who.replace(/^([A-Z][a-z]+), ([A-Z][a-z]+)$/,"$2 $1")   /* "Last, First" */
+    .replace(/ \(([A-Z][\w'’-]+ [A-Z][\w'’-]+) & ([A-Z][\w'’-]+ [A-Z][\w'’-]+)\)$/," & $1 & $2");
+  const names=who?who.split(/ & (?![^(]*\))/).map(x=>{const p=/^(.+?)\s*\((.+?)\)?$/.exec(x.trim());return p?{name:p[1],part:p[2]}:{name:x.trim()};}):[{name:""}];
+  const byAnd=span.split(/ & /),byOr=span.split(/ or /).map(x=>x.split(/ & /));   /* one email each, or "a & b or c & d" when each person has two */
+  const sets=names.length===1?[emails]
+    :byAnd.length===names.length?byAnd.map(x=>x.match(NOTE_EMAIL)||[])
+    :byOr.length>1&&byOr.every(x=>x.length===names.length)?names.map((n,i)=>byOr.map(x=>(x[i].match(NOTE_EMAIL)||[])[0]).filter(Boolean))
+    :names.map((n,i)=>i===names.length-1?emails.slice(i):emails.slice(i,i+1));
+  names.forEach((n,i)=>{n.email=sets[i];n.phone=i===0?phones:[];if(n.name||n.email.length||n.phone.length)out.push(n);});
+  return out;
 }
-function schoolInfo(d,st){
+function noteParts(note){
+  const o={role:"",people:[],about:[],after:[],src:"",also:false,office:""};   /* about: what the note says of the school. after: what it adds about the contact */
+  const later=t=>{if(t)(t.length>160?o.about:o.after).push(t);};
+  let s=String(note||"").replace(/\s+/g," ").trim(),rest="",m;
+  if((m=NOTE_SRC.exec(s))){o.src=m[1];rest=s.slice(m.index+m[0].length).trim();s=s.slice(0,m.index).trim();}
+  s=s.replace(/\s*Also serves (.+)\.$/,()=>{o.also=true;return "";}).replace(/\.? ?\bEmail as listed: /," ");
+  m=NOTE_LABEL.exec(s);
+  if(!m){if(s)o.about.push(s);later(rest);return o;}
+  if(m[1]) o.about.push(m[1]);
+  o.role=m[2];
+  let body=m[3];
+  const tail=/\.\s+((?:Grade|No email|Ask|School office)\b.*)$/.exec(body);   /* a sentence that follows the person */
+  if(tail){body=body.slice(0,tail.index);if(/^School office: /.test(tail[1])) o.office=(tail[1].match(NOTE_PHONE)||[""])[0]; else later(tail[1]);}
+  const named=/^([^,@]+), (named .+?)\.?$/.exec(body);
+  if(named){body=named[1];o.after.unshift(named[2].charAt(0).toUpperCase()+named[2].slice(1)+".");}
+  body.split(/\. Also: /).forEach(x=>o.people.push(...notePeople(x)));
+  later(rest);
+  return o;
+}
+const NOTE_PART={overall:"All grades",elem:"Elementary",sec:"Middle"};   /* how a list says which grades a person covers; the one school that says "sec" ends at grade 8 */
+function partText(t){
+  if(!t||/^(GT|Gifted and Talented)$/.test(t)) return "";   /* says no more than the role does */
+  if(own(NOTE_PART,t)) return tr(NOTE_PART[t]);
+  const g=/^(PK|\d+)-(\d+)$/.exec(t);
+  return g?gradesText({gr:t}):tr(t);
+}
+function schoolContact(d,hit){
+  if(!hit||!hit.note) return null;
+  const E=enOf(d),i=d.schools.indexOf(hit),en=(E.schools||[])[i]||hit,o=noteParts(en.note);
+  /* a contact the school's note names without an email may have one in the school system's own list of contacts */
+  const listed=E.contact.flatMap(c=>Array.isArray(c[1])?c[1]:[c[1]]).filter(x=>x&&typeof x==="object"&&x.name);
+  o.people.forEach(p=>{if(p.name&&!p.email.length&&!p.phone.length){const l=listed.find(x=>x.name===p.name);if(l){if(l.email)p.email=[l.email];if(l.phone)p.phone=[l.phone];}}});
+  o.serves=[];
+  if(o.also&&o.people[0]){const em=(o.people[0].email[0]||"").toLowerCase();
+    if(em) o.serves=(E.schools||[]).filter((x,j)=>j!==i&&x.note&&x.note.toLowerCase().includes(em)).map(x=>x.name);}
+  return o;
+}
+function firstPerson(o,gn){   /* the one person to start with: the one whose grades fit the child, otherwise the first one listed */
+  const fits=p=>{const m=/^(PK|K|\d+)-(\d+)$/.exec(p.part||"");return m?gn>=(m[1]==="PK"?-1:m[1]==="K"?0:+m[1])&&gn<=+m[2]:p.part==="elem"?gn<=5:p.part==="sec"?gn>=6:false;};
+  return o.people.find(fits)||o.people[0];
+}
+function contactParts(o,school){   /* the people, then who else they serve. school: the school's name under each person, where the card doesn't already say it */
+  let h=o.people.map(p=>{
+    const role=o.role?tr(o.role):"",line=[role,partText(p.part)].filter(Boolean).join(LIST_COMMA[APP.lang]||", ");
+    return p.name?personHTML(p,[line,school]):personHTML({name:line,phone:p.phone,email:p.email},[school]);
+  }).join("");
+  if(o.office) h+=personHTML({name:tr("School office"),phone:o.office});
+  if(o.serves.length) h+='<p class="serves">'+esc(trf("Also serves {list}.",{list:o.serves.join(LIST_COMMA[APP.lang]||", ")}))+"</p>";
+  return h+o.after.map(t=>'<p class="about">'+linkifyContact("",trNote(t))+"</p>").join("");
+}
+function noteAbout(o){return o.about.map(t=>'<p class="about">'+linkifyContact("",trNote(t))+"</p>").join("");}
+function schoolContactHTML(d,hit){   /* the school's entry in All contacts, which starts with it */
+  const o=schoolContact(d,hit); if(!o||!o.people.length) return "";
+  return contactParts(o,hit.name)+(o.src?'<p class="fine">'+esc(trNote(o.src))+"</p>":"");
+}
+function schoolInfo(d,st){   /* the Your school group: name and facts, then who to contact there, then links, then where it all comes from */
   if(!st.school) return null;
-  const hit=schoolHit(d,st);
-  if(hit) return "<b>"+esc(hit.name)+(hit.level?' <span class="lvl">('+esc(tr(hit.level))+')</span>':"")+"</b>"+schoolFacts(hit)+(hit.note?'<p>'+linkifyContact("",hit.note)+'</p>'+staffLink(hit):"")+(schoolFacts(hit)?'<p class="other-grades">'+esc(tr(FACTS_NOTE))+'</p>':"")+schoolNote(d);
-  if(schoolMatch(d,st).many) return "<p>"+esc(trf("More than one school matches \"{s}\". Pick one from the list in the school box.",{s:st.school}))+"</p>"+schoolNote(d);
-  if(d.schools&&d.schools.length) return "<p>"+esc(trf("We do not have school level details for \"{s}\". Ask the school office for its GT contact.",{s:st.school}))+"</p>"+schoolNote(d);
+  const hit=schoolHit(d,st),rc=reportCardLink(d),links=x=>x.filter(Boolean).map(l=>'<p class="lnk">'+l+"</p>").join("");
+  const fine=t=>'<p class="fine">'+esc(t)+"</p>",listNote=tr("School list: Maryland State Report Card and district pages, checked September 2026.")+(d.schoolsIncomplete?" "+tr("This school list may be incomplete. Ask the school office if yours is missing."):"");
+  if(hit){
+    const o=schoolContact(d,hit),facts=schoolFacts(hit),en=((enOf(d).schools||[])[d.schools.indexOf(hit)]||hit).level||"";
+    const lvl=hit.level&&!gradesText(hit)&&!hit.name.toLowerCase().includes(en.toLowerCase())?' <span class="lvl">('+esc(tr(hit.level))+")</span>":"";
+    const at=!o||!o.people.length?enOf(d).contact.findIndex(c=>c[0]==="At your school"):-1;
+    const who=o&&o.people.length?contactParts(o)+(o.src?fine(trNote(o.src)):""):"";
+    return '<p class="sch-name"><b>'+esc(hit.name)+"</b>"+lvl+"</p>"+facts+(o?noteAbout(o):"")
+      +(who?'<div class="who-box">'+who+"</div>":at>=0?'<p class="about">'+esc(contactPlain(d.contact[at][1]))+"</p>":"")
+      +links([safeUrl(hit.url)?extLink(safeUrl(hit.url),esc(tr(hit.urlLabel||"Staff directory (GT teacher)"))):"",rc])
+      +fine(facts?tr(FACTS_NOTE):listNote);
+  }
+  if(schoolMatch(d,st).many) return "<p>"+esc(trf("More than one school matches \"{s}\". Pick one from the list in the school box.",{s:st.school}))+"</p>"+links([rc])+fine(listNote);
+  if(d.schools&&d.schools.length) return "<p>"+esc(trf("We do not have school level details for \"{s}\". Ask the school office for its GT contact.",{s:st.school}))+"</p>"+links([rc])+fine(listNote);
   return "<p>"+esc(tr("This school system's public pages do not list school level GT contacts. Ask the school office for its GT contact."))+"</p>";
 }
 const APPEAL_OUT="These steps are for students in the school system's own schools. Ask the GT coordinator where to send an appeal for a child who does not attend them.";
@@ -991,7 +1075,7 @@ function buildOffer(d,st,now){
   const svc=document.createElement("div"),ident=document.createElement("div"),dts=document.createElement("div"),ahead=document.createElement("div");
   const here=hereOf(st),after=document.createElement("div"),{items,en:itemsEn,who,seek,generic}=offersFor(d,st.g,st.gn,here);
   if(generic) off.append(el("p","notice",esc(tr("This school system's public pages do not describe services for this grade band. The items below are general questions every family can raise, not information from the district."))));
-  const sch=schoolInfo(d,st); if(sch) svc.append(svcRow("yes",tr("Your school"),sch));
+  const sch=schoolInfo(d,st),schBox=document.createElement("div"); if(sch) schBox.append(el("div","sch",sch));   /* the school's own facts and contact: a group of its own, not one of the services */
   const areas=st.c.filter(k=>STRENGTH_RE[k]);
   if(areas.length){
     const groups={};
@@ -1058,16 +1142,22 @@ function buildOffer(d,st,now){
   }
   const grp=(title,box)=>{ if(!box.childNodes.length) return; const g=el("section","grp"); g.append(el("h4","grp-h",esc(tr(title)))); g.append(...box.childNodes); off.append(g); };
   if(st.out){ grp("Your child's identification",counts); grp("Getting identified",ident); grp("Services at this grade",svc); grp("After identification",after); grp("Dates to know",dts); grp("Looking ahead",ahead); }   /* not enrolled: how to be screened comes first */
-  else if(st.s==="yes"){ grp("Services at this grade",svc); grp("Dates to know",dts); grp("Good to know",ident); grp("Looking ahead",ahead); }
-  else if(st.g==="912"){ grp("Services at this grade",svc); grp("Getting identified",ident); grp("After identification",after); grp("Dates to know",dts); }   /* a high school family is choosing courses, so those come first */
-  else { grp("Getting identified",ident); grp("Services while you wait",svc); grp("After identification",after); grp("Dates to know",dts); grp("Looking ahead",ahead); }
+  else if(st.s==="yes"){ grp("Services at this grade",svc); grp("Your school",schBox); grp("Dates to know",dts); grp("Good to know",ident); grp("Looking ahead",ahead); }
+  else if(st.g==="912"){ grp("Services at this grade",svc); grp("Getting identified",ident); grp("After identification",after); grp("Your school",schBox); grp("Dates to know",dts); }   /* a high school family is choosing courses, so those come first */
+  else { grp("Getting identified",ident); grp("Services while you wait",svc); grp("After identification",after); grp("Your school",schBox); grp("Dates to know",dts); grp("Looking ahead",ahead); }
   return off;
+}
+const PER_SCHOOL=/^(GT coaches by school|School GT (points of contact|leads))$/;   /* lists of one person a school: not needed once the family's own school is known */
+function contactRows(d,st){   /* the school system's contacts this family needs, as [label, value, English label] */
+  const o=schoolContact(d,schoolHit(d,st)),known=!!(o&&o.people.length);
+  return contactsFor(d,st.gn).map(row=>[row[0],row[1],enOf(d).contact[d.contact.indexOf(row)][0]]).filter(([k,v,e])=>!((known||st.out)&&e==="At your school")&&!(known&&PER_SCHOOL.test(e)));
 }
 function buildContacts(d,st){
   const c=document.createElement("div");
-  const sh=schoolContactHTML(schoolHit(d,st));
+  const sh=schoolContactHTML(d,schoolHit(d,st));
+  if(sh){const w=el("div");w.append(el("div","k",esc(tr("At your school"))));w.append(el("div","v",sh));c.append(w);}   /* the nearest person first */
   const groups=[];
-  contactsFor(d,st.gn).forEach(row=>{const [k,v]=row,e=enOf(d).contact[d.contact.indexOf(row)][0];if((sh||st.out)&&e==="At your school")return;if(/^(phone|email|fax|website)$/i.test(e)&&groups.length){groups[groups.length-1].x.push([k,v,e]);return;}groups.push({k,v,e,x:[]});});
+  contactRows(d,st).forEach(([k,v,e])=>{if(/^(phone|email|fax|website)$/i.test(e)&&groups.length){groups[groups.length-1].x.push([k,v,e]);return;}groups.push({k,v,e,x:[]});});
   const seenEm={},APIB=/^(AP|IB) coordinators$/i;
   groups.forEach(g=>{if(APIB.test(g.e))return;(JSON.stringify([g.v,g.x])||"").replace(EMAIL_ANY,m=>{seenEm[m.toLowerCase()]=1;});});
   groups.forEach(g=>{if(APIB.test(g.e)&&Array.isArray(g.v)){g.v=g.v.filter(x=>!(x&&typeof x==="object"&&x.email&&seenEm[String(x.email).toLowerCase()]));}});
@@ -1076,24 +1166,15 @@ function buildContacts(d,st){
     w.append(el("div","v",contactHTML(lab,d.msde.supt)+(d.msde.addr?'<div class="cx">'+addressHTML(d.msde.addr)+"</div>":"")));c.append(w);}
   return c;
 }
-/* A school's note without its last sentence, the one that names the source. */
-function shortNote(d,hit){
-  const i=d.schools.indexOf(hit),en=((enOf(d).schools||[])[i]||hit).note||"",m=en.match(/\s*From the school staff directory, checked [^.]*\.\s*$/);
-  if(!m) return hit.note;
-  if(!d.en) return en.slice(0,m.index);
-  const t=locNote(m[0].trim(),s=>{const x=trIn(APP.lang,s);return x===s?null:x;});
-  return hit.note.endsWith(t)?hit.note.slice(0,-t.length).trim():hit.note;
-}
 function buildSummaries(d,st,now,steps){
   const sumC=document.createElement("div"),sumD=document.createElement("div"),sumS=document.createElement("div");
-  const hit0=schoolHit(d,st);
-  if(hit0&&hit0.note) setHTML(sumC,"<b>"+esc(hit0.name)+"</b><p>"+linkifyContact("",shortNote(d,hit0))+"</p>");   /* the band is a short pointer: the source note and directory link stay in the school card below */
+  const hit0=schoolHit(d,st),o0=schoolContact(d,hit0);
+  if(o0&&o0.people.length) setHTML(sumC,contactParts({...o0,people:[firstPerson(o0,st.gn)]},hit0.name));   /* the source and the staff list link stay in the Your school group below */
   else if(d.contact[0]){let v0=d.contact[0][1];if(Array.isArray(v0))v0=v0[0];
-    let body=contactHTML(d.contact[0][0],v0);
-    if(typeof v0==="string"){const nr=nameRoleHTML(v0);if(nr) body=nr;}   /* name first, job title under it */
-    const ph=d.contact.find((c,i)=>/^phone$/i.test(enOf(d).contact[i][0])&&typeof c[1]==="string");
-    if(ph&&typeof v0==="string") body+='<span class="person"><span class="line">'+linkifyContact("Phone",ph[1])+"</span></span>";
-    setHTML(sumC,'<span class="role">'+esc(d.contact[0][0])+"</span>"+body);}
+    const role=d.contact[0][0];
+    if(v0&&typeof v0==="object") setHTML(sumC,personHTML(v0,[role,v0.role]));
+    else{const ph=d.contact.find((c,i)=>/^phone$/i.test(enOf(d).contact[i][0])&&typeof c[1]==="string");
+      setHTML(sumC,'<span class="role">'+esc(role)+"</span>"+contactHTML(role,v0)+(ph?personHTML({phone:ph[1]}):""));}}
   const dd=d.dates.filter(x=>dateFits(d,x,st)).map(x=>({x,e:dateEntry(x,now)})), t0=o=>new Date(o).getTime();
   const nextD=dd.filter(o=>o.e[0]==="Open now").sort((a,b)=>(a.x.end?t0(a.x.end):1e15)-(b.x.end?t0(b.x.end):1e15))[0]||dd.filter(o=>o.e[0]==="Upcoming").sort((a,b)=>t0(a.x.start)-t0(b.x.start))[0];
   if(nextD) setHTML(sumD,"<b>"+esc(tr(nextD.e[0]))+"</b><p>"+esc(nextD.e[1])+"</p>");
@@ -1122,10 +1203,9 @@ function privateFacts(i,hTag){   /* a private school's facts and what to ask it 
   if(!s) return privateAsk(box,hTag);   /* a school that isn't on our list: what holds for every private school */
   const kind=[s[3],s[4]].filter(Boolean).map(x=>tr(x)).join(", ");
   const bits=[esc(trf("Grades {g}",{g:s[2]}))].concat(kind?[esc(kind)]:[]);
-  if(s[5]) bits.push(linkifyContact("Phone",s[5]));
   const u=safeUrl("https://"+s[6]);
-  if(u) bits.push(extLink(u,esc(s[6].replace(/\/.*$/,""))));
   box.append(el("p","",bits.join(" · ")));
+  if(s[5]||u) box.append(el("div","who-box",personHTML({name:tr("School office"),phone:s[5]})+(u?'<p class="lnk">'+extLink(u,esc(s[6].replace(/\/.*$/,"")))+"</p>":"")));
   box.append(el("p","note",esc(tr(s[8]==="c"?"This school is on MSDE's list of church exempt schools. We have not read its website, so ask the school directly about advanced work.":s[8]==="m"?"This school is on MSDE's list of approved nonpublic schools. We have not read its website, so ask the school directly about advanced work.":"We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
   privateAsk(box,hTag);
   box.append(el("p","note",esc(trf(s[8]==="c"?"From MSDE's list of church exempt schools, {m}, with grades from MSDE's nonpublic school enrollment reports. Schools that offer only preschool or kindergarten are not listed.":s[8]==="m"?"From MSDE's list of approved nonpublic schools, {m}. Schools that offer only preschool or kindergarten are not listed.":"From the AIMS member directory and the schools' own websites, {m}.",{m:tr("December 2026")}))));
@@ -1221,7 +1301,7 @@ function schoolLines(d,st){
   }
   const h=st.school?schoolHit(d,st):null; if(!h) return out;
   out.push([h.name,gradesText(h),schoolAddress(h)].filter(Boolean).join(", "));
-  if(h.note) out.push(h.note);
+  const o=schoolContact(d,h); if(o) out.push(...o.about.map(trNote),...(o.src?[trNote(o.src)]:[]));   /* the people themselves are under All contacts */
   if(safeUrl(h.url)) out.push(tr(h.urlLabel||"Staff directory (GT teacher)")+": "+h.url);
   return out;
 }
@@ -1237,8 +1317,11 @@ function summaryLocal(st){
   if(st.out) L.push("- "+tr(OUT_DATES));
   d.dates.filter(x=>dateFits(d,x,st)).forEach(x=>L.push("- "+dateEntry(x,now)[1]));
   if(d.msde) L.push("- "+trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(d.msde.first)),last:fmtDate(ymdLocal(d.msde.last))})+" "+tr("School calendars can change. Check your school system's calendar for closings and breaks."));
-  L.push("",h("Questions to ask"),...qs.map((x,i)=>(i+1)+". "+x),"",h("Next steps"),...steps.map((x,i)=>(i+1)+". "+x),"",h("Who to contact"),...schoolLines(d,st).map(x=>"- "+x));
-  contactsFor(d,st.gn).forEach(([k,v])=>{const t=contactPlain(v);if(t)L.push("- "+k+": "+t);});
+  L.push("",h("Questions to ask"),...qs.map((x,i)=>(i+1)+". "+x),"",h("Next steps"),...steps.map((x,i)=>(i+1)+". "+x));
+  const sl=schoolLines(d,st); if(sl.length) L.push("",h(st.k==="private"?"Private school":"Your school"),...sl.map(x=>"- "+x));
+  L.push("",h("All contacts"));
+  schoolContactLines(d,st).forEach(t=>L.push("- "+t));
+  contactRows(d,st).forEach(([k,v])=>{const t=contactPlain(v);if(t)L.push("- "+k+": "+t);});
   if(d.msde&&d.msde.supt) L.push("- "+tr("Superintendent")+": "+[contactPlain(d.msde.supt),d.msde.addr].filter(Boolean).join(", "));
   L.push("");
   if(d.url) L.push("- "+trf("{d} GT page",{d:d.short})+": "+d.url);
@@ -1250,6 +1333,11 @@ function summaryLocal(st){
 function screenSummary(d,st){
   const l=hereOf(st)?null:screenLine(d,st.gn),r=screenFor(d,st.gn,st).rel;
   return [l?(l.label?tr(l.label)+" ":"")+l.text+(/[.!?。።۔]$/.test(l.text)?"":".")+(l.ask?" "+tr(ASK_LATE):""):"",r].filter(Boolean).join(" ");
+}
+function schoolContactLines(d,st){   /* the school's own contact, one line a person */
+  const hit=schoolHit(d,st),o=schoolContact(d,hit); if(!o) return [];
+  return o.people.map(p=>hit.name+": "+[p.name,o.role&&tr(o.role),partText(p.part),...p.phone,...p.email].filter(Boolean).join(LIST_COMMA[APP.lang]||", "))
+    .concat(o.office?[hit.name+": "+tr("School office")+", "+o.office]:[]);
 }
 function summary(){
   const st=state(); if(isLocal()) return summaryLocal(st);
@@ -1273,9 +1361,10 @@ function summary(){
   const mE=((D_EN&&D_EN[st.d])||d).msde,enDay=v=>ymdLocal(v).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
   if(mE) lines.push("- School year (MSDE): first day "+enDay(mE.first)+", last day "+enDay(mE.last)+". Calendars can change, so check the school system's calendar.");
   lines.push("","Questions:",...qs.map((x,i)=>(i+1)+". "+x),"","Next steps:",...steps.map((x,i)=>(i+1)+". "+x));
-  if(sl.length) lines.push("","Your school:",...sl.map(x=>"- "+x));
-  lines.push("","District contacts:");
-  contactsFor(d,st.gn).forEach(([k,v])=>{const t=contactPlain(v);if(t)lines.push("- "+k+": "+t);});
+  if(sl.length) lines.push("",st.k==="private"?"Private school:":"Your school:",...sl.map(x=>"- "+x));
+  lines.push("","All contacts:");
+  schoolContactLines(d,st).forEach(t=>lines.push("- "+t));
+  contactRows(d,st).forEach(([k,v])=>{const t=contactPlain(v);if(t)lines.push("- "+k+": "+t);});
   if(mE&&mE.supt) lines.push("- Superintendent (MSDE): "+[contactPlain(mE.supt),mE.addr].filter(Boolean).join(", "));
   lines.push("","Links:");
   if(d.url) lines.push("- GT page: "+d.url);
