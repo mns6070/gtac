@@ -222,7 +222,7 @@
         </details>
         <section class="block">
           <h3>Questions to ask</h3>
-          <ol class="qs" id="qs" data-dyn></ol>
+          <ul class="qs" id="qs" data-dyn></ul>
         </section>
       <details class="block" id="letter-block">
         <summary><h3 class="sum-h">Draft a letter</h3></summary>
@@ -245,6 +245,7 @@
         </select>
         <p id="letter-stale" class="note" role="status" hidden>You edited this letter for a different school system, grade, or set of choices, so it may no longer match your results. <button type="button" class="copy alt" id="letter-regen">Replace it with a new letter</button></p>
         <textarea id="letter-text" data-dyn lang="en" dir="ltr" maxlength="6000" rows="16" aria-label="Letter text"></textarea>
+        <div id="letter-print" data-dyn lang="en" dir="ltr"></div>
         <p id="letter-name-note" class="note" role="status" hidden>The principal's name comes from the school system's website, checked in December 2026. Confirm it before sending the letter.</p>
         <div id="letter-src-note" class="note" data-dyn hidden></div>
         <div class="btns btns-left"><button type="button" class="copy" id="letter-copy">Copy letter</button><button type="button" class="copy alt" id="letter-download">Download letter</button></div>
@@ -260,6 +261,8 @@
       <section class="block law">
         <h3>What Maryland requires of every school system</h3>
         <ul id="law-list" data-rich="law"></ul>
+        <h4 class="grp-h">What Maryland recommends</h4>
+        <ul id="law-rec" data-dyn></ul>
         <p class="cite">COMAR 13A.04.07 · Maryland Model of Gifted and Talented Education</p>
       </section>
         <section class="block" id="cmp-pick">

@@ -93,7 +93,7 @@ section.block,details.block{background:var(--surface);border:1px solid var(--lin
 section.block h3{font-family:var(--serif);font-size:var(--t-lg);margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
 .svc p{overflow-wrap:anywhere}
 .ahead-h{margin:4px 0 6px;font-weight:600}
-.grp{margin:0 0 20px}.grp-h,section.block h3.grp-h{font-family:var(--serif);font-size:1rem;font-weight:600;margin:18px 0 4px;padding:0}
+.grp{margin:0 0 8px}.grp-h,section.block h3.grp-h{font-family:var(--serif);font-size:1rem;font-weight:600;margin:18px 0 4px;padding:0}
 .law{background:var(--surface-2);border-left-color:transparent;border-right-color:transparent;border-bottom-color:transparent}
 .law ul, .block ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .cite{font-size:var(--t-xs);color:var(--muted);margin-top:12px}
@@ -103,6 +103,18 @@ section.block h3{font-family:var(--serif);font-size:var(--t-lg);margin:0 0 12px;
 .tag{font-size:var(--t-xs);font-weight:700;border-radius:6px;padding:3px 8px;align-self:start;justify-self:start}
 @media (max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}}
 .svc a{color:var(--accent)}
+.offer>.grp:first-child>.grp-h{margin-top:0}
+.svc p+p{margin-top:6px}
+.svc .cx,.svc p+.kv{margin-top:12px}
+.svc p.due{color:var(--ink);font-size:var(--t-base)}   /* a date to act by is read before the small print */
+.svc b.when,.summary b.when,.kv b.when{display:inline;font-weight:700}
+.svc .kv dd{font-size:var(--t-sm)}
+#extra{display:flex;flex-direction:column;gap:var(--s3)}
+#extra:empty{display:none}
+.src-l{display:block}.src-l+.src-l{margin-top:4px}
+.note+.note,ul.qs+.note{margin-top:10px}
+#letter-print{display:none}
+select{text-overflow:ellipsis}input:placeholder-shown{text-overflow:ellipsis}
 .svc .lvl{color:var(--muted);font-weight:400}
 .tag.yes{background:var(--ok-soft);color:var(--ok)}
 .tag.now{background:var(--info-soft);color:var(--info)}
@@ -116,7 +128,7 @@ section.block h3{font-family:var(--serif);font-size:var(--t-lg);margin:0 0 12px;
 .svc b{display:block;font-weight:600}
 .svc p{margin:2px 0 0;color:var(--muted);font-size:var(--t-sm)}
 .svc p.fit{color:var(--ink);font-weight:500}   /* why a service comes first: it fits a strength the family marked */
-ol.qs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.qs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
 ol.qs li::marker{font-weight:800;color:var(--accent);font-size:var(--t-sm)}
 .contact{display:block}
 .contact>div{padding:12px 0;border-top:1px solid var(--line,rgba(128,128,128,.25))}
@@ -124,7 +136,7 @@ ol.qs li::marker{font-weight:800;color:var(--accent);font-size:var(--t-sm)}
 .contact>div:last-child{padding-bottom:0}
 .contact .k{margin-bottom:4px}
 .contact .k{font-size:var(--t-xs);color:var(--muted);font-weight:600}
-.contact .v{font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.contact .v{overflow-wrap:break-word}
 .contact .v a{color:var(--accent)}
 .contact .v p{font-weight:400;margin:4px 0 0}
 .contact .v .person>*{margin:0}
@@ -210,6 +222,13 @@ noscript .proto{margin-bottom:20px}
   a{color:#000;text-decoration:underline}
   .contact .v a[href^="http"]::after,.src a::after{content:" (" attr(href) ")";font-weight:400;font-size:11px;word-break:break-all}
   .two{grid-template-columns:minmax(0,1fr)}
+  /* paper shows the whole letter, not the box it is typed in; a heading stays with what follows it, and an entry is not split */
+  #letter-block>:is(label,input,select,textarea,.note,#letter-src-note){display:none!important}
+  #letter-print{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+  .zone-h,.grp-h,.ahead-h,section.block h3,details.block>summary{break-after:avoid}
+  details.block,.contact>div,.summary>div,.kv dt,.block li,.svc p{break-inside:avoid}.kv dt,.svc b{break-after:avoid}
+  #cmp-pick{display:none!important}
+  section.block:has(.offer),section.block.law,section.block:has(.contact){break-inside:auto}
 }
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:flex-end;margin-bottom:10px;font-size:var(--t-sm);color:var(--muted)}
@@ -218,6 +237,7 @@ input:not([type=checkbox]):not([type=radio]){font:inherit;color:var(--ink);backg
 input:focus-visible,textarea:focus-visible,input[type=date]:focus-within{outline:3px solid var(--focus);outline-offset:2px}   /* a date box has several inner fields, and the first one does not always report focus-visible */
 .filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;font-size:var(--t-sm)}
 .filters label{display:flex;gap:10px;align-items:center;min-height:var(--tap)}
+.filters select{font-size:var(--t-base)}
 .filters input{width:24px;height:24px;accent-color:var(--accent)}
 .tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
 #all-table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--t-sm)}
@@ -259,6 +279,7 @@ footer .feedback{margin-top:6px}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0}
 .kv dt{font-size:var(--t-xs);color:var(--muted);font-weight:600;padding-top:2px}
 .kv dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:640px){.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd+dt{margin-top:10px}section.block,details.block{padding:var(--s3) 18px}form.steps{padding:var(--s3) var(--s2)}}   /* on a phone each label sits over its text, which gets the full width */
 @media print{.toolbar,#all-block,.feedback,#letter-block button,#see-results,.linkbtn{display:none!important}}
 details.fold{margin:0 0 14px;min-width:0}
 details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:600;min-height:var(--tap);padding:8px 0;border-bottom:1px solid var(--line)}
@@ -348,9 +369,9 @@ details.fold .count{font-weight:400;color:var(--muted);font-size:var(--t-sm)}
 .pick h3{font-family:var(--serif);font-size:var(--t-lg);font-weight:800;margin:18px 0 10px}
 .pick button.copy{margin:18px 0 14px}
 .pick>:last-child{margin-bottom:0}
-.pick ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.pick ul li{padding-left:26px;position:relative}
-.pick ul li::before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
+.pick ul:not(.qs){margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pick ul:not(.qs) li{padding-left:26px;position:relative}
+.pick ul:not(.qs) li::before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
 .linkbtn{display:none;font:inherit;font-size:var(--t-sm);color:var(--accent);background:none;border:0;padding:0 0 0 0;min-height:var(--tap);text-decoration:underline;cursor:pointer}
 button.see{width:100%}
 @media (min-width:861px){button.see{display:none}}
@@ -368,6 +389,7 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 .summary b{display:block;font-weight:600}
 .summary .person b{font-size:var(--t-lg);line-height:1.3;font-weight:700}
 .summary p{margin:4px 0 0;font-size:var(--t-sm);overflow-wrap:anywhere}
+.summary p.due{font-size:var(--t-base)}
 .summary .person>*{margin:0}
 .summary .role{display:block;color:var(--muted);font-size:var(--t-sm)}
 .summary .line{display:block}
@@ -394,14 +416,14 @@ form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 [dir=rtl] legend .n{left:auto;right:0}
 [dir=rtl] .law ul,[dir=rtl] .block ul{padding-left:0;padding-right:20px}
 [dir=rtl] .tag::before{margin-right:0;margin-left:6px}
-[dir=rtl] ol.qs{padding-left:0;padding-right:22px}
+[dir=rtl] .qs{padding-left:0;padding-right:22px}
 [dir=rtl] .toolbar select{margin-left:0;margin-right:4px}
 [dir=rtl] #all-table th,[dir=rtl] #all-table td,[dir=rtl] #all-table tbody th,[dir=rtl] #all-table th button,[dir=rtl] .menu-item{text-align:right}
 [dir=rtl] #all-table tbody th,[dir=rtl] #all-table thead th:first-child{left:auto;right:0}
 [dir=rtl] .totop-row{text-align:left}
 [dir=rtl] .menu-list{right:auto;left:0}
-[dir=rtl] .pick ul li{padding-left:0;padding-right:26px}
-[dir=rtl] .pick ul li::before{left:auto;right:0}
+[dir=rtl] .pick ul:not(.qs) li{padding-left:0;padding-right:26px}
+[dir=rtl] .pick ul:not(.qs) li::before{left:auto;right:0}
 [dir=rtl] .summary>div+div{border-left:0;border-right:1px solid var(--line)}
 [dir=rtl] .summary>div:last-child{border-right:0}
 [dir=rtl] .svc ul.sl,[dir=rtl] .cmp-c ul.sl{padding-left:0;padding-right:1.2em}
