@@ -3305,8 +3305,7 @@ const D={
    {"name":"Yough Glades Elementary","note":"GT contact: Ashley Bennett. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
    {"name":"Northern Middle School","note":"GT contact: Ali Schilpp. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
    {"name":"Northern Garrett High School","note":"GT contact: Samantha Roller. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
-   {"name":"Southern Garrett High School","note":"GT contact: John Coffman. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"},
-   {"name":"Southern Middle School","level":"Middle","note":"GT contact: John Coffman. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"}
+   {"name":"Southern Garrett High School","note":"GT contact: John Coffman. From the school system's GT page, checked December 2026.","url":"https://www.gcps.net/page/gifted-and-talented","urlLabel":"Gifted and talented contacts"}
   ],
   "url":"https://www.gcps.net/page/gifted-and-talented",
   "screening":[
@@ -3338,7 +3337,7 @@ const D={
      {"name":"Ashley Bennett","role":"Yough Glades Elementary"},
      {"name":"Ali Schilpp","role":"Northern Middle"},
      {"name":"Samantha Roller","role":"Northern Garrett High"},
-     {"name":"John Coffman","role":"Southern Middle and High"}
+     {"name":"John Coffman","role":"Southern Garrett High"}
     ]
    ],
    ["AP coordinators",[{"name":"Amy Warnick","email":"amy.warnick@garrettcountyschools.org"},{"name":"Paul Edwards","email":"paul.edwards@garrettcountyschools.org"}]]
@@ -5441,7 +5440,7 @@ const SCHOOLS={
    ["Dorothy I. Height Elementary","E","PK-5","2011 Linden Avenue","Baltimore","21217"],
    ["Dr. Bernard Harris, Sr. Elementary","E","PK-5","1400 North Caroline Street","Baltimore","21213"],
    ["Dr. Nathan A. Pitts-Ashburton Elementary/Middle","K","PK-8","3935 Hilton Road","Baltimore","21215"],
-   ["Dream Academy","K"],
+   ["Dream Academy","K","PK-8","605 Dryden Drive","Baltimore","21229"],
    ["Eager Street Academy","H","6-12","926 Greenmount Avenue","Baltimore","21202",1],
    ["Edmondson-Westside High","H","9-12","501 North Athol Avenue","Baltimore","21229"],
    ["Elmer A. Henderson: A Johns Hopkins Partnership School","K","PK-8","2100 Ashland Avenue","Baltimore","21205"],
@@ -5529,7 +5528,6 @@ const SCHOOLS={
    ["The Historic Samuel Coleridge-Taylor Elementary","E","PK-5","507 West Preston Street","Baltimore","21201"],
    ["The Mount Washington School","Q","PK-8","1801 Sulgrave Avenue","Baltimore","21209"],
    ["The Reach! Partnership School","H","9-12","2555 Harford Road","Baltimore","21218"],
-   ["Thomas Jefferson Elementary/Middle","K","PK-8","605 Dryden Drive","Baltimore","21229"],
    ["Thomas Johnson Elementary/Middle","K","PK-8","100 East Heath Street","Baltimore","21230"],
    ["Tunbridge Public Charter School","K","PK-8","5504 York Road","Baltimore","21212"],
    ["Vanguard Collegiate Middle","M","6-8","5001 Moravia Road","Baltimore","21206"],
@@ -6314,7 +6312,6 @@ const SCHOOLS={
    ["Longview","W","","13900 Bromfield Road","Germantown","20874",1],
    ["Lucy V. Barnsley Elementary","E","PK-5","14516 Nadine Drive","Rockville","20853"],
    ["Luxmanor Elementary","E","K-5","6201 Tilden Lane","Rockville","20852"],
-   ["M.E.C.C.A Business Learning Institute","M","6-8"],
    ["MacDonald Knolls Early Childhood Center","R","PK","10611 Tenbrook Drive","Silver Spring","20901"],
    ["Martin Luther King Jr. Middle","M","6-8","13737 Wisteria Drive","Germantown","20874"],
    ["Maryvale Elementary","E","PK-5","1010 First Street","Rockville","20850"],
@@ -6501,7 +6498,6 @@ const SCHOOLS={
    ["Francis T. Evans Elementary","E","PK-5","6720 Old Alexander Ferry Road","Clinton","20735"],
    ["Frederick Douglass High","H","9-12","8000 Croom Road","Upper Marlboro","20772"],
    ["Friendly High","H","9-12","10000 Allentown Road","Fort Washington","20744"],
-   ["Friendship Aspire Bowie Charter Elementary","E"],
    ["G. James Gholson Middle","M","6-8","900 Nalley Road","Landover","20785"],
    ["Gaywood Elementary","E","PK-5","6701 97th Avenue","Seabrook","20706"],
    ["Gladys Noon Spellman Elementary","E","PK-5","3324 64th Avenue","Cheverly","20785"],
@@ -7135,7 +7131,6 @@ const PRINCIPALS={
    "Longview":"Sarah C.|Starr",
    "Lucy V. Barnsley Elementary":"Christine|Robertson",
    "Luxmanor Elementary":"Maureen C.|Turner",
-   "M.E.C.C.A Business Learning Institute":"Shiree|Slade",
    "Martin Luther King Jr. Middle":"Brandi K.|Overton",
    "Maryvale Elementary":"Olivia K.|Bailey",
    "Meadow Hall Elementary":"Desmond|Mackall",
@@ -7937,7 +7932,7 @@ const CHARTERS={
  "baltcounty":["Watershed Public Charter"],
  "charles":["Phoenix International School of the Arts"],
  "frederick":["Carroll Creek Montessori Public Charter School", "Frederick Classical Charter School", "Monocacy Valley Montessori School", "Sabillasville Environmental School"],
- "princegeorges":["Chesapeake Math and IT Public Charter", "Chesapeake Math and IT South Public Charter", "College Park Academy", "Friendship Aspire Bowie Charter Elementary", "Imagine Andrews Public Charter", "Imagine Foundations at Leeland PCS", "Imagine Foundations at Morningside PCS", "Imagine Lincoln PCS", "Legends Public Charter School"],
+ "princegeorges":["Chesapeake Math and IT Public Charter", "Chesapeake Math and IT South Public Charter", "College Park Academy", "Imagine Andrews Public Charter", "Imagine Foundations at Leeland PCS", "Imagine Foundations at Morningside PCS", "Imagine Lincoln PCS", "Legends Public Charter School"],
  "stmarys":["Chesapeake Public Charter"],
  "baltcity":["Baltimore International Academy", "Baltimore International Academy West", "Baltimore Leadership School for Young Women", "Baltimore Montessori Public Charter School", "The Belair-Edison School", "City Neighbors Charter School", "City Neighbors Hamilton", "City Neighbors High", "City Springs Elementary/Middle", "Clay Hill Public Charter School", "ConneXions: A Community Based Arts School", "Coppin Academy", "Creative City Public Charter School", "Dream Academy", "Empowerment Academy", "Frederick Elementary", "Furman Templeton Preparatory Academy", "Govans Elementary", "Green Street Academy", "Hampstead Hill Academy", "KIPP Harmony Academy", "KIPP Ujima Village Academy", "Lillie May Carroll Jackson School", "Midtown Academy", "Patterson Park Public Charter School", "Pimlico Elementary/Middle", "The Crossroads School", "The Green School of Baltimore", "Tunbridge Public Charter School", "Wolfe Street Academy"]
 };
@@ -8376,29 +8371,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.6f1033fa.json","6f1033fac6432d85aa2698192baa8a35bf4387f4f1e883af9a414cb6f6021446"],
- "es":["lang/es.956a1952.json","956a195213c2e901205fc17fa997d90c0c3b9aee241dd5bdea2cf3c1193cda96"],
- "fr":["lang/fr.2234f721.json","2234f7219eeb5234408b1bfb5d455d1a16d240e8a1d34c8ce1a6381c5d4f0787"],
- "ko":["lang/ko.52459a60.json","52459a602cb1b3f6b5448d0cbba49fbc305b6b96631468206cc43f101ee325dc"],
- "pt":["lang/pt.8f6e616e.json","8f6e616eb68772b66680db6ea42de85570e440c6a1eec7c23016cd395323f2bf"],
- "vi":["lang/vi.64429159.json","644291596164866b4bf8133b388897b3f0d1667c65520195b2025e44c1144115"],
- "zh":["lang/zh.173c6929.json","173c69298c8b181337143225a754bb0154926e5c300951fc318840b3917d4f68"],
- "ar":["lang/ar.9d6ca88f.json","9d6ca88f120e42ca3c78a506d59993a12ccc73e9e67607c63185b33f50599d16"],
- "bn":["lang/bn.d4bdf811.json","d4bdf811525a27a42f20a8ce3cda47d84fba0adbcfab3bd6d9beb4b510ebc270"],
- "my":["lang/my.b9f7e65d.json","b9f7e65dd8cb584063499b9fd170442681ea8e88f8106a969c29feb32ce1953b"],
- "zh-Hant":["lang/zh-Hant.0bd529da.json","0bd529da0479affe5458a2e77b814248c239cb0284d271d107238e63a6d8e0de"],
- "prs":["lang/prs.90e0d9bb.json","90e0d9bbb1fd95ca38e3e5dc502668bd2b27d2a5c538847d923192fceb334d1e"],
- "gu":["lang/gu.46c5c9e1.json","46c5c9e132bba1bb1bff2ab5be162e97c6eb98b2c76f35b9e38b616cf508af9f"],
- "ht":["lang/ht.097b1780.json","097b178084dbd447b88d09f8d8b5b584aa847a81a6ba1d269a13656a7866d24a"],
- "he":["lang/he.85ed0d4d.json","85ed0d4d1301325fa2944a70bf4d2dd69c5dfb7c9ec601e25dba3602f2185614"],
- "hi":["lang/hi.01f86bd6.json","01f86bd6a32260cc3b7c4f88d6f68cdc92faeab8d788fde0c09f5853740bfc08"],
- "ja":["lang/ja.f1e308ac.json","f1e308acae5c6ef601d4938a5e66c665bdd75263c6e61f75ff24d3cf93c62f4b"],
- "ne":["lang/ne.df061d98.json","df061d987eb801a33fa5a3c7dd72057131fea3f2a7f31733c98cadf2ba81d147"],
- "ps":["lang/ps.2598c0ed.json","2598c0ed5128ec5a2318ac82e6b0fea655dc249d94ef2eae41ae9788ec479eb5"],
- "pl":["lang/pl.d660b8da.json","d660b8dacfdbcb9a776e5f805e0b0d76efdb4cb684313f3a8d7a90daf3d31723"],
- "ru":["lang/ru.33b3dbb2.json","33b3dbb21d0429a78ba9f8a8403e296b54e5085aa2e36097eee884e92fdbdc80"],
- "tl":["lang/tl.f7f16015.json","f7f16015e5bbedd62ced78a9a6c8ec95d6fb97d2d43d241e9b8fa21db546b7b9"],
- "tr":["lang/tr.c73fdc98.json","c73fdc9852fbed539736098269dec7d393ad3511f25bf8b8648d751a8b193fa4"],
- "ur":["lang/ur.e8029ba7.json","e8029ba7fb2e8deeb132431d2d1c23839ea2d9b37480bd35d902e1fd9412a3e1"],
- "yo":["lang/yo.aa2a629a.json","aa2a629af808d789fa5c2ae5a6fd244c9e91a07c94adf7aedc0eb7890f064036"]
+ "am":["lang/am.08c6becc.json","08c6becc9e1892b9b7fa161663e0c9121799cb2a978498b81829062a17b2822f"],
+ "es":["lang/es.11fefc57.json","11fefc57dc7a5d4dfeeba170fc0c4d84496fced3b8a4e69364b59eaa3ef0a483"],
+ "fr":["lang/fr.bbee3b36.json","bbee3b36466ed7dc814cf1744c87d8c4070b20bd7c16ecbb99772d46fe6be9cf"],
+ "ko":["lang/ko.f64d07e4.json","f64d07e47f21b5f9e7cffc05c8ad8dad710266a53261984c9837ef3325e53364"],
+ "pt":["lang/pt.59655b52.json","59655b523e468d9f939120f53ee105ddc0d3c91fad9064b47bd386c8992c5f62"],
+ "vi":["lang/vi.509065fc.json","509065fcdce14bd063c9188289ecbdd9b089f1b0f96ade140c0122cbc1320e75"],
+ "zh":["lang/zh.bf848d55.json","bf848d55ffbe7ecf9c35681efee2c878fc461698b70295190db4d0dc6a873f8c"],
+ "ar":["lang/ar.32187176.json","32187176754c8dd9421e1d933fe1ff0834d6727cb839b0a5c715083a476ecac3"],
+ "bn":["lang/bn.41f7f31d.json","41f7f31d6d483e8b6cb741fb2940c4ed171afa585015d4ac72dda7c9215b6fd2"],
+ "my":["lang/my.b007c4e0.json","b007c4e009f35d251bb89d091d6b1ce62659dfeec4c49031f5b56e2d4de69132"],
+ "zh-Hant":["lang/zh-Hant.261c70fb.json","261c70fb9a5855382871ac3f9c3affabe254efaf3665478dca7ff3e535270803"],
+ "prs":["lang/prs.b8f54c94.json","b8f54c9493dc382ed938bdaa3abe590160f75eb6d9330999b9d84988788af382"],
+ "gu":["lang/gu.edace825.json","edace825c4ab5cb6b44bf53783931d267464eecd33fce66c6492e9938f694c95"],
+ "ht":["lang/ht.38fc9877.json","38fc98774516873405e92c4729c96a65a5556af399559058274eed0cf9e5bed6"],
+ "he":["lang/he.b83b5071.json","b83b50716320ced1a4899686e2d0fb65a8380c061345ef7382863350e55ab4ce"],
+ "hi":["lang/hi.ec46953d.json","ec46953d840b8b9ae8a44ee5f4b3c218857e4d09e14ffe385326672b9d3d504d"],
+ "ja":["lang/ja.6326ce58.json","6326ce58ecde1fe2d59e7e1df26640c28709a9076d7efda23db95b3b22605391"],
+ "ne":["lang/ne.8b2151f5.json","8b2151f5697c3b16f89b14d091bf4bb8fd2b67935f1996eec48084db5b0ce6d2"],
+ "ps":["lang/ps.523c7077.json","523c7077f9fbec9773f0d0e87ad230bfc1bb5b0412457b933d179f02be106a97"],
+ "pl":["lang/pl.b794ef32.json","b794ef32cdc532cc04c9657f9e7e2f5e681033ff899a5c973ad177fe242be379"],
+ "ru":["lang/ru.fbf8a9f1.json","fbf8a9f10a057b6ebf671017dd1e6fcb0ba3fc4bbec0c592afeb594100db48e5"],
+ "tl":["lang/tl.9ad83bff.json","9ad83bff509567c63c47afb460f187584b6d54764363dcfcdf94aefabee731f7"],
+ "tr":["lang/tr.93ce8aa6.json","93ce8aa6b58c43f770df4481bf739d6207c4d613b54b72d3adce9467f6cb0136"],
+ "ur":["lang/ur.98c3ae05.json","98c3ae05a911795ea93609581f17dea43704e1058493291b1c325675b57a6f65"],
+ "yo":["lang/yo.7cd189e5.json","7cd189e58a274859f27e365596b456a84b7484aa358d0a8f022c7f7d68fd1be1"]
 };
