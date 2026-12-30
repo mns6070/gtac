@@ -71,13 +71,20 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">2</span>Grade</legend>
+        <legend><span class="n">2</span><span id="school-legend">Your school (optional)</span></legend>
+        <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
+        <datalist id="school-list" data-dyn></datalist>
+        <p class="note" id="loc-note" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">3</span>Grade</legend>
         <select id="grade" data-nt></select>
         <p class="note" id="grade-note" aria-live="polite"></p>
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">3</span>Has your child been identified as GT?</legend>
+        <legend><span class="n">4</span>Has your child been identified as GT?</legend>
         <div class="chips" role="radiogroup" aria-label="Identification status" aria-describedby="gt-note">
           <label class="chip"><input type="radio" name="status" id="s-yes" value="yes"><span>Yes, by this school system</span></label>
           <label class="chip"><input type="radio" name="status" id="s-other" value="other"><span>Yes, by a different school system or state</span></label>
@@ -85,13 +92,6 @@
           <label class="chip"><input type="radio" name="status" id="s-unsure" value="unsure"><span>Not sure</span></label>
         </div>
         <p class="note" id="gt-note"><b>GT:</b> <span>Short for gifted and talented. A student the school system has identified as having outstanding talent, or the potential for it, compared with others of a similar age and experience.</span></p>
-      </fieldset>
-
-      <fieldset>
-        <legend><span class="n">4</span><span id="school-legend">Your school (optional)</span></legend>
-        <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
-        <datalist id="school-list" data-dyn></datalist>
-        <p class="note" id="loc-note" aria-live="polite"></p>
       </fieldset>
 
       <details class="fold" data-scope="checks" id="more-fold">

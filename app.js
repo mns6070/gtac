@@ -750,7 +750,7 @@ function detailRow(tag,t,linkLabel){
 function showEmptyState(){
   $("f").classList.remove("collapsed");$("answers-line").hidden=true;
   $("r-eyebrow").textContent="";
-  $("r-title").textContent=tr("Start by answering the first three questions");
+  $("r-title").textContent=tr("Start by answering questions 1, 3, and 4");
   const pk=$("pick"); pk.replaceChildren(el("p","",esc(tr("Choose your school system, your child's grade, and whether your child has been identified as GT. Then you will see:"))));
   const pl=el("ul"); ["What your school system offers at that grade","Who to contact, with phone and email where published","Questions to ask and your next steps","A letter you can edit and send yourself"].forEach(t=>pl.append(el("li","",esc(tr(t))))); pk.append(pl);
   $("see-results").hidden=true;
