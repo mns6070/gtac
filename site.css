@@ -70,6 +70,7 @@ legend .n{position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50
 select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--field);border-radius:6px;padding:10px 12px;width:100%;min-height:var(--tap)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
+.chips.stack{flex-direction:column}.chips.stack .chip span{display:flex}   /* one choice to a line: picking one, which turns bold, never moves the others */
 .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .chip span{display:inline-flex;align-items:center;min-height:var(--tap);border:1px solid var(--field);border-radius:6px;padding:0 16px;font-size:var(--t-sm);background:var(--surface);cursor:pointer;transition:background .15s,border-color .15s}
 .chip input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
