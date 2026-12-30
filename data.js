@@ -1,5 +1,6 @@
 /* GT Pathways Finder: the facts the page shows. No code here.
    D            one record per school system: services by grade band, screening, appeals, dates, contacts, links
+   FIT          which grades and which families each entry of D is for
    SCHOOLS      the school list of each system: [name, level code, grades, street, city, ZIP, 1]. Grades and addresses come from Maryland's list
                 of active public schools (2026) and, where they publish one, the school system's own list (December 2026), which wins when the
                 two differ. A part that could not be confirmed is "" or left out. The last 1 marks a school a family does not reach by address
@@ -231,6 +232,16 @@ const D={
      "The CogAT is given in the fall, and parents are notified in the summer after seventh grade. Students not identified as Gifted in both reading and math are screened again."
     ],
     [
+     "yes",
+     "Associate Pathway for 7th grade GT students (new)",
+     "Current 7th graders identified Gifted (not Advanced) with a cumulative unweighted GPA of 3.0 or higher can start AACC courses the summer after grade 7 and work toward an associate degree alongside the diploma. The application is emailed to families on January 4 and closes on January 31, 2027. If you missed the October session, write to ecap@aacps.org. Students must meet AACC's under 16 criteria, including the English Accuplacer."
+    ],
+    [
+     "yes",
+     "Early College Access Program (ECAP)",
+     "Students in grades 8 to 10 who are identified Gifted and Talented, with a cumulative unweighted GPA of 3.0 or higher, can take Anne Arundel Community College classes with no tuition or fees. Students under 16 must also meet the college's under 16 admission criteria. After age 16, GT identification is no longer required. In grades 8 to 10, students take one college course per term, up to 2 per year, and the courses cannot replace AACPS courses or count for high school credit. Funding is not available for the winter term. Questions go to ecap@aacc.edu or 410-777-2246."
+    ],
+    [
      "ask",
      "Grade acceleration",
      "Students in grades 6 and 7 can seek full grade acceleration, or content acceleration in reading (Advanced ELA) or math (Math 6/7, 7/8, or Algebra I). Families start by contacting the principal or counselor. The student needs to score at or above the 90th percentile against students in the next grade, and the office reviews data and testing and shares a written report."
@@ -249,14 +260,10 @@ const D={
     ],
     [
      "yes",
-     "Associate Pathway for 7th grade GT students (new)",
-     "Current 7th graders identified Gifted (not Advanced) with a cumulative unweighted GPA of 3.0 or higher can start AACC courses the summer after grade 7 and work toward an associate degree alongside the diploma. The application is emailed to families on January 4 and closes on January 31, 2027. If you missed the October session, write to ecap@aacps.org. Students must meet AACC's under 16 criteria, including the English Accuplacer."
-    ],
-    [
-     "yes",
      "Early College Access Program (ECAP)",
      "Students in grades 8 to 10 who are identified Gifted and Talented, with a cumulative unweighted GPA of 3.0 or higher, can take Anne Arundel Community College classes with no tuition or fees. Students under 16 must also meet the college's under 16 admission criteria. After age 16, GT identification is no longer required. In grades 8 to 10, students take one college course per term, up to 2 per year, and the courses cannot replace AACPS courses or count for high school credit. Funding is not available for the winter term. Questions go to ecap@aacc.edu or 410-777-2246."
     ],
+    ["yes","Early College Access Program (ECAP) for students 16 and older","After age 16, GT identification is no longer required for tuition free classes at Anne Arundel Community College. Questions go to ecap@aacc.edu or 410-777-2246."],
     [
      "yes",
      "Twice exceptional and English learners",
@@ -1282,7 +1289,8 @@ const D={
   "srcDocs":"Regulation IHBB-RA",
   "url":"https://www.baltimorecityschools.org/page/gifted-and-advanced-learning",
   "screening":[
-   "Every kindergartner is screened in the first semester with the NNAT3, and achievement data can trigger screening in later grades.",
+   "Every kindergartner is screened in the first semester with the NNAT3.",
+   "Achievement data can trigger screening in later grades.",
    "Three tiers: Talent Development (NNAT3 75th to 99th percentile), Advanced (80th to 89th on ability and achievement), and Gifted (90th to 99th on both).",
    "Parents, students, or teachers can request identification with the online form.",
    "Appeals are due within 15 calendar days of the results; the district answers within 15 working days, and a further appeal to the Board is due within 30 days (Regulation IHBB-RA)."
@@ -2331,7 +2339,7 @@ const D={
   "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt",
   "appeal":{
    "days":15,
-   "unit":"business days",
+   "unit":"school days",
    "from":"the Review and Referral Team decision",
    "to":"the Office of Advanced Academics",
    "how":"with the Request for Advanced Academic Instruction Appeal form",
@@ -2913,14 +2921,15 @@ const D={
   ],
   "url":"https://www.ccps.org/instruction/gifted-and-talented/home",
   "screening":[
-   "Screening starts in PreK, and formal identification begins in grade 3 using multiple measures: CogAT, NWEA MAP, the Kingore Observation Inventory, product and performance ratings, and teacher, parent, self, and peer nominations.",
+   "Screening starts in PreK, and formal identification begins in grade 3.",
+   "Identification uses multiple measures: CogAT, NWEA MAP, the Kingore Observation Inventory, product and performance ratings, and teacher, parent, self, and peer nominations.",
    "School teams select students for identification or for monitoring.",
    "Identification is rolling and can happen at any time, and teams record it in PowerSchool.",
    "Families of identified students receive an identification letter.",
    "No appeals process is published in the CCPS GT Handbook.",
    "Whole grade acceleration (kindergarten to grade 8) follows policy IGBB-RD. A team of the principal, a central office supervisor, a counselor or psychologist, and teachers looks for two things. The first is a score two standard deviations above the mean. The second is second semester level work in reading and math for the grade the student would enter."
   ],
-  "fulltime":"No full-time GT program is listed. Grade acceleration and subject acceleration go through a formal team review that includes the school psychologist. The handbook also defines early admission to kindergarten.",
+  "fulltime":"No full-time GT program is listed. Grade acceleration and subject acceleration go through a formal team review that includes the school psychologist.",
   "contact":[
    [
     "District GT coordinator",
@@ -3038,7 +3047,8 @@ const D={
   "url":"https://www.ccboe.com/page/gifted-and-talented-education-services",
   "screening":[
    "Schools screen grades 2 to 8 for Gifted and Talented Services or Talent Development Services in reading and math.",
-   "All grade 2 students take the CogAT, and newly enrolled students in grades 3 to 8 who have not taken it do too.",
+   "All grade 2 students take the CogAT.",
+   "Newly enrolled students in grades 3 to 8 who have not taken the CogAT take it too.",
    "A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.",
    "Parents, teachers, staff, or the student can refer a child year round, and referrals turned in to the school Learning Resource Teacher by December 1 are screened that school year.",
    "Parents can appeal in writing to the principal with new evidence, then to the Chief of Teaching and Learning or the Board of Education.",
@@ -3096,9 +3106,10 @@ const D={
   "level":"detailed",
   "url":"https://www.dcps.k12.md.us/",
   "srcDocs":"GT Handbook (revised October 2024) and Chesapeake College's dual enrollment page",
-  "transfer":"Students identified as gifted in another school system are grandfathered in. Students moving up to middle school in grade 6 may be assessed after the transition.",
+  "transfer":["Students identified as gifted in another school system are grandfathered in.", "Students moving up to middle school in grade 6 may be assessed after the transition."],
   "screening":[
-   "Universal screening with the CogAT happens in the winter of grade 3, and students in grades 4 to 8 are screened if they have not been tested.",
+   "Universal screening with the CogAT happens in the winter of grade 3.",
+   "Students in grades 4 to 8 are screened if they have not been tested.",
    "A student qualifies automatically with a Standard Age Score of 120 or higher, or a stanine of 7 to 9, on any CogAT subtest, plus at least 3 other data sources such as MCAP, iReady math, Lexia, DIBELS, grades, and PSAT or SAT scores.",
    "Other students can be considered through parent nominations, parent and student interviews, Naglieri ability testing, and Primary Talent Development checklists.",
    "A 97th percentile or a CogAT of 130 or higher marks exceptional talent.",
@@ -3106,7 +3117,8 @@ const D={
    "The handbook includes a template letter for asking the principal to review a child for GT identification and supports. It is titled Acceleration Request Letter Template, and it says the family will hear back within 30 days.",
    "The handbook does not describe an appeal process or exit criteria.",
    "Students with fewer than 3 data sources wait on a list until more data exists (GT Handbook, revised October 2024).",
-   "Students identified in another district are grandfathered in, and new transfers may be assessed for screening in grade 6."
+   "Students identified in another district are grandfathered in.",
+   "New transfers may be assessed for screening in grade 6."
   ],
   "fulltime":"No full-time GT classroom is described. Grade acceleration for grades 2 to 8 starts with a written request from a parent to the principal by April. The MTSS Tier 3 team meets with the family and reviews intellectual, academic, social and emotional, and physical readiness, and approval is on a six week trial.",
   "contact":[
@@ -3177,7 +3189,7 @@ const D={
    }
   ],
   "srcDocs":"the Advanced Academics web pages, a board presentation (May 2025), Regulation 400-88, and an FCPS news release on dual enrollment (October 2022)",
-  "transfer":"New students should contact the Office of Advanced Academics, which reviews records from the previous school (they can be faxed, with a signed release). Ability scores such as CogAT, Naglieri, OLSAT, WISC-V, or Stanford-Binet can be reviewed, along with achievement scores. Homeschooled students can take the CogAT only in grades 2 and 5, during the district testing window, and the homeschool contract must be submitted in advance. Students are not retested outside the screening windows.",
+  "transfer":["New students should contact the Office of Advanced Academics, which reviews records from the previous school (they can be faxed, with a signed release). Ability scores such as CogAT, Naglieri, OLSAT, WISC-V, or Stanford-Binet can be reviewed, along with achievement scores.", "Homeschooled students can take the CogAT only in grades 2 and 5, during the district testing window, and the homeschool contract must be submitted in advance.", "Students are not retested outside the screening windows."],
   "essa":"https://www.fcps.org/UserFiles/Servers/Server_74633369/File/About/Publications/LocalConsolidatedESSAPlan_2024.pdf",
   "essaYear":"2024 to 2025",
   "essaPage":278,
@@ -3197,6 +3209,7 @@ const D={
    "Universal CogAT screening in grades 2 and 5, plus grades 3 and 4 for students who have no ability score, during a testing window set each year (students are not retested outside it).",
    "Rising grade 6 students are screened again for middle school, with identification based on multiple measures of ability, performance, and potential.",
    "Formal GT services begin in grade 3.",
+   "Regulation 400-88 says more students are identified in grades 3 to 5 and 6 to 9.",
    "Identified students who struggle are monitored, not removed from services.",
    "Screening uses multiple measures of ability, achievement, and gifted learner characteristics with local norms, and a student can receive GT services alongside an IEP, 504 plan, or English learner services.",
    "Parents can appeal a decision not to identify, first to the principal, then the Supervisor of Advanced Academics, then the Executive Director of Accelerating Achievement and Equity (board presentation, May 2025, and Regulation 400-88, amended November 2021)."
@@ -4079,7 +4092,8 @@ const D={
    "next":"In middle school you can also submit a course request in HCPSS Connect, which enrolls your child in the class you request."
   },
   "screening":[
-   "Universal CogAT screening starts in grade 3, with annual data reviews in grades 4 to 12, and new students are tested too.",
+   "Universal CogAT screening starts in grade 3.",
+   "Data is reviewed every year in grades 4 to 12, and new students are tested too.",
    "In grades 4 and 5, Advanced Math is recommended when at least 2 of 3 measures reach the 90th percentile: CogAT quantitative and nonverbal, fall MAP Math, and winter MAP Math.",
    "Middle school advanced classes are recommended when at least 3 of 4 are met: CogAT at the 90th percentile, fall MAP at the 90th, winter MAP at the 90th, and MCAP Level 4.",
    "The school placement committee can also recommend students.",
@@ -4141,7 +4155,8 @@ const D={
   "essaNote":"Kent's Title I page says its Local ESSA Consolidated Strategic Plan (also called the KCPS Master Plan) exists, but it does not link to it.",
   "url":"https://www.kent.k12.md.us/GiftedTalented.aspx",
   "screening":[
-   "Kent describes its approach as inclusive rather than exclusive, with gifted and talented services in grades K to 12 and Primary Talent Development lessons for all students in PreK to grade 2.",
+   "Kent describes its approach as inclusive rather than exclusive, with gifted and talented services in grades K to 12.",
+   "All students in PreK to grade 2 have Primary Talent Development lessons.",
    "School-based teams review academic achievement, test scores, and student products or performances to identify students in grades K to 12.",
    "The team tells parents how the school will meet identified needs.",
    "The local assessments page lists the CogAT for grade 2 each spring.",
@@ -4253,14 +4268,15 @@ const D={
   "url":"https://www.montgomeryschoolsmd.org/curriculum/enriched/programs/elementary/",
   "srcDocs":"Regulation IOA-RA, the MCPS Accelerated and Enriched Instruction pages, and the Dual Enrollment and Early College pages",
   "docUrl":"https://ww2.montgomeryschoolsmd.org/departments/policy/pdf/ioara.pdf",
-  "transfer":"MCPS accepts a gifted and talented designation from another school system if the parent completes the Prior GT Identification Form and sends the eligibility letter and official testing report to the school GT contact (2026 to 2027 identification guide). Students new to MCPS in grades 4 and 7 are also screened.",
+  "transfer":["MCPS accepts a gifted and talented designation from another school system if the parent completes the Prior GT Identification Form and sends the eligibility letter and official testing report to the school GT contact (2026 to 2027 identification guide).", "Students new to MCPS in grades 4 and 7 are also screened."],
   "appeal":{
    "to":"your child's teacher or principal",
    "how":"an informal conference",
    "next":"If that does not settle it, contact the Office of School Administration or the Division of Enriched and Innovative Instruction, and then other administrative remedies (Regulation IOA-RA)."
   },
   "screening":[
-   "Screening covers all students in grade 2, students in grades 4 and 7 who are new to MCPS, and students in grades 4 and 7 who did not meet the criteria in earlier years.",
+   "Screening covers all students in grade 2.",
+   "Students in grades 4 and 7 are screened if they are new to MCPS or did not meet the criteria in earlier years.",
    "Regulation IOA-RA requires several measures, including standardized tests, teacher observations, portfolios, checklists, open ended tests, and student products.",
    "Teachers identify informally in PreK to grade 2.",
    "Schools must also find twice exceptional students and students from underrepresented groups.",
@@ -4324,11 +4340,8 @@ const D={
     ]
    ],
    "912":[["yes","Dual enrollment with Montgomery College","JumpStart to College lets students in grades 11 and 12 take up to two approved college classes a semester. Students need a GPA of 2.75 before senior year or 2.5 in grade 12 and must assess as college ready. MCPS pays tuition, fees, and required books for eligible students. Applications for 2027 to 2028 closed November 6, 2026. Your school's Dual Enrollment Program Assistant can help."],["yes","Early College","Students in grade 10 with an unweighted GPA of 2.75 or higher who passed the state math and English assessments can apply to finish grades 11 and 12 while earning an associate degree at a Montgomery College campus, at no cost. Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held."],
-    [
-     "yes",
-     "Magnet and choice programs",
-     "Grade 8 applications closed on November 13, 2026. Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027. Round 2, for grades 9 to 11, is open until February 12, 2027."
-    ],
+    ["yes", "Magnet and choice programs", "Grade 8 applications closed on November 13, 2026. Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027."],
+    ["yes", "Magnet and choice programs, round 2", "Round 2, for grades 9 to 11, is open until February 12, 2027."],
     ["yes","Twice-exceptional (GT/LD) services","At your home school, or at Walter Johnson, Northwood, or Watkins Mill High Schools."]
    ],
    "k2":[
@@ -4526,7 +4539,9 @@ const D={
   "essa":"https://www.pgcps.org/offices/accountability/strategic-planning-and-resource-management/essa-strategic-plan",
   "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
   "screening":[
-   "Universal screening in grade 1 (Otis-Lennon School Ability Test, from mid October) and grade 4 (CogAT, from mid November), plus testing for new students in grades 2, 3, and 5.",
+   "Universal screening in grade 1 uses the Otis-Lennon School Ability Test, from mid October.",
+   "Universal screening in grade 4 uses the CogAT, from mid November.",
+   "New students in grades 2, 3, and 5 are tested too.",
    "Students at the 81st percentile or higher on the screening are reviewed.",
    "Parents can nominate a child in writing to the TAG coordinator or professional school counselor from August 26 to January 15.",
    "Teachers and staff can nominate students in grades 6 and 7 from August 26 to December 1.",
@@ -4690,7 +4705,8 @@ const D={
   ],
   "url":"https://www.smcps.org/o/stmcps/page/gifted-talented",
   "screening":[
-   "All grade 3 students and new students in grades 4 and 5 are screened with the Naglieri Nonverbal Ability Test.",
+   "All grade 3 students are screened with the Naglieri Nonverbal Ability Test.",
+   "New students in grades 4 and 5 are screened with the Naglieri Nonverbal Ability Test.",
    "In grade 3 the NNAT is given from October to December and letters go out in January.",
    "In middle school, parents, teachers, or students can request screening once every three years, using the InView test, Gates MacGinitie Reading, and MCAP.",
    "Appeals are limited to one per school year."
@@ -4809,6 +4825,7 @@ const D={
   },
   "level":"detailed",
   "appeal":{
+   "grades":[1,2,3,4,5,6,7],
    "recurring":["06-15","10-15","01-15","03-15"],
    "to":"the Supervisor of GT, Daisy Bradwell (parents or principals can appeal for grades 1 to 7)",
    "how":"with the Appeal Request form, by mail to P.O. Box 1029, Easton, MD 21601 or by email",
@@ -4830,7 +4847,7 @@ const D={
     "endText":"June 2027"
    }
   ],
-  "transfer":"Students identified as GT in another school district are transferred into services, and an appeal is not necessary. New students in grades 1 to 8 are screened when they enter.",
+  "transfer":["Students identified as GT in another school district are transferred into services, and an appeal is not necessary.", "New students in grades 1 to 8 are screened when they enter."],
   "schools":[
    {"name":"St. Michaels Elementary","note":"GT contact: Kimberly Beers (Teacher, Gifted & Talented), kbeers@talbotschools.org. From the school staff page, checked December 2026.","url":"https://www.talbotschools.org/o/sme/staff","urlLabel":"School staff page"},
    {"name":"Easton Elementary","note":"GT contact: Christina King (Teacher, Gifted & Talented), cking@talbotschools.org. From the school staff page, checked December 2026.","url":"https://www.talbotschools.org/o/ees/staff?page_no=4","urlLabel":"School staff page"},
@@ -4839,15 +4856,18 @@ const D={
   "url":"https://www.talbotschools.org/o/tcps/page/gifted-and-talented",
   "screening":[
    "All kindergartners take the NNAT-3 (by the end of May on the testing calendar, May and June in the appeal document), and all students take the CogAT in grade 2 or 3 (district documents differ on the grade).",
-   "Grade 5 students take a CogAT screener before middle school, and grade 9 students take the PSAT.",
+   "Grade 5 students take a CogAT screener before middle school.",
+   "Grade 9 students take the PSAT.",
    "Superior scores qualify automatically, and students with superior scores in their own racial or ethnic subgroup (top tenth percentile on the CogAT) are also invited, to reflect COMAR's equity intent.",
    "An alternate pathway uses superior scores in two of behavior, aptitude, and MCAP.",
    "In grade 5, students at the 90th percentile on a screener take the full CogAT.",
-   "In middle school, the top 5 percent on district norms on two of three MCAP tests qualify, and in high school the top 5 percent on the grade 9 PSAT qualify.",
+   "In middle school, the top 5 percent on district norms on two of three MCAP tests qualify.",
+   "In high school, the top 5 percent on the grade 9 PSAT qualify.",
    "Parents or principals can appeal for grades 1 to 7 with work samples, by June 15, October 15, January 15, or March 15.",
    "Appeals are not accepted before screening is finished, and evidence of a learning disability must be verified by a physician or psychologist.",
    "English learners may take the NNAT-3 instead of the CogAT at the ELL teacher's discretion, and students with a valid score are not retested.",
-   "The testing calendar puts the grade 5 CogAT screener in January (the appeal document says February to March). New students in grades 1 to 8 are screened by the end of October, by the end of January, and by the beginning of June (the appeal document says September)."
+   "The testing calendar puts the grade 5 CogAT screener in January (the appeal document says February to March).",
+   "New students in grades 1 to 8 are screened by the end of October, by the end of January, and by the beginning of June (the appeal document says September)."
   ],
   "fulltime":"No full-time GT program is listed. Elementary services are pull-out, and grades 6 and 7 have a dedicated GT course.",
   "contact":[
@@ -5076,6 +5096,7 @@ const D={
    "from":"the acceleration decision",
    "to":"the Supervisor of Gifted and Talented programs, for acceleration decisions",
    "how":"in writing, with evidence such as certificates, awards, and commendation letters",
+   "only":"acceleration",
    "next":"A five member appeals team decides within 30 days, and parents are told within 10 business days after that. The decision is final for the school year, and the student can be nominated again at the next countywide screening. No appeal process for Magnet or T.A.D. placement is published."
   },
   "transfer":"Families who moved to the county after April 15 can send a letter requesting acceleration. A private school family can request in writing as early as possible. Only WCPS tests count; outside or private evaluations are not considered (Acceleration Procedures).",
@@ -5085,7 +5106,8 @@ const D={
   "screening":[
    "Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math), and no cutoff percentiles are published.",
    "For grades 3 to 8, the Thinking and Doing (T.A.D.) program uses GPA and CogAT results.",
-   "i-Ready, MAP, and GPA are reviewed at the end of grades 3 and 4. A student with straight As for four terms is tested with the CogAT the next fall. Parents and administrators can ask for the CogAT at the start of a school year.",
+   "i-Ready, MAP, and GPA are reviewed at the end of grades 3 and 4. A student with straight As for four terms is tested with the CogAT the next fall.",
+   "Parents and administrators can ask for the CogAT at the start of a school year.",
    "Middle school Signature Programs review i-Ready, MAP, and GPA in grade 5 and may use a lottery if interest is higher than the seats.",
    "Private school students in grades 2 to 4 can register for CogAT testing each spring.",
    "Only WCPS tests count for acceleration; outside or private evaluations are not considered (Advanced Learning Guide and Acceleration Procedures)."
@@ -5217,6 +5239,75 @@ const D={
   },
   "contactSource":"msde-coordinators"
  }
+};
+/* FIT: which grades and which families an entry above is for. The page uses it to leave out what a child has passed or can't use.
+   grades      "3-5" or "2,6" (kindergarten and PreK are 0); "*" is every grade
+   items       "band|title": g = the grades that can still use or apply for it, who = "id" (only for students already identified by the
+               school system), "seek" (about getting identified), "not" (a service for students who are not identified),
+               at = the grades the "who" holds for, when it isn't all of them
+   dates       the start of the label: the same, and k:"private" for private school students
+   screening   one entry for each screening sentence, in order; an "i" at the end keeps the sentence for a child already identified, a "p" is
+               for private school students
+   said        the grades where the sentences themselves say how screening works, so no list of grades is shown above them
+   scr         the grades that are screened, when "scr" in the record leaves some out
+   route       the grades with a published way to be considered after the regular screening has passed
+   transfer    one entry for each part of a transfer text written as a list
+   ft          the grades the center, magnet, or full time text is for
+   contacts    label: the grades that contact is for
+   After changing an entry above, check it here too: the page warns in the console when a title, label, or count no longer matches.
+   items   also take "say": {g, t, from}: in those grades the entry reads t in place of its details, because the details tell how to get in
+           at a grade the child has passed. "from" is the grade where the published process starts, and adds a line on asking about later grades.
+   how     the same, for "How to apply" under the GT center or magnet program (no t: only the line on asking)
+   mag     the grades that see that block, when they are fewer than the grades of ft
+   out     the last grades the notes for private school and homeschool children are for: {"home":"0-5","private":"0-4"}
+   Every t needs a translation in lang/, like any other sentence. */
+const FIT={
+ "allegany":{"screening":["0-2","1-2","3-5","6-8","0-8","*","*"],"said":"3-8"},
+ "annearundel":{
+  "items":{"k2|Grade acceleration":{"g":"0"},"35|Grade acceleration":{"say":{"g":"5","t":"Grade 5 students can seek full acceleration or content acceleration in reading or math."}},"68|Grade acceleration":{"g":"6-7"},"35|Intermediate ALPs":{"who":"id"},"35|Conditional placement":{"who":"not"},"68|Conditional placement in Advanced ELA":{"who":"not"},
+   "68|Associate Pathway for 7th grade GT students (new)":{"g":"7","who":"id"},"68|Early College Access Program (ECAP)":{"g":"8","who":"id"},"912|Early College Access Program (ECAP)":{"g":"8-10","who":"id"},"912|Early College Access Program (ECAP) for students 16 and older":{"g":"10-12"}},
+  "dates":{"Associate Pathway application":{"g":"7","who":"id"},"Information sessions for the Associate Pathway":{"g":"7","who":"id"}},
+  "screening":["2","5","7","3-7i","2-7","2-7","0-2","3-8","*"],"route":"8",
+  "contacts":{"Acceleration requests, K to 2":"0-2","Acceleration requests, grades 3 to 8":"3-8"}},
+ "baltcity":{"items":{"k2|Individualized Learning Plan (ILP)":{"who":"id"},"912|Ingenuity Project at Baltimore Polytechnic Institute":{"g":"8-9"}},
+  "dates":{"Ingenuity Project applications":{"g":"5,6,8,9"}},"screening":["0","1-12","*","*","*"],"said":"1-12","route":"1-12"},
+ "baltcounty":{"items":{"35|Advanced ELA":{"who":"id"},"912|Magnet programs":{"g":"8-11"}},"dates":{"Magnet applications":{"g":"0-11"}},"screening":["2,5","3-4","3i","6-8","*","2-5","3-4","2,5","*","*","6-12"],
+  "said":"6-12","route":"3-12"},
+ "calvert":{"items":{"k2|Early admission":{"g":"0"}},"screening":["2,7","2,7","*i","*","0-5"],"ft":"0-8"},
+ "caroline":{"items":{"35|Annual reconsideration":{"who":"seek"}},"screening":["2","2-5","0-5","2-5","*","*","0-8i"],"route":"3-5"},
+ "carroll":{"screening":["2,6","2,6","9-12","*","*","3-8","*","*","*"],"route":"3-12"},
+ "cecil":{"items":{"35|GT coach services":{"who":"id"},"912|Early College Academy at Elkton and Perryville High Schools":{"g":"8"}},
+  "screening":["0-3","*","*","*","*","*","0-8i"],"said":"4-12","route":"3-12","contacts":{"At your school":"0-5","GT coaches by school":"0-5"}},
+ "charles":{"dates":{"Referrals to be screened":{"g":"2-8","who":"seek"},"End of year acceleration requests":{"g":"0-11"}},"screening":["2-8","2","3-8","2-8","0-8","*","*","*i","*i","*"]},
+ "dorchester":{"screening":["3","4-8","*","*","*","*","*","*","*","*","0-6"],"said":"4-8","transfer":["*","0-6"],"ft":"0-8"},
+ "frederick":{"items":{"k2|Early admission to PreK, kindergarten, or grade 1":{"g":"0"},"k2|Young Scholars":{"g":"0-1"},"35|Young Scholars":{"g":"0-1"},
+   "68|Highly Able Learner (HAL) cluster groups":{"say":{"g":"6-8","t":"Groups of about 3 to 10 students in Honors English, higher level math, and select science and social studies classes at every middle school."}}},
+  "out":{"home":"0-5"},"screening":["2-5","5","0-3","3-9","*i","*i","*"],"transfer":["*","0-5","*"]},
+ "garrett":{"items":{"35|Alternate qualification":{"who":"seek"},"68|Honors courses":{"who":"id"}},"dates":{"GT nominations":{"g":"0-11","who":"seek"}},"screening":["2,6","*","*","*","*","*","*"],"route":"3-11"},
+ "harford":{"items":{"35|Math, reading, and problem-based learning services":{"who":"id"},"68|Advanced math and English Language Arts":{"who":"id"}},
+  "dates":{"Window for grade and content acceleration":{"g":"0-11"}},"screening":["2,6","2-5","2-6","3-5","*","*","*i","*"]},
+ "howard":{"screening":["3","4-12","4-5","5-8","*","3-8"],"said":"4-12","route":"3-12"},
+ "kent":{"screening":["*","0-2","*","*i","2","*","*"],"said":"3-12","route":"3-12"},
+ "montgomery":{"items":{"35|Accelerated and enriched instruction":{"who":"id"},"35|Centers for Enriched Studies (grades 4 and 5)":{"say":{"g":"4-5","t":"Nine regional and four local centers.","from":3}},
+   "68|Magnet programs":{"say":{"g":"6-8","t":"Humanities and Communication (Eastern and Martin Luther King Jr. Middle) and Math, Science, Computer Science (Roberto Clemente and Takoma Park Middle).","from":5}},"912|Early College":{"g":"10"},"912|Magnet and choice programs":{"g":"8"},"912|Magnet and choice programs, round 2":{"g":"9-11"}},
+  "out":{"home":"0-5","private":"0-5"},"how":{"g":"4-5","from":3},"screening":["2","4,7","*","0-2","*","*","2-7","2","4,7","2-7","2-7","*","*"],"scr":"2,4,7","route":"3-12","transfer":["*","4,7"],"ft":"0-5"},
+ "princegeorges":{"items":{"k2|TAG Centers begin in grade 2":{"g":"1-2","who":"id"},"35|TAG in Regular Classrooms (TRC)":{"who":"id"},"35|TAG Pull-Out Program":{"who":"id"},"35|TAG Centers":{"who":"id"},
+   "68|Attendance area TAG services":{"who":"id"},"68|TAG Centers":{"who":"id"},"912|International Baccalaureate":{"g":"8-9"},"912|Science and Technology program":{"g":"8-9"},
+   "912|Academy of Health Sciences at Prince George's Community College":{"g":"8"},"912|3D Scholars at Charles H. Flowers High School":{"g":"8"}},
+  "out":{"home":"0-7","private":"0-7"},"dates":{"Parent nominations for TAG screening":{"g":"1-7","who":"seek"},"TAG Center lottery applications":{"g":"1-7","who":"id"}},
+  "screening":["1","4","2,3,5","1-7","1-7","6-7","1-7","1-7","1-7","*","*i"],"route":"5-7","ft":"0-8","contacts":{"Dual enrollment":"8-12"}},
+ "queenannes":{"screening":["*","3,5","*","*","*","*","*i"],"ft":"0-8"},
+ "stmarys":{"items":{"35|Data review meeting or appeal":{"who":"seek"}},"screening":["3","4-5","3","6-8","*"],
+  "said":"4-8","route":"6-8"},
+ "somerset":{"items":{"k2|Early admission to kindergarten or grade 1":{"g":"0"}},"screening":["2-5","*","*","*","*","*","*"],"ft":"0-7"},
+ "talbot":{"items":{"k2|Pull-out for NNAT-identified students":{"g":"1-2","who":"id"},"k2|Universal NNAT-3 in kindergarten":{"who":"seek"},"35|Universal CogAT":{"g":"2-3","who":"seek"},
+   "35|Appeal with work samples":{"who":"seek"},"912|PSAT in grade 9":{"who":"seek"}},
+  "ft":"0-7","screening":["0-3","5","9","*","*","5","6-8","9","1-7","*","2-5","5","1-8"],"said":"6-9","transfer":["*","1-8"]},
+ "washington":{"out":{"home":"0-5"},"ft":"0-11","mag":"0-8","how":{"g":"2-12","t":"Selection uses ability scores, performance data, a task with an interview, and a Gifted Behavior Survey from teachers. Report card grades are not considered. Elementary and middle magnets have several placement rounds."},
+  "items":{"35|Elementary Magnet Program":{"who":"id"},"68|Merit courses":{"say":{"g":"6-8","t":"At every middle school."}},"68|Western Heights Avenue B":{"say":{"g":"6-8","t":"Creative and performing arts magnet.","from":5}},"912|Barbara Ingram School for the Arts":{"g":"8-11"}},
+  "dates":{"Elementary Magnet Program":{"g":"1-4","who":"id","at":"2-4"}},"screening":["0-5","*","*","*","1-4","5","1-5","*","*i"],"scr":"1,4,5","contacts":{"Magnet coordinators":"0-8"}},
+ "wicomico":{"out":{"private":"0-4"},"items":{"68|Signature Program admission":{"g":"5"},"912|Academic acceleration":{"g":"9-11"}},"dates":{"Private school CogAT registration":{"g":"2-4","k":"private","who":"seek"}},"screening":["2","3-8","3-4","2-8","5","2-4p","*i"],"route":"3-8","ft":"0-5"},
+ "worcester":{"screening":["3","0-3","*","3","3","4-9","7","9-12","*"],"said":"4-12","route":"4-12"}
 };
 const SCHOOLS={
  "allegany":{
@@ -8372,29 +8463,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.341fcf72.json","341fcf7218da6ddb46c7c9e905cffa24112302a4a96678f2d9016c36e5477bdf"],
- "es":["lang/es.442141f4.json","442141f44696b5cd26ae421b9c03f513f85c67dd2c9819fa3a83d1a16995ab83"],
- "fr":["lang/fr.0b458c64.json","0b458c64633d903766fdd5c6b0cd6608b3c32c875ca2acba7e72d409863555fc"],
- "ko":["lang/ko.b1610b6a.json","b1610b6acddb73ad28371543e2db0d844cd474ac37229166d502c3edbe13365c"],
- "pt":["lang/pt.2a25cb2c.json","2a25cb2cf5ccaf9245b1fd03857f254a11ad7c4adf3a3f01b8085eed7b4a4766"],
- "vi":["lang/vi.a2e784a6.json","a2e784a65d74c3c8ab660e08df93ed5131c634979f2584f1dfb57f0b506e8b23"],
- "zh":["lang/zh.d2bbdf8a.json","d2bbdf8a7ee223a231b9d9346f0a82205553b7495d1f8f81ecbc8f936f53d875"],
- "ar":["lang/ar.1278dd50.json","1278dd5075671a0ad0369b6728b12074f8d86f1c3366851c3423beebc9d451eb"],
- "bn":["lang/bn.5457a6fe.json","5457a6fed1193c766565b6fbefb87d710b3cee5ecf7e20c6b9690beaa264a88e"],
- "my":["lang/my.893bda06.json","893bda0611a0dbb1ffa01907e75f7159f91306a5c2999b227c9b5bab96c7764c"],
- "zh-Hant":["lang/zh-Hant.152138e3.json","152138e30c48fd10187505ecfd43e516914b6acf6a849285d033c1b74c5f3a7d"],
- "prs":["lang/prs.41676d45.json","41676d45364a179e0fbb4c875ee05db3e2833063a866e9c35ac3e10eba3b916f"],
- "gu":["lang/gu.640e4822.json","640e48226a52c66c5ed6f5dce3760e7dd62a7f546fe0f50003203eff828a8eb7"],
- "ht":["lang/ht.0d52d268.json","0d52d26880084ca324cddba0f5a5dba4cb106b53765b2382102495137f6fbb9f"],
- "he":["lang/he.718c5ca2.json","718c5ca22c81028fe901f0a5eb23538ee5127253272a4dc6586051159ce55b08"],
- "hi":["lang/hi.cddbce81.json","cddbce8111f885a15ddb657f2e3fed76ba4c0fd821e21e1e451b8982a6fe9261"],
- "ja":["lang/ja.43c5c1cb.json","43c5c1cb5f22dd0e645ec440e09512625b811b12ebee44262892aaa66104c155"],
- "ne":["lang/ne.15f904e3.json","15f904e30e0608de5284d59ec39d2aafc7b8110a0d9bcd5bf2cc2c9d8860f3c0"],
- "ps":["lang/ps.13f7642c.json","13f7642cd018e6f6f43aeb1409724dc3f0d52166ae17cf353c1cb8059e7d0b47"],
- "pl":["lang/pl.45d4fcb6.json","45d4fcb65bda734fa942eeaba3f4c5d6101f347896f2f3308df953eab26bffc9"],
- "ru":["lang/ru.2ab53057.json","2ab530574ca0a72d52179663ae109809f4ddaa1a0dabbf84ebb28e1f3bf28d39"],
- "tl":["lang/tl.76ef970f.json","76ef970f298f13391303bfcec56dbb692da8ce6542f4689ff4934784517ecd9f"],
- "tr":["lang/tr.4381d60c.json","4381d60ca0369aabc2e23ec8d434de841208eac2181796e7426aaa1598e9ea55"],
- "ur":["lang/ur.c418c8ee.json","c418c8eefbe726924bc905596eeb6eabbe8798fbc2ed62fea332d8bedb3745a5"],
- "yo":["lang/yo.e0bf4848.json","e0bf48488789df6e8c0ac8c0e6c6d1bdb4c8b8d5ddbb07ba2bd66d08c60f51a5"]
+ "am":["lang/am.15452cb4.json","15452cb4224929f830faaf7bec8f98fd3c65781b2cbf3f4cc38cfae6e11bcdf5"],
+ "es":["lang/es.4b569cff.json","4b569cff90d2bc36a6f8d664fd73c3316cde050737c9bd647e34226b32cc58d0"],
+ "fr":["lang/fr.0fd2e24a.json","0fd2e24a2eae7db881f7bf5dd980af31c33b299d7bc6b875119d83a57dade368"],
+ "ko":["lang/ko.c6a01c16.json","c6a01c1682c740fa42811bafb4349060007a6817e4a37f8f36da6e6e74341235"],
+ "pt":["lang/pt.86367d4b.json","86367d4b0f0ef512aafe9c1c78f98e47eaaaa4db543088bedb7d2753bdb47d88"],
+ "vi":["lang/vi.9c62353e.json","9c62353e9cadd5da100492c79acfd1b354f48fe7342774417dd93c52c103ae62"],
+ "zh":["lang/zh.bfb9ac6b.json","bfb9ac6b63894989a45bf8b9f82ae16f7a62d3512f37d92954d2375b0a03765d"],
+ "ar":["lang/ar.0553ba28.json","0553ba28ac8e4aa0dc3fb2405ae764740759bc5440cc644e5de3f20937186790"],
+ "bn":["lang/bn.37530afd.json","37530afd33cf86df59a0508d36995ea65c8d52210ba2a7991c8f89c14a9a68ba"],
+ "my":["lang/my.6469303b.json","6469303be2575c68f1a0e53930e54a7645e8a95f49611025a088b64e823bd1a9"],
+ "zh-Hant":["lang/zh-Hant.17e149aa.json","17e149aa045afe956e93819fd0e86cf5b623157fbc98a6d75b673fc9ee41cf51"],
+ "prs":["lang/prs.9cdf3f5d.json","9cdf3f5da6219f6c3dc294cdc1a61fd5ea363a7e60b5e9666309b7a74098092e"],
+ "gu":["lang/gu.77647e49.json","77647e498ba17d0ac3a5c51bcc457a60e807c1201405fb354e2d4492ae5d11ce"],
+ "ht":["lang/ht.38ce5961.json","38ce59613c9bc24eea154f0881bf9cba67a410f227f6fe7d77ff6bf8271b21d6"],
+ "he":["lang/he.596243be.json","596243be65fe1ef52332b80c27663bda7c404e8d5af42c7c0a33a88c8a84d01e"],
+ "hi":["lang/hi.95adfd57.json","95adfd57eaa14312b2071967081c820fba38606cb3bc4fe2fab97139224cb26a"],
+ "ja":["lang/ja.8bb9fcd0.json","8bb9fcd0851b956eba798ba6ee5fad9f8f370158d8352f70ac563d4e03434c72"],
+ "ne":["lang/ne.50bc8c01.json","50bc8c0100a65ef1c4f4fc7c0a2549147f97d9bc2af8f80dfcc75e209cb0acb4"],
+ "ps":["lang/ps.f83b1daa.json","f83b1daaae3e84f02f52c785f1b3e964b1e196dbcca30cc1cbb52452ae4592f6"],
+ "pl":["lang/pl.aeb46469.json","aeb464698a364eb7f47c0030c56657823871d11a4a300018bfc62979f4d6d211"],
+ "ru":["lang/ru.2fb945b6.json","2fb945b63a58eb3ee4ce80d926b5e8acdc13794a4a72c5c3059f4f838de8d009"],
+ "tl":["lang/tl.3427d0ac.json","3427d0ac6ca5232b9056650d1249fff0a953fe362555591911e6cbb396fc25ea"],
+ "tr":["lang/tr.7bf6e216.json","7bf6e21606f6bde8b365f8ec1e6efa049fb728408809e2d31b67d4899889529b"],
+ "ur":["lang/ur.80decde5.json","80decde53b1fa232dce94bf365201cf8ca2b1b69a43725418485286e0d4a55c0"],
+ "yo":["lang/yo.bc0fcb11.json","bc0fcb116140925a076e76eb172ede935e81523aa7c4d095fc2fe16e78136106"]
 };
