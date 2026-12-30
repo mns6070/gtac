@@ -383,12 +383,6 @@ const D={
     "urlLabel":"BCPS GAL leads list"
    },
    {
-    "name":"Baltimore Collegiate School for Boys",
-    "note":"GAL lead: Latoya Wright. Email as listed: LMWright@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
     "name":"Baltimore Design School",
     "note":"GAL lead: Allyse Algarin & Shannon Hayes. Email as listed: aalgarin@bcps.k12.md.us & shayes01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
     "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
@@ -1031,12 +1025,6 @@ const D={
     "urlLabel":"BCPS GAL leads list"
    },
    {
-    "name":"New Song Academy",
-    "note":"GAL lead: Sara McCallum & Melissa Smith. Email as listed: SMcCallum@bcps.k12.md.us & MSmith03@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
     "name":"North Bend Elementary/Middle",
     "note":"GAL lead: Tiffany Verhoosel. Email as listed: trverhoosel@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
     "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
@@ -1417,12 +1405,6 @@ const D={
    {
     "name":"Berkshire Elementary",
     "note":"Advanced Academics facilitator: James Matamoros, jmatamoros@bcps.org. From the BCPS facilitator list, checked September 2026.",
-    "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/elementary_advanced_academics_facilitators",
-    "urlLabel":"Advanced Academics facilitator list"
-   },
-   {
-    "name":"Campfield Early Learning Center",
-    "note":"Advanced Academics facilitator: Patricia Nestor, pnestor@bcps.org. From the BCPS facilitator list, checked September 2026.",
     "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/elementary_advanced_academics_facilitators",
     "urlLabel":"Advanced Academics facilitator list"
    },
@@ -5424,7 +5406,6 @@ const SCHOOLS={
    ["Arundel Elementary","E","PK-2","2400 Round Road","Baltimore","21225"],
    ["Augusta Fells Savage Institute of Visual Arts","H","9-12","1500 Harlem Avenue","Baltimore","21217"],
    ["Baltimore City College High","H","9-12","3220 The Alameda","Baltimore","21218"],
-   ["Baltimore Collegiate School for Boys","F"],
    ["Baltimore Design School","X","6-12","1500 Barclay Street","Baltimore","21202"],
    ["Baltimore International Academy","Q","K-8","4410 Frankford Avenue","Baltimore","21206"],
    ["Baltimore International Academy West","Q","K-8","4300 Sidehill Road","Baltimore","21229"],
@@ -5528,7 +5509,6 @@ const SCHOOLS={
    ["Morrell Park Elementary/Middle","K","PK-8","2601 Tolley Street","Baltimore","21230"],
    ["Mount Royal Elementary/Middle","K","PK-8","121 McMechen Street","Baltimore","21217"],
    ["National Academy Foundation","X","6-12","601 North Central Avenue","Baltimore","21202"],
-   ["New Song Academy","K"],
    ["North Bend Elementary/Middle","K","PK-8","181 North Bend Road","Baltimore","21229"],
    ["Northwood Elementary","E","PK-5","5201 Loch Raven Boulevard","Baltimore","21239"],
    ["Park Heights Academy","E","PK-5","2835 Virginia Avenue","Baltimore","21215"],
@@ -6534,7 +6514,6 @@ const SCHOOLS={
    ["Glassmanor Elementary","E","PK-5","1011 Marcy Avenue","Oxon Hill","20745"],
    ["Glenarden Woods Elementary","E","2-5","7801 Glenarden Parkway","Glenarden","20706"],
    ["Glenn Dale Elementary","E","K-5","6700 Glenn Dale Road","Glenn Dale","20769"],
-   ["Glenridge Elementary","E"],
    ["Greenbelt Elementary","E","PK-5","66 Ridge Road","Greenbelt","20770"],
    ["Greenbelt Middle","M","6-8","6301 Breezewood Drive","Greenbelt","20770"],
    ["Gwynn Park High","H","9-12","13800 Brandywine Road","Brandywine","20613"],
@@ -6788,13 +6767,13 @@ const SCHOOLS={
    ["Potomac Heights Elementary","E","PK-5","301 East Magnolia Avenue","Hagerstown","21742"],
    ["Rockland Woods Elementary","E","PK-5","18201 Rockland Drive","Hagerstown","21740"],
    ["Ruth Ann Monroe Primary Elementary","E","PK-2","1311 Yale Drive","Hagerstown","21742"],
-   ["Salem Avenue Elementary","E","PK-5","1323 Salem Avenue","Hagerstown","21740"],
    ["Sharpsburg Elementary","E","PK-5","17525 Shepherdstown Pike","Sharpsburg","21782"],
    ["Smithsburg Elementary","E","PK-5","67 North Main Street","Smithsburg","21783"],
    ["Smithsburg High","H","9-12","66 North Main Street","Smithsburg","21783"],
    ["Smithsburg Middle","M","6-8","68 North Main Street","Smithsburg","21783"],
    ["South Hagerstown High","H","9-12","1101 South Potomac Street","Hagerstown","21740"],
    ["Springfield Middle","M","6-8","334 Sunset Avenue","Williamsport","21795"],
+   ["Thomas J. Garner Elementary","E","PK-5","1323 Salem Avenue","Hagerstown","21740"],
    ["Washington County Job Development Center","H"],
    ["Western Heights Middle","M","6-8","1300 Marshall Street","Hagerstown","21740"],
    ["Williamsport Elementary","E","PK-5","1 South Clifton Drive","Williamsport","21795"],
@@ -7966,7 +7945,7 @@ const CHARTERS={
  "frederick":["Carroll Creek Montessori Public Charter School", "Frederick Classical Charter School", "Monocacy Valley Montessori School", "Sabillasville Environmental School"],
  "princegeorges":["Chesapeake Math and IT Public Charter", "Chesapeake Math and IT South Public Charter", "College Park Academy", "Friendship Aspire Bowie Charter Elementary", "Imagine Andrews Public Charter", "Imagine Foundations at Leeland PCS", "Imagine Foundations at Morningside PCS", "Imagine Lincoln PCS", "Legends Public Charter School"],
  "stmarys":["Chesapeake Public Charter"],
- "baltcity":["Baltimore Collegiate School for Boys", "Baltimore International Academy", "Baltimore International Academy West", "Baltimore Leadership School for Young Women", "Baltimore Montessori Public Charter School", "The Belair-Edison School", "City Neighbors Charter School", "City Neighbors Hamilton", "City Neighbors High", "City Springs Elementary/Middle", "Clay Hill Public Charter School", "ConneXions: A Community Based Arts School", "Coppin Academy", "Creative City Public Charter School", "Dream Academy", "Empowerment Academy", "Frederick Elementary", "Furman Templeton Preparatory Academy", "Govans Elementary", "Green Street Academy", "Hampstead Hill Academy", "KIPP Harmony Academy", "KIPP Ujima Village Academy", "Lillie May Carroll Jackson School", "Midtown Academy", "New Song Academy", "Patterson Park Public Charter School", "Pimlico Elementary/Middle", "The Crossroads School", "The Green School of Baltimore", "Tunbridge Public Charter School", "Wolfe Street Academy"]
+ "baltcity":["Baltimore International Academy", "Baltimore International Academy West", "Baltimore Leadership School for Young Women", "Baltimore Montessori Public Charter School", "The Belair-Edison School", "City Neighbors Charter School", "City Neighbors Hamilton", "City Neighbors High", "City Springs Elementary/Middle", "Clay Hill Public Charter School", "ConneXions: A Community Based Arts School", "Coppin Academy", "Creative City Public Charter School", "Dream Academy", "Empowerment Academy", "Frederick Elementary", "Furman Templeton Preparatory Academy", "Govans Elementary", "Green Street Academy", "Hampstead Hill Academy", "KIPP Harmony Academy", "KIPP Ujima Village Academy", "Lillie May Carroll Jackson School", "Midtown Academy", "Patterson Park Public Charter School", "Pimlico Elementary/Middle", "The Crossroads School", "The Green School of Baltimore", "Tunbridge Public Charter School", "Wolfe Street Academy"]
 };
 const PRIVATE={
  "checked":"December 2026",
