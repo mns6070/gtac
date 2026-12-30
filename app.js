@@ -199,13 +199,15 @@ const STEPS={
  final:{p:"If the school can't help, contact the district GT coordinator listed below.",s:"If the school can't help, ask a parent or guardian to contact the district GT coordinator listed below."}
 };
 const STRENGTH_LABEL={math:"Math",ela:"Reading and writing",science:"Science and engineering",arts:"Visual or performing arts",leadership:"Leadership or creative thinking"};
-const STRENGTH_RE={math:/math|algebra|geometry|calculus|mentoring mathematical|project m\d/i,
-  ela:/\bela\b|english|reading|literature|literary|writing|william and mary|novel|great books/i,
-  science:/science|stem|engineering|research|mesa|lab\b/i,
+const STRENGTH_RE={math:/math|algebra|geometry|calculus|project m\d|core subjects|ingenuity project/i,
+  ela:/\bela\b|\benglish\b(?! (?:learner|accuplacer))|language arts|reading|literature|literary|literacy|writing|william and mary|novel|great books|core subjects/i,
+  science:/science|\bstem\b|engineering|robotics|\bmesa\b|lego league|project lead the way|core subjects|ingenuity project/i,
   arts:/(?<!language )\barts\b|\bart\b|music|\bband\b|choir|jazz|drama|theat|performing/i,
-  leadership:/leader|debate|creative/i};
+  leadership:/leader|debate|creative|destination imagination/i};
 const TWOE_RE=/twice|2e\b|GT\/LD|\bIEP\b|\b504\b|special education|learning disab/i;
 
+/* Advanced courses listed without their subjects: they can hold math, reading, and science, so the row says to ask which ones. */
+const ADV_ITEM=/honors(?! society)|merit courses|advanced (placement|cours|academics classes)|\bAP\b|\bIB\b|baccalaureate/i, ADV_AREAS=["math","ela","science"];
 /* Entries that are about being screened or referred, not a service: they go under "Getting identified", and a child who is already identified doesn't need them. */
 const SCREEN_ITEM=/\bscreen|nominat|^formal identification|\breferral\b|^how identification|^reassess|^grade 7 review|^gt identification/i;
 /* Entries that say how a child qualifies. A subject named only in their small print is a test score, not a service in that subject. */
@@ -641,6 +643,7 @@ function appealsGap(d){const e=enOf(d).appeal;return !e||!!e.only;}   /* no appe
 const HT_MONTHS=["janvye","fevriye","mas","avril","me","jen","jiyè","out","septanm","oktòb","novanm","desanm"];
 /* A day that comes every year, without a year. Taking the year out of a full date leaves words behind in some languages. */
 function fmtMonthDay(dt){return APP.lang==="ht"?fmtDate(dt).replace(/ \d+$/,""):dt.toLocaleDateString(langInfo(APP.lang)[3],{month:"long",day:"numeric"});}
+const LIST_SEMI={ar:"؛ ",prs:"؛ ",ps:"؛ ",ur:"؛ ",am:"፤ ",my:"၊ ",ja:"、",zh:"、","zh-Hant":"、"};   /* between names that hold an "and" of their own */
 const LIST_COMMA={ar:"، ",prs:"، ",ps:"، ",ur:"، ",am:"፣ ",my:"၊ ",ja:"、",zh:"、","zh-Hant":"、"};
 function fmtDate(dt){if(APP.lang==="ht")return (dt.getDate()===1?"1ye":dt.getDate())+" "+HT_MONTHS[dt.getMonth()]+" "+dt.getFullYear();return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
 function dateEntry(x,now){
@@ -881,6 +884,22 @@ function compareHTML(d1,d2,g,gn,here){
   [d1,d2].forEach(d=>{const sp=screenFor(d,gn,null);if(sp.relList&&sp.relList.length){const sl=slots[si++];if(sl)sl.replaceWith(screenBullets(sp.relList));}});
   return box;
 }
+/* The strengths a family marked, matched to the services listed: which services come first, the line each one gets, and the strengths no service names.
+   General questions and entries about being screened are never a match. */
+function strengthFits(st,o){
+  const areas=st.c.filter(k=>STRENGTH_RE[k]),name=k=>tr(STRENGTH_LABEL[k]).toLocaleLowerCase(langInfo(APP.lang)[0]),found=new Set(),line=o.items.map(()=>"");
+  if(areas.length&&!o.generic) o.items.forEach((x,i)=>{
+    if(o.seek[i]||/^twice/i.test(o.en[i][1])) return;   /* services for a second need are not about a subject */
+    const y=o.en[i],bare=[y[0],y[1].replace(/project lead the way/i,""),y[2]],hit=areas.filter(k=>matchList([y],STRENGTH_RE[k]).length),
+      adv=ADV_ITEM.test(y[1])&&!ADV_AREAS.some(k=>matchList([bare],STRENGTH_RE[k]).length)?areas.filter(k=>ADV_AREAS.includes(k)&&!hit.includes(k)):[],sure=x[0]==="yes",
+      say=(ks,ok)=>ks.length===1?trf(ok?"Fits your child's strength in {area}.":"Could fit your child's strength in {area}.",{area:name(ks[0])}):trf(ok?"Fits your child's strengths: {list}.":"Could fit your child's strengths: {list}.",{list:ks.map(name).join(LIST_SEMI[APP.lang]||"; ")});
+    [...hit,...adv].forEach(k=>found.add(k));
+    line[i]=[...(hit.length?[say(hit,sure),...(sure?[]:[tr("Ask whether your child's school offers it.")])]:[]),...(adv.length?[say(adv,false),tr("Ask which ones your child's school offers.")]:[])].join(" ").replace(/。 /g,"。");
+  });
+  const none=areas.filter(k=>!found.has(k));
+  return {line,order:o.items.map((x,i)=>i).sort((a,b)=>!line[a]-!line[b]||a-b),   /* a service that fits comes first in its own group */
+    none:none.length?trf("Nothing is listed for {area} at this grade band. Ask whether the district offers it.",{area:none.map(name).join(LIST_SEMI[APP.lang]||"; ")}):""};
+}
 function matchList(items,re,en){return items.filter((x,i)=>{const y=en&&en[i]||x;return re.test(y[1])||(!SCREEN_ITEM.test(y[1])&&!RULE_ITEM.test(y[1])&&re.test(y[2]||""));}).map(([t,b])=>b);}   /* en: the same list in English */
 function reportCardLink(d){   /* the state's own school results: a link only, no ratings or scores */
   const u=safeUrl(d.reportCard); if(!u) return "";
@@ -1076,20 +1095,7 @@ function buildOffer(d,st,now){
   const here=hereOf(st),after=document.createElement("div"),{items,en:itemsEn,who,seek,generic}=offersFor(d,st.g,st.gn,here);
   if(generic) off.append(el("p","notice",esc(tr("This school system's public pages do not describe services for this grade band. The items below are general questions every family can raise, not information from the district."))));
   const sch=schoolInfo(d,st),schBox=document.createElement("div"); if(sch) schBox.append(el("div","sch",sch));   /* the school's own facts and contact: a group of its own, not one of the services */
-  const areas=st.c.filter(k=>STRENGTH_RE[k]);
-  if(areas.length){
-    const groups={};
-    areas.forEach(k=>{
-      const m=generic?[]:matchList(items,STRENGTH_RE[k],itemsEn);
-      const key=m.length?"y:"+m.join("; "):"n";
-      (groups[key]=groups[key]||{m,names:[]}).names.push(tr(STRENGTH_LABEL[k]));
-    });
-    /* in high school the advanced courses are the answer, even where the list names no subject */
-    const adv=st.g==="912"&&!generic?items.filter((x,i)=>/honors|advanced (placement|cours|academic)|\bAP\b|\bIB\b|baccalaureate/i.test(itemsEn[i][1])).map(x=>x[1]):[],book=areas.filter(k=>["math","ela","science"].includes(k)).map(k=>tr(STRENGTH_LABEL[k]));
-    if(groups.n&&adv.length){const n=groups.n.names,b=n.filter(x=>book.includes(x));if(b.length){groups.a={m:adv,names:b,adv:true};groups.n.names=n.filter(x=>!book.includes(x));if(!groups.n.names.length)delete groups.n;}}
-    const lines=Object.values(groups).map(g=>g.adv?trf("For {area}, the district lists advanced courses without naming the subjects: {list}. Ask which ones your child's school offers.",{area:g.names.join(", ").toLowerCase(),list:g.m.join("; ")}):g.m.length?trf("For {area}, the district lists: {list}.",{area:g.names.join(", ").toLowerCase(),list:g.m.join("; ")}):trf("Nothing is listed for {area} at this grade band. Ask whether the district offers it.",{area:g.names.join(", ").toLowerCase()}));
-    svc.append(svcRow("yes",tr("Strengths"),"<p>"+lines.map(esc).join("</p><p>")+"</p>"));
-  }
+  const fits=strengthFits(st,{items,en:itemsEn,seek,generic});
   const plan=st.c.includes("twoe")||st.c.includes("ld"),guide="<p>"+extLink(MSDE_2E,esc(tr("Maryland State Department of Education guide to twice exceptional learners")))+"</p>";
   if(plan&&d.twoe){
     const r=detailRow("Twice exceptional",d.twoe,"Twice exceptional page on the district website"),x=el("div","",guide);r.lastChild.append(...x.childNodes);svc.append(r);
@@ -1103,11 +1109,13 @@ function buildOffer(d,st,now){
     if(d.el3e) svc.append(detailRow(el3,d.el3e,"English learner page on the district website"));
     else svc.append(svcRow("ask",tr(el3),"<p>"+esc(tr("The district's public pages do not describe how English learner and GT services work together.")+" "+tr("Ask the GT contact and the English learner staff to work together on your child's services."))+"</p>"));
   }
-  const later=[];let now1=0;
-  items.forEach(([t,b,p],n)=>{
-    const id=who[n]==="id",put=r=>{if(!generic&&seek[n])later.push(r);else if(id)after.append(r);else{svc.append(r);now1++;}};
-    put(svcRow(generic?"ask":id?"info":t,generic?tr("General question"):id?tr("If identified"):(t==="yes"?tr("Offered"):tr("Ask about")),"<b>"+esc(b)+"</b>"+(generic?"<p>"+esc(tr("General question, not information from the district."))+"</p>":(p?"<p>"+esc(p)+"</p>":""))));
+  const later=[],top=[],rest=[];let now1=0;
+  fits.order.forEach(n=>{
+    const [t,b,p]=items[n],id=who[n]==="id",fit=fits.line[n],put=r=>{if(!generic&&seek[n])later.push(r);else if(id)after.append(r);else{(fit?top:rest).push(r);now1++;}};
+    put(svcRow(generic?"ask":id?"info":t,generic?tr("General question"):id?tr("If identified"):(t==="yes"?tr("Offered"):tr("Ask about")),"<b>"+esc(b)+"</b>"+(fit?'<p class="fit">'+esc(fit)+"</p>":"")+(generic?"<p>"+esc(tr("General question, not information from the district."))+"</p>":(p?"<p>"+esc(p)+"</p>":""))));
   });
+  if(fits.none) top.push(svcRow("ask",tr("Strengths"),"<p>"+esc(fits.none)+"</p>"));
+  svc.prepend(...top);svc.append(...rest);
   if(!now1&&!st.out) svc.append(svcRow("ask",tr("Ask about"),"<p>"+esc(qList(here?"base":"now")[0])+"</p>"));   /* nothing is listed that this child can use now */
   const sp=screenFor(d,st.gn,st),said=new Set(items.map(x=>x[2]).filter(Boolean));sp.relList=sp.relList.filter(x=>!said.has(x));   /* not the same sentence twice */
   if(here){if(sp.relList.length)ident.append(svcRow("info",tr("After identification"),'<div class="slot"></div>'));}
@@ -1307,10 +1315,10 @@ function schoolLines(d,st){
 }
 /* The plan in another language, made only from words the page already has in that language. */
 function summaryLocal(st){
-  const {d,qs,steps}=build(st),{items,generic,who}=offersFor(d,st.g,st.gn,hereOf(st)),ap=appealOf(d,st.gn),acc=(enOf(d).appeal||{}).only,scr=screenSummary(d,st),now=new Date(),h=t=>tr(t).trim()+":",L=["GT Pathways Finder",
+  const {d,qs,steps}=build(st),o=offersFor(d,st.g,st.gn,hereOf(st)),{items,generic,who}=o,fits=strengthFits(st,o),ap=appealOf(d,st.gn),acc=(enOf(d).appeal||{}).only,scr=screenSummary(d,st),now=new Date(),h=t=>tr(t).trim()+":",L=["GT Pathways Finder",
     [d.name,gradeLabel(st.gr),st.school||kindLabel(st)].filter(Boolean).join(" · "),fmtDate(now)+" · "+trf("Details checked {c}.",{c:d.checked}),$("proto-text").textContent,$("mt-note").textContent,"",
     h("What Maryland requires of every school system"),...[...document.querySelectorAll("#law-list li")].map(x=>"- "+x.textContent.trim()),"",
-    ...(st.out?["- "+tr("Not enrolled")+": "+outsideNote(d,st).text,""]:[]),trf("What {d} offers at this grade",{d:d.short})+":",...(st.out?["- "+tr(OUT_SVC)]:[]),...items.map(([t,b,p],i)=>"- "+(generic?tr("General question")+": ":who[i]==="id"?tr("If identified")+": ":t==="ask"?tr("Ask about: "):"")+tr(b)+(p?": "+tr(p):"")),...(scr?["- "+tr("Screening")+": "+scr]:[])];
+    ...(st.out?["- "+tr("Not enrolled")+": "+outsideNote(d,st).text,""]:[]),trf("What {d} offers at this grade",{d:d.short})+":",...(st.out?["- "+tr(OUT_SVC)]:[]),...fits.order.map(i=>{const [t,b,p]=items[i];return "- "+(generic?tr("General question")+": ":who[i]==="id"?tr("If identified")+": ":t==="ask"?tr("Ask about: "):"")+tr(b)+fitText(fits.line[i],p&&tr(p));}),...(fits.none?["- "+tr("Strengths")+": "+fits.none]:[]),...(scr?["- "+tr("Screening")+": "+scr]:[])];
   if(ap){const a=ap;L.push("- "+tr("Appealing a decision")+": "+[a.to,a.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(a,st.appealDate,now,st.s==="yes").text);}
   else if(st.s!=="yes") L.push("- "+tr("Appeals")+": "+appealGapText(d));
   if(acc) L.push("- "+tr("Appealing an acceleration decision")+": "+[d.appeal.to,d.appeal.how].filter(Boolean).join(", ")+". "+tr("Deadline")+": "+appealDeadline(d.appeal,"",now,true).text);
@@ -1329,6 +1337,7 @@ function summaryLocal(st){
   if(d.essa) L.push("- "+trf("{d} ESSA plan",{d:d.short})+": "+d.essa+(d.essaPage?"#page="+d.essaPage:""));
   return L.join("\n");
 }
+const fitText=(fit,p)=>fit||p?": "+[fit,p].filter(Boolean).join(" "):"";
 /* The screening part of the saved plan, for this grade only. */
 function screenSummary(d,st){
   const l=hereOf(st)?null:screenLine(d,st.gn),r=screenFor(d,st.gn,st).rel;
@@ -1342,8 +1351,8 @@ function schoolContactLines(d,st){   /* the school's own contact, one line a per
 function summary(){
   const st=state(); if(isLocal()) return summaryLocal(st);
   const {d,qs,steps}=build(st);
-  const {items,generic,who}=offersFor(d,st.g,st.gn,hereOf(st)),ap=appealOf(d,st.gn),scr=screenSummary(d,st),sl=schoolLines(d,st);
-  const off=items.map(([t,b,p],i)=>"- "+(generic?"General question: ":who[i]==="id"?"If identified: ":(t==="ask"?"Ask about: ":""))+b+(p?": "+p:""));
+  const o=offersFor(d,st.g,st.gn,hereOf(st)),{items,generic,who}=o,fits=strengthFits(st,o),ap=appealOf(d,st.gn),scr=screenSummary(d,st),sl=schoolLines(d,st);
+  const off=fits.order.map(i=>{const [t,b,p]=items[i];return "- "+(generic?"General question: ":who[i]==="id"?"If identified: ":(t==="ask"?"Ask about: ":""))+b+fitText(fits.line[i],p);}).concat(fits.none?["- Strengths: "+fits.none]:[]);
   const lines=[
     "GT conversation notes",
     d.name+", "+gradeLabel(st.gr,"en")+(st.school||st.out?", "+(st.school||kindLabel(st)):""),
