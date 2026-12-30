@@ -92,6 +92,13 @@
         <legend><span class="n" data-dyn>3</span><span id="school-legend">Your school (optional)</span></legend>
         <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
         <datalist id="school-list" data-dyn></datalist>
+        <p class="note mt8" id="school-note" data-dyn aria-live="polite" hidden></p>
+        <div class="near" id="near" hidden>
+          <p class="near-h" id="near-h" data-dyn></p>
+          <p class="note">Pick your school here, or type its name in the box above.</p>
+          <ul class="near-list" id="near-list" data-dyn aria-labelledby="near-h"></ul>
+          <button type="button" class="copy alt" id="near-more" data-dyn hidden></button>
+        </div>
         <p class="note" id="loc-note" aria-live="polite"></p>
       </fieldset>
 

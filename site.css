@@ -282,6 +282,12 @@ dl.gloss dd{margin:0;color:var(--muted);font-size:var(--t-sm)}
   form.steps.collapsed>*:not(.answers-line){display:none!important}
   form.steps.collapsed>.answers-line{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-weight:600}
 }
+.near{margin:16px 0}.near-h{margin:0;font-weight:700}
+.near-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.near-b{display:block;width:100%;min-height:var(--tap);padding:8px 12px;font:inherit;font-size:var(--t-sm);line-height:1.4;text-align:start;color:var(--ink);background:var(--surface);border:1px solid var(--field);border-radius:6px;cursor:pointer;overflow-wrap:anywhere}
+.near-b b,.near-b>span{display:block}.near-b>span{color:var(--muted)}
+.near-b[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.near-b[aria-pressed=true]>span{color:var(--ink)}
 .loc-link,.loc-why{display:block}.loc-why{margin-top:4px}
 .progress{margin:0;font-size:var(--t-sm);color:var(--muted)}
 details.fold .count{font-weight:400;color:var(--muted);font-size:var(--t-sm)}

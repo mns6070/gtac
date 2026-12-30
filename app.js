@@ -36,12 +36,27 @@ const LEVEL_GRADES={R:["pk"],Y:["8","9","10","11","12"],X:["6","7","8","9","10",
   "5","6","7","8"],T:["1","2","3","4","5","6","7","8"],U:["1","2","3","4","5","6","7","8","9","10","11","12"],V:["pk","k","1","2","3","4","5","6","7","8","9","10","11","12"]};
 const LV_CODE={Elementary:"E",Middle:"M",High:"H","PreK only":"R","Grades 6 to 12":"X","Grades 8 to 12":"Y","Kindergarten to 12":"W","PreK to 8":"K","Grades 4 to 8":"F","Grades 5 to 8":"G",
   "PreK to 6":"P","Kindergarten to 8":"Q","Grades 3 to 8":"S","Grades 1 to 8":"T","Grades 1 to 12":"U","PreK to 12":"V"};
+/* The grades a school serves: its own grades when the list has them, or those of its level. PreK and kindergarten go together, because the
+   state list is least reliable there, and a grade shown by mistake does less harm than one left out. */
+function gradesOf(x){
+  const m=/^(PK|K|\d+)(?:-(K|\d+))?$/.exec(x.gr||"");
+  if(!m){const c=LV_CODE[x.level];return c?LEVEL_GRADES[c]:null;}
+  const n=v=>v==="PK"?-1:v==="K"?0:+v, lo=Math.min(n(m[1]),n(m[1])<=0&&m[2]?-1:99), hi=m[2]?n(m[2]):lo;
+  return GRADE_LIST.filter(v=>{const i=v==="pk"?-1:v==="k"?0:+v;return i>=lo&&i<=hi;});
+}
+function gradesText(x,lang){   /* "Grades 6 to 8"; "" when the list has no grades for the school */
+  const l=lang||APP.lang, [f,t]=String(x.gr||"").split("-");
+  if(!f) return "";
+  if(!t) return trIn(l,"PreK only");
+  if(t==="K") return trIn(l,"PreK and kindergarten");
+  return trIn(l,f==="PK"?"PreK to grade {b}":f==="K"?"Kindergarten to grade {b}":"Grades {a} to {b}").split("{a}").join(f).split("{b}").join(t);
+}
+const schoolAddress=x=>x.st?x.st+", "+x.ct+(x.zp?", MD "+x.zp:", MD"):"";
 function gradeLimit(){
   const sc=($("school").value||"").trim().toLowerCase(), d=D[$("district").value];
   if(!sc||!d||!d.schools) return null;
   const hit=d.schools.find(x=>x.name.toLowerCase()===sc);
-  const code=hit&&LV_CODE[hit.level];
-  return code?LEVEL_GRADES[code]:null;
+  return hit?gradesOf(hit):null;
 }
 const CMP_OPTS={};
 function syncCompare(){
@@ -310,7 +325,7 @@ function mergeSchools(key,d){
   if(!own(SCHOOLS,key)) return; const src=SCHOOLS[key];
   const list=Array.isArray(d.schools)?d.schools:[]; const idx={};
   list.forEach(x=>{if(x&&typeof x.name==="string")idx[normSchool(x.name)]=x;});
-  (Array.isArray(src.l)?src.l:[]).forEach(row=>{if(!Array.isArray(row)||typeof row[0]!=="string"){warn(key+": bad school list row");return;}const [n,c]=row;const k=normSchool(n),ex=idx[k];if(ex){if(!ex.level)ex.level=LV[c];}else{const o={name:n,level:LV[c]};list.push(o);idx[k]=o;}});
+  (Array.isArray(src.l)?src.l:[]).forEach(row=>{if(!Array.isArray(row)||typeof row[0]!=="string"){warn(key+": bad school list row");return;}const [n,c,gr,st,ct,zp,apart]=row;const k=normSchool(n);let o=idx[k];if(!o){o={name:n};list.push(o);idx[k]=o;}if(!o.level)o.level=LV[c];Object.assign(o,{gr:gr||"",st:st||"",ct:ct||"",zp:zp||"",apart:!!apart});});
   list.sort((a,b)=>COLL.compare(String(a.name),String(b.name)));
   SM.d=null; d.schools=list; d.schoolsSrc=src.s; d.reportCard=src.r; d.schoolsIncomplete=!!src.inc;
 }
@@ -412,7 +427,7 @@ validateData();
    D_EN keeps the English records. For another language, every translatable string in a record is looked up in that
    language's dictionary (the English text is the key) and left in English when there is no entry. Names, links, emails,
    phone numbers and dates in the data are never looked up. Letters and the printed summary always read D_EN. */
-const LOC_SKIP=new Set(["fullTimeStatus","page","first","last","addr","screening","url","docUrl","essa","email","phone","name","short","level","start","end","g","unit","es","id","contactSource","kind"]);
+const LOC_SKIP=new Set(["fullTimeStatus","page","first","last","addr","screening","url","docUrl","essa","email","phone","name","short","level","start","end","g","unit","es","id","contactSource","kind","gr","st","ct","zp"]);
 const EMAIL_ONE=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const EMAIL_ANY=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -706,6 +721,11 @@ function reportCardLink(d){   /* the state's own school results: a link only, no
   const u=safeUrl(d.reportCard); if(!u) return "";
   return extLink(u,esc(trf("{d} schools on the Maryland School Report Card",{d:d.short})))+" "+esc(tr("(overall school results, not GT services)"));
 }
+function schoolFacts(x){   /* grades and address, each only when the list has it */
+  const g=gradesText(x), ad=schoolAddress(x);
+  return g||ad?"<p>"+esc(g)+(g&&ad?"</p><p>":"")+(ad?'<span class="ltr">'+esc(ad)+"</span>":"")+"</p>":"";
+}
+const FACTS_NOTE="Grades and addresses come from Maryland's list of public schools and the school systems' own lists, checked December 2026. Confirm them with the school.";
 function schoolNote(d){
   const rc=reportCardLink(d);
   return '<p class="other-grades">'+esc(tr("School list: Maryland State Report Card and district pages, checked September 2026."))+(d.schoolsIncomplete?" "+esc(tr("This school list may be incomplete. Ask the school office if yours is missing.")):"")+'</p>'+(rc?'<p class="other-grades">'+rc+'</p>':"");
@@ -748,7 +768,7 @@ function schoolContactHTML(hit){
 function schoolInfo(d,st){
   if(!st.school) return null;
   const hit=schoolHit(d,st);
-  if(hit) return "<b>"+esc(hit.name)+(hit.level?' <span class="lvl">('+esc(tr(hit.level))+')</span>':"")+"</b>"+(hit.note?'<p>'+linkifyContact("",hit.note)+'</p>'+staffLink(hit):"")+schoolNote(d);
+  if(hit) return "<b>"+esc(hit.name)+(hit.level?' <span class="lvl">('+esc(tr(hit.level))+')</span>':"")+"</b>"+schoolFacts(hit)+(hit.note?'<p>'+linkifyContact("",hit.note)+'</p>'+staffLink(hit):"")+(schoolFacts(hit)?'<p class="other-grades">'+esc(tr(FACTS_NOTE))+'</p>':"")+schoolNote(d);
   if(schoolMatch(d,st).many) return "<p>"+esc(trf("More than one school matches \"{s}\". Pick one from the list in the school box.",{s:st.school}))+"</p>"+schoolNote(d);
   if(d.schools&&d.schools.length) return "<p>"+esc(trf("We do not have school level details for \"{s}\". Ask the school office for its GT contact.",{s:st.school}))+"</p>"+schoolNote(d);
   return "<p>"+esc(tr("This school system's public pages do not list school level GT contacts. Ask the school office for its GT contact."))+"</p>";
@@ -1440,7 +1460,7 @@ function setLanguage(l,keepAud){
 function syncControls(){
   const locked=!own(D,$("district").value);
   syncKind();
-  $("f").classList.toggle("locked",locked);
+  $("f").classList.toggle("locked",locked);renderNear();
   {const pg=$("progress");if(pg){const n=(locked?0:1)+(!locked&&$("grade").value?1:0)+(document.querySelector('input[name="status"]:checked')?1:0);pg.textContent=n&&n<3?trf("{n} of 3 questions answered",{n}):"";pg.hidden=!pg.textContent;}}
   $("f").querySelectorAll("input,select").forEach(i=>{if(i.id!=="district"&&i.id!=="zip"&&i.id!=="school"&&i.id!=="priv"&&i.name!=="kind")i.disabled=locked;});
   $("compare").disabled=locked;
@@ -1470,6 +1490,39 @@ function readHash(){
   step(()=>{if(l&&l!=="en"&&LANG_LIST.some(x=>x[0]===l)){$("lang").value=l;APP.lang=l;}});
   if(any) APP.touched=true;
 }
+function servesGrade(x,gv){if(gv==="")return true;const l=gradesOf(x);return !l||l.includes(gv);}
+/* ---------- public schools near a ZIP code ----------
+   The chosen school system's schools, nearest first, measured between the middle points of the two ZIP codes. That is a rough order, not a
+   school zone, and the note under the list says so. Schools a family does not reach by address (x.apart) are left out. */
+const NEAR={first:5,most:20,miles:12};
+function nearSchools(d,z,gv){
+  const at=own(ZIP_AT,z)?ZIP_AT[z]:null; if(!at) return [];
+  const far=p=>Math.hypot(p[0]-at[0],(p[1]-at[1])*.777)*69;   /* degrees to miles at Maryland's latitude */
+  const top=x=>{const g=gradesOf(x);return g?gradeNum(g[g.length-1]):99;};
+  return (d.schools||[]).filter(x=>x.zp&&!x.apart&&own(ZIP_AT,x.zp)&&servesGrade(x,gv)).map(x=>({x,m:x.zp===z?0:far(ZIP_AT[x.zp])}))
+    .sort((p,q)=>p.m-q.m||top(p.x)-top(q.x)||COLL.compare(p.x.name,q.x.name)).filter((p,i)=>i<NEAR.first||(i<NEAR.most&&p.m<=NEAR.miles)).map(p=>p.x);
+}
+function renderNear(){
+  const box=$("near"), z=$("zip").value, k=$("district").value, gv=$("grade").value, typed=$("school").value.trim().toLowerCase();
+  const on=kindOf()==="public"&&z.length===5&&own(D,k)&&own(ZIP_TO_KEY,z), d=on?D[k]:null;
+  const all=on?nearSchools(d,z,gv):[], shown=APP.nearAll===z||all.length===NEAR.first+1?all:all.slice(0,NEAR.first);
+  const hit=typed&&own(D,k)&&kindOf()==="public"?(D[k].schools||[]).find(x=>x.name.toLowerCase()===typed)||null:null;
+  const sn=$("school-note"), facts=hit&&!shown.includes(hit)?[gradesText(hit),schoolAddress(hit)].filter(Boolean):[];   /* a school in the list below already shows them */
+  sn.replaceChildren();facts.forEach((t,i)=>{if(i)sn.append(document.createElement("br"));sn.append(el("span",i||!hit.gr?"ltr":"",esc(t)));});sn.hidden=!facts.length;
+  box.hidden=!all.length;
+  const ul=$("near-list"), sig=[APP.lang,k,z,gv,shown.length,all.length].join("|");
+  if(ul.dataset.sig!==sig){   /* the same list is left in place, so the button in use keeps its focus */
+    ul.dataset.sig=sig;ul.replaceChildren();
+    $("near-h").textContent=trf("Public schools near ZIP {z}",{z})+(gv?" · "+gradeLabel(gv):"");
+    shown.forEach(x=>{
+      const li=el("li"),b=el("button","near-b");b.type="button";b.dataset.school=x.name;
+      b.append(el("b","",esc(x.name)),el("span","",esc(gradesText(x)||tr(x.level||""))),el("span","",'<span class="ltr">'+esc(schoolAddress(x))+"</span>"));
+      li.append(b);ul.append(li);
+    });
+    const more=$("near-more");more.hidden=shown.length>=all.length;more.textContent=trf("Show {n} more schools",{n:all.length-shown.length});
+  }
+  ul.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(!!hit&&b.dataset.school===hit.name)));
+}
 function refreshSchools(){
   SM.d=null;
   const dl=$("school-list"); dl.replaceChildren();
@@ -1477,8 +1530,8 @@ function refreshSchools(){
   sc.disabled=!has; if(!has) sc.value="";
   sc.placeholder=tr(has?"School name":"Choose a school system first");
   const d=has?D[$("district").value]:null;
-  const gv=$("grade").value,gn=gv===""?null:gradeNum(gv);
-  ((d&&d.schools)||[]).filter(x=>{if(gn===null)return true;const c=LV_CODE[x.level];return !c||LEVEL_GRADES[c].includes(gv==="pk"?"pk":gv==="k"?"k":String(gn));}).forEach(x=>{const o=document.createElement("option");o.value=x.name;if(x.level)o.label=tr(x.level);dl.append(o);});
+  const gv=$("grade").value;
+  ((d&&d.schools)||[]).filter(x=>servesGrade(x,gv)).forEach(x=>{const o=document.createElement("option");o.value=x.name;const g=gradesText(x)||(x.level?tr(x.level):"");if(g||x.ct)o.label=[g,x.ct].filter(Boolean).join(" · ");dl.append(o);});
 }
 function updateCounts(){
   document.querySelectorAll("details.fold").forEach(f=>{
@@ -1557,6 +1610,14 @@ function wireForm(){
     shown[id]=e.target.value;
   }));
   $("f").addEventListener("submit",e=>e.preventDefault());
+  $("near-list").addEventListener("click",guard("near",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    $("school").value=b.getAttribute("aria-pressed")==="true"?"":b.dataset.school;shown.school=$("school").value;
+    APP.touched=true;syncGradeLimit();syncControls();safeRender();
+  }));
+  $("near-more").addEventListener("click",guard("near",()=>{
+    APP.nearAll=$("zip").value;renderNear();const b=$("near-list").querySelectorAll("button")[NEAR.first];if(b)b.focus();
+  }));
   /* the address bar can be edited by hand or with Back and Forward; the page follows it (replaceState in writeHash does not fire this) */
   window.addEventListener("hashchange",guard("hash",()=>{readHash();districtChanged(true);const after=()=>{buildGradeOptions();syncControls();safeRender();};if($("lang").value!==APP.lang||APP.applied!==APP.lang)return switchLanguage(APP.lang).then(after);after();}));
   $("lang").addEventListener("change",guard("language",()=>switchLanguage($("lang").value)));
