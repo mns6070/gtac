@@ -179,7 +179,7 @@ if(ANALYTICS)RICH.en.proto+=" Visits are counted, without cookies.";
 
 
 /* ---------- questions and steps: parent (p) and student (s) wording ---------- */
-const Q={"base":{"p":["What GT services does my child receive right now, and how many minutes a week?","How are services reviewed from year to year?","Where can I read the Gifted and Talented section of the district's most recent Local Consolidated ESSA Program Application (ESSA Consolidated Strategic Plan)?"],"s":["What GT services do I get right now, and how much time each week?","How will my services be reviewed from year to year?","Where can I read the GT section of the district's newest Local Consolidated ESSA Program Application (ESSA Consolidated Strategic Plan)?"]},"notid":{"p":["When was my child last screened, and can I see the results in writing?","How do I make a parent referral, and what happens next?"],"s":["When was I last screened, and can I see my results?","How do I ask to be considered for GT, and what happens next?"]},"young":{"p":["When is my child screened for GT, and when will I get the results in writing?","How do I make a parent referral, and what happens next?"],"s":["When am I screened for GT, and when can I see my results?","How do I ask to be considered for GT, and what happens next?"]},"late":{"p":["Can a student in this grade still be identified as GT, and how do I ask for that?"],"s":["Can a student in my grade still be identified as GT, and how do I ask for that?"]},"unsure":{"p":["Has my child ever been screened or identified as gifted and talented, and can I see any results in writing?","If my child was not identified, when is the next screening, and how do I make a parent referral?"],"s":["Have I ever been screened or identified as gifted and talented?","If not, when is the next screening, and how can I ask to be considered?"]},"nonpublic":{"p":["My child is not enrolled in one of the district's public schools. Can my child be screened for GT services, who runs that process, and what is the deadline?"],"s":["I don't go to one of the district's public schools. Can I still be screened, and who do I ask?"]},"charter":{"p":["If my child attends a charter school, does the charter school or the district handle GT identification and services?"],"s":["If I go to a charter school, who handles GT: my school or the district?"]},"outwas":{"p":["My child has been identified as GT but does not attend one of the district's public schools. Does that identification still count, and which services, if any, are open to my child?"],"s":["I have been identified as GT but I don't go to one of the district's public schools. Does that still count, and which services, if any, can I use?"]},"back":{"p":["If my child enrolls in one of the district's public schools, will the identification still count, or will new screening be needed?"],"s":["If I enroll in one of the district's public schools, will my identification still count, or will I be screened again?"]},"scores":{"p":["Which measures and scores were used for the decision, and can I see them in writing?"],"s":["Which measures and scores were used for the decision, and can I see them?"]},"answer":{"p":["When will I get an answer to my appeal, and what can I do if I still disagree?"],"s":["When will we get an answer to the appeal, and what can we do if we still disagree?"]},"now":{"p":["What enrichment or advanced work can my child get now, before being identified as GT?"],"s":["What enrichment or advanced work can I get now, before being identified as GT?"]},"was":{"p":["My child was identified as GT before. Does that identification still count, and which records do you need?"],"s":["I was identified as GT before. Does that identification still count, and which records do you need?"]},"transfer":{"p":["My child was identified as GT in another district or state. Will that identification carry over, and which records do you need?","Who can review my child's records, so services can start without a gap?"],"s":["I was identified as GT somewhere else. Will that count here, and what records are needed?","Who can look at my records, so I don't lose time?"]},"transition":{"p":["What screening or placement decisions happen when my child moves to the next school level, and what is the deadline?"],"s":["What happens with screening or class placement when I move up to the next school, and when is the deadline?"]},"missed":{"p":["Where is the written identification policy, and how do I appeal a decision?"],"s":["Where is the written identification policy, and how do I ask for a second look?"]},"bored":{"p":["Could curriculum compacting be used, so my child isn't repeating material they already know?"],"s":["Could I skip work I already know and get harder work instead?"]},"subject":{"p":["Is subject acceleration available, and what evidence do you need to consider it?"],"s":["Can I move ahead in one subject, and what would I need to show?"]},"math":{"p":["Is math acceleration available, and what evidence do you need to consider it?"],"s":["Can I move ahead in math, and what would I need to show?"]},"ela":{"p":["Are there advanced reading and writing options, and how do students qualify?"],"s":["Are there advanced reading and writing classes, and how do I qualify?"]},"science":{"p":["Are there advanced science, engineering, or research options, and how do students qualify?"],"s":["Are there advanced science, engineering, or research options, and how do I qualify?"]},"arts":{"p":["Does the district offer gifted programming in visual or performing arts, and how are students identified for it?"],"s":["Is there gifted programming in visual or performing arts, and how do I get considered?"]},"leadership":{"p":["Does the district recognize leadership or creative talent, and how would my child be considered?"],"s":["Does the district recognize leadership or creative talent, and how would I be considered?"]},"mismatch":{"p":["What other services on the district's list could fit my child better?"],"s":["What other services on the district's list could fit me better?"]},"twoe":{"p":["Can GT services be written into my child's IEP or 504 plan?","Who coordinates between special education and GT staff?"],"s":["Can my GT services be written into my IEP or 504 plan?","Who works with both my special education and GT teachers?"]},"fulltime":{"p":["What is the most intensive GT service at this grade, and how are students chosen for it?"],"s":["What is the most challenging option for my grade, and how are students chosen for it?"]}};
+const Q={"base":{"p":["What GT services does my child receive right now, and how many minutes a week?","How are services reviewed from year to year?","Where can I read the plan that describes the district's gifted and talented program? It is the GT section of the district's newest Local Consolidated ESSA Program Application (ESSA Consolidated Strategic Plan)."],"s":["What GT services do I get right now, and how much time each week?","How will my services be reviewed from year to year?","Where can I read the plan that describes the district's GT program? It is the GT section of the district's newest Local Consolidated ESSA Program Application (ESSA Consolidated Strategic Plan)."]},"notid":{"p":["When was my child last screened, and can I see the results in writing?","How do I ask for my child to be considered for GT, and what happens next?"],"s":["When was I last screened, and can I see my results?","How do I ask to be considered for GT, and what happens next?"]},"young":{"p":["When is my child screened for GT, and when will I get the results in writing?","How do I ask for my child to be considered for GT, and what happens next?"],"s":["When am I screened for GT, and when can I see my results?","How do I ask to be considered for GT, and what happens next?"]},"late":{"p":["Can a student in this grade still be identified as GT, and how do I ask for that?"],"s":["Can a student in my grade still be identified as GT, and how do I ask for that?"]},"unsure":{"p":["Has my child ever been screened or identified as gifted and talented, and can I see any results in writing?","If my child was not identified, when is the next screening, and how do I ask for my child to be considered?"],"s":["Have I ever been screened or identified as gifted and talented?","If not, when is the next screening, and how can I ask to be considered?"]},"nonpublic":{"p":["My child is not enrolled in one of the district's public schools. Can my child be screened for GT services, who runs that process, and what is the deadline?"],"s":["I don't go to one of the district's public schools. Can I still be screened, and who do I ask?"]},"charter":{"p":["If my child attends a charter school, does the charter school or the district handle GT identification and services?"],"s":["If I go to a charter school, who handles GT: my school or the district?"]},"outwas":{"p":["My child has been identified as GT but does not attend one of the district's public schools. Does that identification still count, and which services, if any, are open to my child?"],"s":["I have been identified as GT but I don't go to one of the district's public schools. Does that still count, and which services, if any, can I use?"]},"back":{"p":["If my child enrolls in one of the district's public schools, will the identification still count, or will new screening be needed?"],"s":["If I enroll in one of the district's public schools, will my identification still count, or will I be screened again?"]},"scores":{"p":["Which measures and scores were used for the decision, and can I see them in writing?"],"s":["Which measures and scores were used for the decision, and can I see them?"]},"answer":{"p":["When will I get an answer to my appeal, and what can I do if I still disagree?"],"s":["When will we get an answer to the appeal, and what can we do if we still disagree?"]},"now":{"p":["What enrichment or advanced work can my child get now, before being identified as GT?"],"s":["What enrichment or advanced work can I get now, before being identified as GT?"]},"was":{"p":["My child was identified as GT before. Does that identification still count, and which records do you need?"],"s":["I was identified as GT before. Does that identification still count, and which records do you need?"]},"transfer":{"p":["My child was identified as GT in another district or state. Will that identification carry over, and which records do you need?","Who can review my child's records, so services can start without a gap?"],"s":["I was identified as GT somewhere else. Will that count here, and what records are needed?","Who can look at my records, so I don't lose time?"]},"transition":{"p":["What screening or placement decisions happen when my child moves to the next school level, and what is the deadline?"],"s":["What happens with screening or class placement when I move up to the next school, and when is the deadline?"]},"missed":{"p":["Where is the written identification policy, and how do I appeal a decision?"],"s":["Where is the written identification policy, and how do I ask for a second look?"]},"bored":{"p":["Could curriculum compacting be used, so my child isn't repeating material they already know?"],"s":["Could I skip work I already know and get harder work instead?"]},"subject":{"p":["Is subject acceleration available, and what evidence do you need to consider it?"],"s":["Can I move ahead in one subject, and what would I need to show?"]},"math":{"p":["Is math acceleration available, and what evidence do you need to consider it?"],"s":["Can I move ahead in math, and what would I need to show?"]},"ela":{"p":["Are there advanced reading and writing options, and how do students qualify?"],"s":["Are there advanced reading and writing classes, and how do I qualify?"]},"science":{"p":["Are there advanced science, engineering, or research options, and how do students qualify?"],"s":["Are there advanced science, engineering, or research options, and how do I qualify?"]},"arts":{"p":["Does the district offer gifted programming in visual or performing arts, and how are students identified for it?"],"s":["Is there gifted programming in visual or performing arts, and how do I get considered?"]},"leadership":{"p":["Does the district recognize leadership or creative talent, and how would my child be considered?"],"s":["Does the district recognize leadership or creative talent, and how would I be considered?"]},"mismatch":{"p":["What other services on the district's list could fit my child better?"],"s":["What other services on the district's list could fit me better?"]},"twoe":{"p":["Can GT services be written into my child's IEP or 504 plan?","Who coordinates between special education and GT staff?"],"s":["Can my GT services be written into my IEP or 504 plan?","Who works with both my special education and GT teachers?"]},"fulltime":{"p":["What is the most intensive GT service at this grade, and how are students chosen for it?"],"s":["What is the most challenging option for my grade, and how are students chosen for it?"]}};
 const STEPS={
  notid:{p:"Ask the school for your child's screening results in writing.",s:"Ask your teacher or counselor for your screening results."},
  young:{p:"Ask when your child is screened for GT, and when you will get the results in writing.",s:"Ask your teacher or counselor when you are screened for GT, and when you will get the results."},
@@ -189,7 +189,8 @@ const STEPS={
  meeting:{p:"Request a meeting with the classroom teacher and the school's GT contact.",s:"Ask a parent or guardian to help you set up a meeting with your teacher and the school's GT contact."},
  letter:{p:"Use the letter template below to put your request in writing.",s:"Ask a parent or guardian to use the letter template below to put a request in writing."},
  twoe:{p:"Bring your child's IEP or 504 team into the conversation.",s:"Ask your IEP or 504 team to join the conversation."},
- evaluate:{p:"If you think your child may need an IEP or 504 plan, ask for an evaluation in writing. One of the letters below does that.",s:"If you think you may need an IEP or 504 plan, ask a parent or guardian to request an evaluation in writing. One of the letters below does that."},
+ evaluatealso:{p:"If you think your child may need an IEP or 504 plan, ask for an evaluation in writing. One of the letters below does that.",s:"If you think you may need an IEP or 504 plan, ask a parent or guardian to request an evaluation in writing. One of the letters below does that."},
+ evaluate:{p:"If you think your child may need an IEP or 504 plan, ask for an evaluation in writing. The letter shown below does that. For GT, choose another letter from the list.",s:"If you think you may need an IEP or 504 plan, ask a parent or guardian to request an evaluation in writing. The letter shown below does that. For GT, choose another letter from the list."},
  nonpublic:{p:"Contact the district GT coordinator first, since screening for students outside a district public school may run through the district office.",
    s:"Ask a parent or guardian to contact the district GT coordinator first, since screening for students outside a district public school may run through the district office."},
  outwas:{p:"Ask the district GT coordinator whether your child's identification counts while your child is not enrolled in a district public school.",
@@ -396,9 +397,10 @@ function fitGrades(t){
 /* FIT (data.js) says which grades and families each entry is for. The rules are attached to the record here, so every view reads the same ones. */
 function applyFit(key,d){
   const f=own(FIT,key)?FIT[key]:{},say=y=>y?{g:fitGrades(y.g),t:y.t||"",from:y.from||0}:null,rule=r=>({g:fitGrades(r.g),who:r.who||"",at:fitGrades(r.at),k:r.k||"",say:say(r.say)});
-  d.fit={items:{},dates:[],screening:[],scr:f.scr?[...fitGrades(f.scr)]:d.scr?d.scr.g.slice():[],said:f.said?fitGrades(f.said):new Set(),route:f.route?fitGrades(f.route):new Set(),transfer:(f.transfer||[]).map(fitGrades),ft:fitGrades(f.ft),mag:fitGrades(f.mag||f.ft),how:say(f.how),out:{home:fitGrades((f.out||{}).home),private:fitGrades((f.out||{}).private)},contacts:{},twoe:f.twoe||"",lines:null,quote:f.quote||{},gone:f.gone||{},ctr:f.ctr||[],ctrIn:f.ctrIn||""};
+  d.fit={items:{},dates:[],screening:[],scr:f.scr?[...fitGrades(f.scr)]:d.scr?d.scr.g.slice():[],said:f.said?fitGrades(f.said):new Set(),route:f.route?fitGrades(f.route):new Set(),transfer:(f.transfer||[]).map(fitGrades),ft:fitGrades(f.ft),mag:fitGrades(f.mag||f.ft),how:say(f.how),out:{home:fitGrades((f.out||{}).home),private:fitGrades((f.out||{}).private)},contacts:{},twoe:f.twoe||"",lines:null,quote:f.quote||{},gone:f.gone||{},ctr:f.ctr||[],ctrIn:f.ctrIn||"",first:f.first?{g:fitGrades(f.first.g),k:f.first.k}:null};
+  if(f.first&&!d.contact.some(c=>c[0]===f.first.k)) warn(key+": FIT names no contact "+f.first.k);
   if(f.lines){d.fit.lines={};Object.keys(f.lines).forEach(x=>{const y=f.lines[x],o=typeof y==="string"?{g:y}:y;d.fit.lines[x]={g:fitGrades(o.g),until:o.until||"",then:o.then||""};});}
-  {const all=new Set(),walk=x=>{if(typeof x==="string")splitSentences(x).forEach(y=>all.add(y));else if(x&&typeof x==="object")Object.values(x).forEach(walk);};walk([d.fulltime,d.ftd,d.twoe,d.el3e,d.appeal,d.grades,d.screeningS,d.nonpublic,d.homeschool,d.transferS]);const has=x=>all.has(x);
+  {const all=new Set(),walk=x=>{if(typeof x==="string")splitSentences(x).forEach(y=>all.add(y));else if(x&&typeof x==="object")Object.values(x).forEach(walk);};walk([d.transfer,d.fulltime,d.ftd,d.twoe,d.el3e,d.appeal,d.grades,d.screeningS,d.nonpublic,d.homeschool,d.transferS]);const has=x=>all.has(x);
     [f.lines,f.quote].forEach(m=>Object.keys(m||{}).forEach(x=>{if(!has(x)) warn(key+": FIT names no sentence "+x);}));
     Object.keys(f.gone||{}).forEach(k=>{if(!d.contact.some(c=>c[0]===k)) warn(key+": FIT names no contact "+k);});}
   Object.keys(f.items||{}).forEach(k=>{const i=k.indexOf("|"),b=k.slice(0,i),t=k.slice(i+1);
@@ -564,15 +566,19 @@ function lineText(en,loc,gn,L,sep){
     same=false;if(r.then) out.push(r.then);});
   return same?loc:out.map(x=>loc===en?x:trNote(x)).join(sep);
 }
-function forGrade(d,gn){
-  const en=enOf(d),L=en.fit&&en.fit.lines;if(!L) return d;
-  const day=new Date().toDateString(),k=gn+"|"+day,c=VIEW.get(d);if(c&&c.k===k) return c.v;
+const movedOf=st=>st.was&&!keptOf(st);   /* identified by another school or school system */
+/* first in FIT: the coordinator to start with at some grades, when the state lists one for each level. moved in an appeal: its rule for a child identified elsewhere. */
+function forGrade(d,gn,moved){
+  const en=enOf(d),L=en.fit&&en.fit.lines,F=en.fit&&en.fit.first,lead=!!F&&F.g.has(gn),mv=!!moved&&!!en.appeal&&!!en.appeal.moved;if(!L&&!lead&&!mv) return d;
+  const day=new Date().toDateString(),k=gn+"|"+(mv?1:0)+day,c=VIEW.get(d);if(c&&c.k===k) return c.v;
   const cut=o=>{
     const sep=o===en?" ":o.sep==null?" ":o.sep,t=(e,l)=>lineText(e,l,gn,L,sep),v=Object.assign({},o),part=(f,ks)=>{if(o[f]){v[f]=Object.assign({},o[f]);ks.forEach(x=>{if(en[f][x]!=null)v[f][x]=t(en[f][x],o[f][x]);});}};
     ["fulltime","nonpublic","homeschool"].forEach(f=>{if(en[f]) v[f]=t(en[f],o[f]);});
     part("ftd",["who","where","how","transport"]);part("twoe",["note"]);part("el3e",["note"]);part("appeal",["how","include","next"]);
     v.grades={};Object.keys(o.grades).forEach(b=>{v.grades[b]=(o.grades[b]||[]).map((x,i)=>{const y=t(en.grades[b][i][2],x[2]);return y===x[2]?x:[x[0],x[1],y];});});
     if(en.screeningS) v.screeningS=(o.screeningS||en.screeningS).map((x,i)=>t(en.screeningS[i],x));
+    if(mv) v.appeal=o.appeal.moved;
+    if(lead){const i=en.contact.findIndex(c=>c[0]===F.k),c=o.contact.slice();c[0]=[o.contact[0][0],o.contact[i][1]];c[i]=[o.contact[i][0],o.contact[0][1]];v.contact=c;}
     return v;};
   const e=cut(en),v=o=>o===en?e:Object.assign(cut(o),{en:e});
   const out=v(d);VIEW.set(d,{k,v:out});return out;
@@ -659,9 +665,9 @@ function screenLine(d,gn){
   if(f.said.has(gn)) return null;   /* the sentences under it already say how screening works at this grade */
   if(!d.scr) return null;
   const left=f.scr.filter(n=>n>=gn).sort((a,b)=>a-b);
-  if(!left.length) return {label:"",text:tr("This school system's regular GT screening happens in earlier grades."),passed:true,ask:!f.route.has(gn)};
+  if(!left.length) return {label:"",text:tr(f.route.has(gn)?"Regular GT screening happens in earlier grades, but your child can still be considered at this grade.":"This school system's regular GT screening happens in earlier grades."),passed:true,ask:!f.route.has(gn)};
   const run=left.length>2&&left[left.length-1]-left[0]===left.length-1;
-  return {label:"Grades screened:",text:left.length===f.scr.length?scrText(d):run?trf("Grades {a} to {b}",{a:left[0],b:left[left.length-1]}):left.map(n=>gradeLabel(n===0?"k":String(n))).join(LIST_COMMA[APP.lang]||", "),passed:false,ask:false};
+  return {label:left.length===f.scr.length?"Grades screened:":"GT screening in this grade or later:",text:left.length===f.scr.length?scrText(d):run?trf("Grades {a} to {b}",{a:left[0],b:left[left.length-1]}):left.map(n=>gradeLabel(n===0?"k":String(n))).join(LIST_COMMA[APP.lang]||", "),passed:false,ask:false};
 }
 const late=(d,st)=>(l=>!!l&&l.passed)(screenLine(d,st.gn));   /* the regular screening is over for this child's grade */
 const ASK_LATE="Ask the school or the GT coordinator whether a student in this grade can still be considered, and how.";
@@ -681,8 +687,11 @@ function screenBullets(list){
   return ul;
 }
 const OUT_SVC="These services are for the school system's own students. Ask the GT coordinator which ones, if any, are open to a child who does not attend its schools.";
+const OUT_WHO="Where this page names a principal, teacher, or counselor, it means one in the public schools, so ask the GT coordinator instead.";
+const OUT_DATE1="Ask the GT coordinator whether this date applies to your child.";
 const OUT_DATES="These dates are for the school system's own students. Ask the GT coordinator which ones apply to your child.";
 const KEPT_DATES="This school system's dates are for its own students. Ask the GT coordinator which ones apply to your child.";
+const OUT_NODATE="No dates are listed for a child who does not attend this school system's schools. Ask the GT coordinator.";
 const KEPT_ASK="This public school system identified your child. Ask the GT coordinator whether that still counts while your child is not enrolled in its schools, and what happens if your child enrolls.";
 function appealsGap(d){const e=enOf(d).appeal;return !e||!!e.only;}   /* no appeal steps for a GT decision: none was found on the pages reviewed */
 /* Browsers have no Haitian Creole dates and would print an English one, so its months are kept here. */
@@ -694,10 +703,32 @@ const LIST_COMMA={ar:"، ",prs:"، ",ps:"، ",ur:"، ",am:"፣ ",my:"၊ ",ja:"�
 function fmtDate(dt){if(APP.lang==="ht")return (dt.getDate()===1?"1ye":dt.getDate())+" "+HT_MONTHS[dt.getMonth()]+" "+dt.getFullYear();return dt.toLocaleDateString(langInfo(APP.lang)[3],{year:"numeric",month:"long",day:"numeric"});}
 function dateEntry(x,now){
   const s=x.start?new Date(x.start):null,e=x.end?new Date(x.end):null;
-  const sT=x.startText||x.start,eT=x.endText||x.end;
+  const sT=x.startText||x.start,eT=x.endText||x.end,to=e&&!x.noEnd;   /* noEnd: the label says when it is due, because no exact day is published */
   if(e&&now>e) return ["Closed",trf("{label}: closed {when}. Check the district page for the next cycle.",{label:x.label,when:eT})];
-  if(s&&now<s) return ["Upcoming",trf("{label}: opens {start}{end}.",{label:x.label,start:sT,end:e&&eT!==sT?trf(" and closes {end}",{end:eT}):""})];
-  return ["Open now",trf("{label}: open now{end}.",{label:x.label,end:e?trf(", closes {end}",{end:eT}):""})];
+  if(s&&now<s) return ["Upcoming",trf("{label}: opens {start}{end}.",{label:x.label,start:sT,end:to&&eT!==sT?trf(" and closes {end}",{end:eT}):""})];
+  return ["Open now",trf("{label}: open now{end}.",{label:x.label,end:to?trf(", closes {end}",{end:eT}):""})];
+}
+/* This year's date for a grade the child reaches next year: when it is, not that it is open. */
+const AHEAD_NOTE="These dates are for this school year. Look for new ones when your child reaches that grade.";
+function aheadText(x){
+  const s=x.start&&(x.startText||x.start),e=x.end&&!x.noEnd&&(x.endText||x.end),l=x.label;
+  return s&&e&&s!==e?trf("{label}: this year, {start} to {end}.",{label:l,start:s,end:e}):e&&!s?trf("{label}: this year, until {end}.",{label:l,end:e}):s?trf("{label}: this year, {start}.",{label:l,start:s}):onePeriod(l+".");
+}
+/* Dates about moving up a grade or a subject, or starting school early: a family looking for GT may take one for the GT deadline. */
+const ACCEL_DATE=/accelerat|entrance/i,EARLY_DATE=/entrance/i,NOMINATE_DATE=/nominat|referral/i;
+const dateLabelEn=(d,x)=>((enOf(d).dates||[])[d.dates.indexOf(x)]||x).label;
+/* The dates a family can act on now or soon, nearest first. A child identified elsewhere also gets the ones for identified children. */
+function liveDates(d,st,now){
+  const t0=v=>new Date(v).getTime();
+  const l=d.dates.filter(x=>{const f=dateFor(d,x,st);return f.to==="mine"||f.idOnly&&!f.ahead&&movedOf(st);}).map(x=>({x,e:dateEntry(x,now),en:dateLabelEn(d,x)})).filter(o=>o.e[0]!=="Closed");
+  return l.sort((a,b)=>(b.e[0]==="Open now")-(a.e[0]==="Open now")||(a.e[0]==="Open now"?(a.x.end?t0(a.x.end):1e15)-(b.x.end?t0(b.x.end):1e15):t0(a.x.start)-t0(b.x.start)));
+}
+/* The date within 45 days that belongs in the steps: a nomination, an application, or a test. */
+const TEST_DATE=en=>SEEK_DATE.test(en)&&!NOMINATE_DATE.test(en);   /* a test the school gives, not something to apply for */
+const outDate=(d,st,now)=>liveDates(d,st,now).find(o=>!ACCEL_DATE.test(o.en)&&!SEEK_DATE.test(o.en))||null;   /* a date an outside family may still be able to use */
+function dateStep(d,st,now){
+  const by=o=>new Date(o.e[0]==="Open now"?o.x.end||8.64e15:o.x.start);
+  return liveDates(d,st,now).filter(o=>!ACCEL_DATE.test(o.en)&&!(st.out&&SEEK_DATE.test(o.en))&&daysBetween(startOfDay(now),startOfDay(by(o)))<=45).sort((a,b)=>by(a)-by(b))[0]||null;
 }
 /* The grades a date is for, read from its English label. An empty set means the label names none, so the date is for everyone. */
 function dateGrades(label){
@@ -723,6 +754,8 @@ function daysBetween(a,b){return Math.round((b-a)/86400000);}
 function startOfDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function leftText(dt,now){
   const n=daysBetween(startOfDay(now),startOfDay(dt));
+  if(n===1) return tr("That is tomorrow.");
+  if(n===-1) return tr("That was yesterday. Ask right away whether the district will still accept an appeal.");
   if(n>0) return trf("{n} days left.",{n});
   if(n===0) return tr("That is today.");
   return trf("That was {n} days ago. Ask right away whether the district will still accept an appeal.",{n:-n});
@@ -747,6 +780,7 @@ function appealDeadline(a,dateStr,now,noForm){   /* noForm: the date question is
         return {date:dt,open:true,text:trf("{n} {unit} from {from}. Counting only weekdays, that is {date}. Holidays and other days off do not count, so the real deadline may be later. Confirm the date with the school system. {left}",{date:fmtDate(dt),n:a.days,unit:tr(a.unit),from:a.from||tr("the decision"),left:leftText(dt,now)})};
       }
       dt.setDate(dt.getDate()+a.days);
+      if(a.meet) return {date:dt,open:true,text:trf("{n} {unit} from {from}. If the date you entered is the day of that meeting, that is {date}. {left}",{date:fmtDate(dt),n:a.days,unit:tr(a.unit||"days"),from:a.from,left:leftText(dt,now)})};
       return {date:dt,text:trf("{date} ({n} {unit} from {from}). {left}",{date:fmtDate(dt),n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision"),left:leftText(dt,now)})};
     }
     return {date:null,text:trf(noForm?"{n} {unit} from {from}.":"{n} {unit} from {from}. Enter the date in the form to see the deadline.",{n:a.days,unit:tr(a.unit||"days"),from:a.from||tr("the decision")})};
@@ -845,19 +879,19 @@ function state(){
 function stepText(k){if(!own(STEPS,k))return "";return tr(STEPS[k][studentMode()?"s":"p"]);}
 function qList(k){const g=own(Q,k)?Q[k]:{p:[],s:[]};return (studentMode()?g.s:g.p).map(tr);}
 function build(st){
-  const d=forGrade(D[st.d],st.gn);
+  const d=forGrade(D[st.d],st.gn,movedOf(st));
   /* a child who is not enrolled has no services or screening record here yet, so those questions and steps are left out */
-  const scr=enOf(d).scr,young=!!(scr&&scr.g&&scr.g.length&&st.gn<=Math.min(...scr.g)),base=qList("base"),lateQ=late(d,st),qs=[];   /* young: the school system may not have screened this grade yet */
+  const scr=enOf(d).scr,young=!!(scr&&scr.g&&scr.g.length&&st.gn<=Math.min(...scr.g)),base=qList("base"),noWay=late(d,st)&&!enOf(d).fit.route.has(st.gn),lateQ=noWay||st.gn===12,qs=[];   /* young: the school system may not have screened this grade yet */
   if(st.out&&appealing(st)&&!st.was) ;   /* a decision was made: its questions are added below */
   else if(st.out) qs.push(...(keptOf(st)?qList("outwas").concat(qList("back")):st.was?qList("outwas").concat(qList("transfer").slice(1)):qList("nonpublic").concat(lateQ?qList("late"):qList(st.s==="unsure"?"unsure":"notid").slice(1))));
   else if(st.s==="yes") qs.push(...base.slice(0,-1));
   else if(st.was) qs.push(...qList("transfer"),base[1]);
   else if(appealing(st)) qs.push(...qList("now"));
-  else qs.push(...(lateQ?qList(st.s==="unsure"?"unsure":"notid").slice(0,1).concat(qList("late")):qList(st.s==="unsure"?"unsure":young?"young":"notid")),...qList("now"));
+  else qs.push(...(lateQ?qList(st.s==="unsure"?"unsure":"notid").slice(0,1).concat(qList("late")):qList(young?"young":st.s==="unsure"?"unsure":"notid")),...qList("now"));
   if(appealing(st)) qs.unshift(...(appealOf(d,st.gn)?[]:qList("missed")),...qList("scores"),...qList("answer"));   /* an appeal has a deadline, so its question comes first */
   /* A strength or a subject the page already lists a service for: one question about getting in, not whether it exists. */
   const listed=listedFor(st,d);
-  st.c.forEach(k=>{ if(!own(Q,k)||k==="transfer"||k==="nonpublic"||listed.areas.has(k)||k==="math"&&st.c.includes("subject")||k==="missed"&&appealing(st)) return;
+  st.c.forEach(k=>{ if(!own(Q,k)||k==="transfer"||k==="nonpublic"||listed.areas.has(k)||k==="bored"&&st.k==="home"||k==="math"&&st.c.includes("subject")||k==="missed"&&appealing(st)) return;
     qs.push(...(k==="twoe"&&d.twoe&&d.twoe.contact?qList(k).slice(0,1):qList(k))); });   /* the page names who coordinates it */
   if(listed.names.length) qs.push(trf("How do students qualify for {list}?",{list:listed.names.join(LIST_SEMI[APP.lang]||"; ")}));
   if(isCharter(st)) qs.push(...qList("charter"));
@@ -869,17 +903,21 @@ function build(st){
   const ap=appealing(st),gap=!appealOf(d,st.gn);
   if(ap) steps.push(stepText(gap?"appealgap":"appealnow"));
   if(st.out&&(!ap||st.was)) steps.push(stepText(st.was?"outwas":"nonpublic"));
-  if(!st.out&&!st.was&&st.s!=="yes"&&!ap) steps.push(stepText(st.s==="unsure"?"unsure":young?"young":"notid"));
+  if(!st.out&&!st.was&&st.s!=="yes"&&!ap) steps.push(stepText(young?"young":st.s==="unsure"?"unsure":"notid"));
   if(st.was) steps.push(stepText(keptOf(st)?"ownrecords":"transfer"));
   if(st.c.includes("missed")&&!ap) steps.push(stepText("missed"));
   steps.push(stepText("examples"));
   steps.push(stepText("language"));
   if(st.c.includes("twoe")) steps.push(stepText("twoe"));
   if(!st.out) steps.push(stepText("meeting"));
-  if(!ap||!gap) steps.push(stepText("letter"));
-  if(!st.c.includes("twoe")&&mayNeedPlan(st)) steps.push(stepText("evaluate"));
+  const ev=letterFor(st)==="evaluation";
+  if(!ev&&(!ap||!gap)) steps.push(stepText("letter"));   /* the letter shown for a family that may need a plan has a step of its own */
+  if(!st.c.includes("twoe")&&mayNeedPlan(st)) steps.push(stepText(ev?"evaluate":"evaluatealso"));
   if(!st.out) steps.push(stepText("final"));
   if(!ap&&st.s!=="yes") steps.push(stepText(gap?"appealgap":"appeal"));
+  const soon=ap?null:dateStep(d,st,new Date());
+  const nom=soon&&!st.was&&soon.e[0]==="Open now"&&NOMINATE_DATE.test(soon.en);
+  if(soon) steps.splice(nom?0:1,0,trf(st.out?"Don't miss this date. {date} Ask the GT coordinator whether it applies to your child.":nom?'Don\'t miss this date. {date} To nominate your child, send the school the letter "{letter}" below.':TEST_DATE(soon.en)?"Don't miss this date. {date} Ask the school whether your child will be tested, and when you will get the results.":"Don't miss this date. {date} Ask the school how to take part.",{date:soon.e[1],letter:tr("Ask for GT screening or referral")}));
   return {d,qs:[...new Set(qs)],steps};
 }
 function sourceLine(d){
@@ -1093,18 +1131,19 @@ function schoolInfo(d,st){   /* the Your school group: name and facts, then who 
   if(d.schools&&d.schools.length) return "<p>"+esc(trf("We do not have school level details for \"{s}\". Ask the school office for its GT contact.",{s:st.school}))+"</p>"+links([rc])+fine(listNote);
   return "<p>"+esc(tr("This school system's public pages do not list school level GT contacts. Ask the school office for its GT contact."))+"</p>";
 }
-const APPEAL_OUT="These steps are for students in the school system's own schools. Ask the GT coordinator where to send an appeal for a child who does not attend them.";
+const APPEAL_OUT="This school system's appeal steps are for its own students. Ask the GT coordinator where to send an appeal for a child who does not attend its schools.";
 const NO_APPEAL="Maryland requires a written appeals process. We did not find one on the pages we reviewed for this school system. Ask the school or the GT coordinator for it in writing.";
 const appealing=st=>!!st.appealDate;   /* the family entered the date of a decision */
 function renderExtra(d,st,now,ex){
   const uc=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t,block=(folded,title)=>{const s=el(folded?"details":"section","block");s.append(folded?el("summary","",esc(tr(title))):el("h3","",esc(tr(title))));return s;};
-  const steps=(a,dl)=>kv([["Send it to",uc(a.to?(a.to+(a.how?", "+a.how:"")):(a.how||""))],["Deadline",dl.text],["Include",uc(a.include||"")],["What happens next",uc(a.next||"")]]);
+  const steps=(a,dl)=>kv([[a.meet?"Start with":"Send it to",(t=>st.out&&t?trf("For its own students: {to}",{to:t}):uc(t))(a.meet||(a.to?(a.to+(a.how?", "+a.how:"")):(a.how||"")))],["Deadline",dl.text],["Include",uc(a.include||"")],["What happens next",uc(a.next||"")]]);
   const a=appealOf(d,st.gn),acc=(enOf(d).appeal||{}).only==="acceleration",more=appealExtra(d,st.gn);
   if(a){   /* folded until the family enters the date of a decision */
     const sec=block(!appealing(st),"Appealing a decision");
+    if(st.out) sec.append(el("p","note",esc(tr(APPEAL_OUT))));
     sec.append(el("div","",steps(a,appealDeadline(a,st.appealDate,now,st.s==="yes"))));
     if(more.length) sec.append(screenBullets(more));
-    if(st.out) sec.append(el("p","note",esc(tr(APPEAL_OUT))));
+    if(safeUrl(a.url)) sec.append(el("p","",extLink(safeUrl(a.url),esc(tr("Read this on the district website")))));
     ex.append(sec);
   }else if(appealing(st)){   /* no steps published: a family that wants to appeal is told so here, and what to do about it */
     const sec=block(false,"Appealing a decision");sec.append(el("p","",esc([appealGapText(d),...more].join(d.sep||" "))));ex.append(sec);
@@ -1116,7 +1155,7 @@ function ymdLocal(v){const p=String(v).split("-").map(Number);return new Date(p[
 function msdeLink(d){return extLink(safeUrl(d.msde.page),esc(trf("{d} school system page on the MSDE website",{d:d.short})));}
 function msdeYearHTML(d){
   const m=d.msde;
-  return "<p>"+esc(trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(m.first)),last:fmtDate(ymdLocal(m.last))}))+"</p><p>"+
+  return "<p>"+esc(trf("First day of school: {first}. Last day of school: {last}.",{first:fmtDate(ymdLocal(m.first)),last:fmtDate(ymdLocal(m.last))}))+(m.cal?" "+extLink(safeUrl(m.cal),esc(tr("The last day comes from the school system's own calendar, which calls it tentative."))):"")+"</p><p>"+
     esc(tr("School calendars can change. Check your school system's calendar for closings and breaks."))+" "+msdeLink(d)+"</p>";
 }
 const MSDE_2E="https://msde.maryland.gov/media/20702",MSDE_GT_FAQ="https://msde.maryland.gov/media/20691",MSDE_SPED_GUIDE="https://msde.maryland.gov/media/22800",
@@ -1190,12 +1229,12 @@ function buildOffer(d,st,now){
   else if(d.fullTimeStatus==="yes"&&(!enOf(d).fit.ft||enOf(d).fit.ft.has(st.gn))) svc.append(svcRow("info",tr("Center, magnet, or selective"),"<p>"+esc(tr("This school system lists a GT center or magnet program. Tick \"I want to learn about GT center, magnet, and selective programs\" for details."))+"</p>"));
   const counts=document.createElement("div"),tf=transferFor(d,st.gn);   /* counts: does an identification made before still hold? */
   if(st.out&&st.s==="yes") counts.append(svcRow("ask",tr("Ask about"),"<p>"+esc(tr(KEPT_ASK))+"</p>"));
-  if(st.c.includes("transfer")) (st.out?counts:ident).prepend(svcRow(tf?"info":"ask",tr("Transfer"),"<p>"+esc(tf||tr("This school system's public pages do not say whether identification from another district or state carries over. Ask what records to bring."))+"</p>"));
+  if(st.c.includes("transfer")) counts.prepend(svcRow(tf?"info":"ask",tr("Transfer"),"<p>"+esc(tf||tr("This school system's public pages do not say whether identification from another district or state carries over. Ask what records to bring."))+"</p>"));
   /* the child's own grade first, each with its state; dates for the next grade follow as one short list, and so do dates for this grade that only an identified child can use */
   const sorted=d.dates.map(x=>({x,f:dateFor(d,x,st)})),mine=sorted.filter(o=>o.f.to==="mine").map(o=>o.x),others=sorted.filter(o=>o.f.to==="other");
   mine.map(x=>dateEntry(x,now)).sort((a,b)=>(a[0]==="Closed")-(b[0]==="Closed")).forEach(([status,msg])=>dts.append(svcRow(status==="Closed"?"info":"now",tr(status),"<p>"+esc(msg)+"</p>")));
   [[others.filter(o=>!o.f.ahead),"If identified"],[others.filter(o=>o.f.ahead),"Future grades"]].forEach(([os,label])=>{if(!os.length)return;const r=svcRow("info",tr(label),'<div class="slot"></div>'),ul=document.createElement("ul");ul.className="sl";
-    os.forEach(({x,f})=>{const li=document.createElement("li");li.textContent=(f.idOnly&&f.ahead?tr("If identified")+": ":"")+dateEntry(x,now)[1];ul.append(li);});r.querySelector(".slot").replaceWith(ul);dts.append(r);});
+    os.forEach(({x,f})=>{const li=document.createElement("li");li.textContent=(f.idOnly&&f.ahead?tr("If identified")+": ":"")+(f.ahead?aheadText(x):dateEntry(x,now)[1]);ul.append(li);});if(label==="Future grades") r.querySelector(".slot").before(el("p","",esc(tr(AHEAD_NOTE))));r.querySelector(".slot").replaceWith(ul);dts.append(r);});
   if(d.msde) dts.append(svcRow("now",tr("School year"),msdeYearHTML(d)));
   if(st.c.includes("transition")){
     const nb=nextBand(st.gn), nxt=offersFor(d,nb,st.gn,here,true), seen=new Set(itemsEn.map(x=>x[1])),same=new Set(items.map(x=>x[1]+"|"+x[2]));
@@ -1208,12 +1247,14 @@ function buildOffer(d,st,now){
   if(st.out){
     const o=outsideNote(d,st),row=(t,cls)=>svcRow(cls,tr("Not enrolled"),"<p>"+t+"</p>");
     if(!keptOf(st)&&!appealing(st)) ident.prepend(row(linkifyContact("",o.text)+(o.url?"</p><p>"+extLink(o.url,esc(tr("Read this on the district website"))):""),o.found?"info":"ask"));
-    svc.prepend(row(esc(tr(OUT_SVC)),"ask"));
+    svc.prepend(row(esc(tr(OUT_SVC))+"</p><p>"+esc(tr(OUT_WHO)),"ask"));
     dts.prepend(row(esc(tr(OUT_DATES)),"ask"));
   }
   const grp=(title,box)=>{ if(!box.childNodes.length) return; const g=el("section","grp"); g.append(el("h3","grp-h",esc(tr(title)))); g.append(...box.childNodes); off.append(g); };
-  if(st.out){ grp("Your child's identification",counts); if(!keptOf(st)) grp("Getting identified",ident); grp("Services at this grade",svc); if(keptOf(st)) grp("Good to know",ident); grp("After identification",after); grp("Dates to know",dts); grp("Looking ahead",ahead); }   /* not enrolled: how to be screened comes first */
+  if(sp.relList.length||here) ident.append(el("p","note",esc(tr("Test names and other terms are explained under \"Words used on this page\", near the bottom."))));
+  if(st.out){ grp("Your child's identification",counts); if(!keptOf(st)) grp(st.was?"If your child has to be screened again":"Getting identified",ident); grp("Services at this grade",svc); if(keptOf(st)) grp("Good to know",ident); grp("After identification",after); grp("Dates to know",dts); grp("Looking ahead",ahead); }   /* not enrolled: how to be screened comes first */
   else if(st.s==="yes"){ grp("Services at this grade",svc); grp("Your school",schBox); grp("Dates to know",dts); grp("Good to know",ident); grp("Looking ahead",ahead); }
+  else if(st.was){ grp("Your child's identification",counts); grp("Services at this grade",svc); grp("If your child has to be screened again",ident); grp("After identification",after); grp("Your school",schBox); grp("Dates to know",dts); grp("Looking ahead",ahead); }
   else if(st.g==="912"){ grp("Services at this grade",svc); grp("Getting identified",ident); grp("After identification",after); grp("Your school",schBox); grp("Dates to know",dts); }   /* a high school family is choosing courses, so those come first */
   else { grp("Getting identified",ident); grp("Services while you wait",svc); grp("After identification",after); grp("Your school",schBox); grp("Dates to know",dts); grp("Looking ahead",ahead); }
   return off;
@@ -1236,11 +1277,13 @@ function buildContacts(d,st){
   groups.forEach(g=>{if(APIB.test(g.e))return;(JSON.stringify([g.v,g.x])||"").replace(EMAIL_ANY,m=>{seenEm[m.toLowerCase()]=1;});});
   groups.forEach(g=>{if(APIB.test(g.e)&&Array.isArray(g.v)){g.v=g.v.filter(x=>!(x&&typeof x==="object"&&x.email&&seenEm[String(x.email).toLowerCase()]));}});
   groups.forEach(g=>{const html=contactHTML(g.k,g.v,g.e);if(!html)return;const extra=g.x.map(([k2,v2,e2])=>contactHTML(k2,v2,e2)).filter(Boolean).map(h=>'<div class="cx">'+h+'</div>').join("");const w=el("div");w.append(el("div","k",esc(g.k)));w.append(el("div","v",html+extra));c.append(w);});
+  if(st.out&&(st.c.includes("twoe")||st.c.includes("ld"))){const w=el("div");w.append(el("div","k",esc(tr("Special education"))));w.append(el("div","v",extLink(MSDE_SPED_DIRECTORS,esc(tr("Special education director for each school system")))));c.append(w);}
   if(d.msde&&d.msde.supt){const lab=tr("Superintendent"),w=el("div");w.append(el("div","k",esc(lab)));
     w.append(el("div","v",contactHTML(lab,d.msde.supt)+(d.msde.addr&&!officeAt(d,st,d.msde.addr)?'<div class="cx">'+addressHTML(d.msde.addr)+"</div>":"")));c.append(w);}
   return c;
 }
-const SCHOOL_APPEAL=/principal|child's teacher|^the TAG coordinator|^your school's|^the school\b/i;   /* appeals that go to someone at the school, not to the district office */
+const SPED_OFFICE="Special Education Director or Child Find Office";
+const SCHOOL_APPEAL=/^the principal|child's teacher|^the TAG coordinator|^your school's|^the school\b/i;   /* appeals that go to someone at the school, not to the district office */
 function coordHTML(d){   /* the school system's first contact: its GT coordinator */
   const c0=d.contact[0]; if(!c0) return "";
   const role=c0[0],v0=Array.isArray(c0[1])?c0[1][0]:c0[1];
@@ -1250,25 +1293,33 @@ function coordHTML(d){   /* the school system's first contact: its GT coordinato
 }
 function buildSummaries(d,st,now,steps){
   const sumC=document.createElement("div"),sumD=document.createElement("div"),sumS=document.createElement("div");
-  const hit0=schoolHit(d,st),o0=schoolContact(d,hit0),ap0=appealing(st)?appealOf(d,st.gn):null,apE=ap0?enOf(d).appeal.to||"":"",
+  const hit0=schoolHit(d,st),o0=schoolContact(d,hit0),ap0=appealing(st)?appealOf(d,st.gn):null,apE=ap0?enOf(d).appeal.first||enOf(d).appeal.to||"":"",
     atSchool=!st.out&&(ap0?SCHOOL_APPEAL.test(apE):!(o0&&o0.people.length));   /* the first person to talk to works at the school, and we have no name to give, or the appeal goes there */
   if(atSchool){
-    const role=ap0?null:contactRows(d,st).find(x=>x[2]==="At your school"),pr=ap0?principalOf(st,d):null,who=ap0?ap0.to.charAt(0).toUpperCase()+ap0.to.slice(1):tr("Your child's teacher or the school's GT contact");
+    const role=ap0?null:contactRows(d,st).find(x=>x[2]==="At your school"),pr=ap0?principalOf(st,d):null,who=ap0?(t=>t.charAt(0).toUpperCase()+t.slice(1))(ap0.first||ap0.to):tr("Your child's teacher or the school's GT contact");
     setHTML(sumC,personHTML({name:pr?pr.full:who,phone:o0&&o0.office},[pr?who:"",role&&typeof role[1]==="string"?role[1]:"",hit0?hit0.name:""])+'<p class="then">'+esc(tr("If the school can't help:"))+"</p>"+coordHTML(d));
   }
   else if(o0&&o0.people.length&&!ap0) setHTML(sumC,contactParts({...o0,people:[firstPerson(o0,st.gn)]},hit0.name));   /* the source and the staff list link stay in the Your school group below */
   else setHTML(sumC,coordHTML(d));
-  const dd=d.dates.filter(x=>dateFits(d,x,st)).map(x=>({x,e:dateEntry(x,now)})), t0=o=>new Date(o).getTime();
-  const nextD=dd.filter(o=>o.e[0]==="Open now").sort((a,b)=>(a.x.end?t0(a.x.end):1e15)-(b.x.end?t0(b.x.end):1e15))[0]||dd.filter(o=>o.e[0]==="Upcoming").sort((a,b)=>t0(a.x.start)-t0(b.x.start))[0];
-  if(nextD) setHTML(sumD,"<b>"+esc(tr(nextD.e[0]))+"</b><p>"+esc(nextD.e[1])+"</p>");
+  const dd=d.dates.filter(x=>dateFits(d,x,st)),live=liveDates(d,st,now),nextD=live.find(o=>!ACCEL_DATE.test(o.en))||live[0],here=hereOf(st),
+    sF=enOf(d).fit.scr,when=!here&&!movedOf(st)&&!late(d,st)&&sF.includes(st.gn);   /* when: this grade is screened, and no date was found */
+  const gone=!here&&dd.some(x=>dateEntry(x,now)[0]==="Closed"&&SEEK_DATE.test(dateLabelEn(d,x)))?"The GT dates for this grade have passed for this school year. Ask the school whether your child can still be considered now, and when.":"";
+  const noDate=gone?tr(gone):when?trf('This school system screens children in this grade, but it lists no exact dates. Ask the school when, and see "{h}" below.',{h:tr(st.was?"If your child has to be screened again":"Getting identified")}):"";
+  const entry=o=>"<b>"+esc(tr(o.e[0]))+"</b><p>"+esc(o.e[1])+"</p>";
+  if(nextD&&ACCEL_DATE.test(nextD.en)) setHTML(sumD,(here?"":"<p>"+esc(noDate||tr("No regular GT screening is listed for this grade. Ask the school how your child can be considered now."))+"</p>")+entry(nextD)+"<p>"+
+    esc(tr(EARLY_DATE.test(nextD.en)?"This date is for starting school early. It is not a GT screening date.":/^(Written requests for )?grade accel/i.test(nextD.en)?"This date is for moving up a whole grade early. It is not a GT screening date.":"This date is for moving up a grade or a subject early. It is not a GT screening date."))+"</p>");
+  else if(nextD) setHTML(sumD,entry(nextD));
+  else if(noDate) setHTML(sumD,"<p>"+esc(noDate)+"</p>");
   else setHTML(sumD,"<p>"+esc(tr(dd.length?"Nothing is open right now. Check the district page for the next cycle.":hereOf(st)&&st.gn<12?"No dates are listed for students who are already identified. Ask the school when classes and services for next year are decided.":!hereOf(st)&&d.dates.some(x=>{const f=dateFor(d,x,st);return f.to==="other"&&!f.ahead;})?"The dates listed for this grade are for children who are already identified. See Dates to know.":d.dates.length||late(d,st)||hereOf(st)?"No dates are listed for this grade. Ask the school for its deadlines.":"No dates are published. Ask the school when the next screening window is."))+"</p>");
-  if(keptOf(st)) setHTML(sumD,"<p>"+esc(tr(KEPT_DATES))+"</p>");
-  else if(st.out) setHTML(sumD,"<p>"+linkifyContact("",outsideNote(d,st).text)+"</p>");   /* the dates listed are for enrolled students */
+  if(st.out){   /* the dates listed are for enrolled students. One to apply by may still be open to this child */
+    const o=outDate(d,st,now),on=outsideNote(d,st);
+    setHTML(sumD,"<p>"+(st.was&&!on.found?esc(tr(o?"This school system's dates are for its own students.":d.dates.some(x=>dateFor(d,x,st).to!=="no")?KEPT_DATES:OUT_NODATE)):linkifyContact("",on.text))+"</p>"+(o?entry(o)+"<p>"+esc(tr(OUT_DATE1))+"</p>":""));
+  }
   setHTML(sumS,"<p>"+esc(steps[0]||"")+"</p>");
   if(appealing(st)){   /* a family with a decision in hand needs the deadline and where to send the appeal */
     const a=appealOf(d,st.gn),t=tr("Appealing a decision");
     if(a){const dl=appealDeadline(a,st.appealDate,now),to=[a.to,a.how].filter(Boolean).join(", ");
-      setHTML(sumD,"<b>"+esc(t)+"</b><p>"+esc(dl.text)+"</p>");setHTML(sumS,"<p>"+esc(t)+"</p><p>"+esc(st.out?tr(APPEAL_OUT):tr("Send it to")+": "+to)+"</p>");}
+      setHTML(sumD,"<b>"+esc(t)+"</b><p>"+esc(dl.text)+"</p>");setHTML(sumS,"<p>"+esc(t)+"</p><p>"+esc(st.out?tr(APPEAL_OUT):tr(a.meet?"Start with":"Send it to")+": "+(a.meet||to))+"</p>");}
     else{setHTML(sumS,"<p>"+esc(appealGapText(d))+"</p>");setHTML(sumD,"<b>"+esc(t)+"</b><p>"+esc(tr("No deadline is published. Ask for it in writing."))+"</p>");}
   }
   return {sumC,sumD,sumS};
@@ -1333,7 +1384,7 @@ function render(){
   const {sumC,sumD,sumS}=buildSummaries(d,st,now,steps);
   /* commit: the only place render() changes the page */
   $("r-eyebrow").textContent=eyebrow; setHTML($("r-title"),titleHtml); $("o-title").textContent=oTitle;
-  $("level").className="level "+lv[0]; $("level").textContent=lvText;
+  $("level").className="level "+lv[0]; $("level").textContent=lvText; $("level").hidden=d.level==="detailed";   /* it rates the school system, not this child's grade, so it shows only with the note that explains it */
   const ln=$("level-note"); if(lnText!==null){ln.textContent=lnText;ln.hidden=false;}else{ln.hidden=true;}
   setHTML($("d-src"),srcHtml);
   $("offer").replaceChildren(...off.childNodes); $("extra").replaceChildren(...ex.childNodes);
@@ -1531,21 +1582,34 @@ function seeingLines(st){
   return [...(see.length?["[Child's name] "+andList(see)+"."]:[]),...(str.length?["Strengths: "+str.join("; ")+"."]:[])];
 }
 /* Questions a letter adds for what the family marked. */
-function markedQuestions(st,keys){
+function markedQuestions(st,keys,d){
   const T={transition:"[Child's name] moves up to a new school level next year. What screening or placement decisions come with that, and by what date?",
-    fulltime:"Is there a GT center, magnet, or other selective program at this grade, and how and when do families apply?",
+    fulltime:d&&d.fullTimeStatus!=="no"&&centerHTML(d,st.gn)?"How do families apply to the GT center, magnet, or selective programs at this grade, and by when?":"What is the most intensive GT service at this grade, and how are students chosen for it?",
     planTest:"[Child's name] has "+PLAN_BLANK+". Which of its accommodations will be used in testing?",
     planFit:"[Child's name] also has "+PLAN_BLANK+". How will that plan and GT services work together?",
     planKeep:"[Child's name] has "+PLAN_BLANK+". How will its supports continue?",
     el:"[Child's name] is an English learner. How will that be taken into account?"};
   return keys.filter(k=>st.c.includes(/^plan/.test(k)?"twoe":k)).map(k=>T[k]);
 }
+/* What the first step says to ask: whether the child was ever identified, or the results on file. A child whose grade has not been screened yet has none. */
+function onFile(d,st){
+  const s=enOf(d).scr;if(st.out||st.was||st.s==="yes"||s&&s.g&&s.g.length&&st.gn<=Math.min(...s.g)) return [];
+  return [st.s==="unsure"?"Has [child's name] ever been screened or identified as gifted and talented? Please send me any results in writing.":"Which GT screening results do you have for [child's name], and can I see them in writing?"];
+}
+/* A date for a nomination that is open now, for a letter that is mostly about something else. */
+function nominateNow(d,st,now){const o=st.out||hereOf(st)?null:liveDates(d,st,now).find(o=>o.e[0]==="Open now"&&NOMINATE_DATE.test(o.en));return o?["Your public dates say: "+o.e[1]+NOMINATE_ASK]:[];}
+const NOMINATE_ASK=" Please accept this letter as my nomination of [child's name], and tell me if you need anything else.";
+function outAsk(d,st,now){const o=st.out?dateStep(d,st,now):null;return o?["Your public dates say: "+o.e[1]+" Does this date apply to [child's name]?"]:[];}
+/* Who at the school handles GT, where the school system names the job and not the person. */
+const SCHOOL_ROLE={baltcity:"GAL lead",cecil:"GT coach",charles:"Learning Resource Teacher",dorchester:"GT liaison",princegeorges:"TAG coordinator"};
+/* The school system's own words in a letter: the first sentences that fit in a few lines, and what the family wants to know about them. */
+function quoteAsk(t,ask){const o=[];let n=0;for(const x of splitSentences(t)){if(o.length&&(n+x.length>300||o.length>=2)) break;o.push(x);n+=x.length;}return o.length&&o[0]?["","Your public materials say: "+o.join(" ")+" "+ask]:[];}
 const numbered=a=>a.map((x,i)=>(i+1)+". "+x);
 /* What the school system says about screening at this grade, for the letter that asks for it: not its appeal steps, and not that it has none. */
 function letterScreening(d,st){
   const en=enOf(d),e=en.screeningS||[];
-  return quoted(d,e.filter((x,i)=>{const r=en.fit.screening[i];return x&&!/appeal|policy index|accelerat|reconsider/i.test(x)&&!r.id&&!r.priv&&"whar".includes(r.kind)&&(!r.g||r.g.has(st.gn));})
-    .map(x=>({x,k:SCREEN_ORDER.indexOf(en.fit.screening[e.indexOf(x)].kind)})).sort((a,b)=>a.k-b.k).map(o=>o.x).join(" "));
+  return quoted(d,e.filter((x,i)=>{const r=en.fit.screening[i];return x&&!/appeal|policy index|accelerat|reconsider/i.test(x)&&!r.id&&!r.priv&&"wa".includes(r.kind)&&(!r.g||r.g.has(st.gn));})
+    .map(x=>({x,k:SCREEN_ORDER.indexOf(en.fit.screening[e.indexOf(x)].kind)})).sort((a,b)=>b.k-a.k).map(o=>o.x).join(" "));
 }
 /* A letter quotes the school system, not us: "quote" in FIT holds what a sentence becomes there when our own remark is part of it. */
 function quoted(d,t){const q=enOf(d).fit.quote;return splitSentences(t).map(x=>own(q,x)?q[x]:x).filter(Boolean).join(" ");}
@@ -1555,33 +1619,35 @@ function letterDraft(type,st,d){
   const own1=st.priv>=0?PRIVATE.schools[st.priv][0]:st.privName||"[School name]";   /* only used for a private school child */
   const school=st.k==="private"?own1:st.school||"[School name]";
   const gl=gradeLabel(st.gr,"en"),home=st.k==="home";
-  const now1=home?"homeschooled in "+gl:"in "+gl+(st.k==="private"?" at "+own1:"");
+  const now1=home?"homeschooled in "+gl:"in "+gl+(st.k==="private"?" at "+own1+", a private school":"");
+  const now2=st.out?now1:"in "+gl+" at "+school;
   const who=coordName(d)||"[GT coordinator]";
   const sName=schoolContactName(schoolHit(d,st));
   const evalu=type==="evaluation",prin=type==="appeal"||evalu?principalOf(st,d):null,has=k=>st.c.includes(k);
   const ap=appealOf(d,st.gn),apE=d.appeal||{};
+  const atSch=!st.out&&(type==="appeal"?!!ap&&SCHOOL_APPEAL.test(ap.to||""):true);   /* the letter goes to someone at the child's school, as Contact first says, and not to the school system's office */
   const offc=type==="appeal"&&!st.out&&ap&&!prin?appealGreeting(ap.to):"[name]";   /* the office an appeal goes to, when it names one */
   const appealTo=prin?prin.full:offc!=="[name]"?offc:"";
-  const evalTo=st.out?"Special Education Director or Child Find Office":"Principal";   /* MSDE's guide for parents: the principal or teacher at a public school, otherwise this director or office */
-  const toName=evalu?(prin?prin.full:evalTo):type==="appeal"?appealTo.charAt(0).toUpperCase()+appealTo.slice(1)||coordName(d)||"[GT coordinator]":sName||(st.school?"":coordName(d))||"[Principal or GT contact name]";
-  const salut=sName||(st.school?"":coordName(d))||"[name]";
+  const evalTo=st.out?SPED_OFFICE:"Principal";   /* MSDE's guide for parents: the principal or teacher at a public school, otherwise this director or office */
+  const toName=evalu?(prin?prin.full:evalTo):type==="appeal"?(!prin&&atSch&&/^(teacher or principal|\[name\])$/i.test(offc)?(/^t/i.test(offc)?"[Teacher or principal's name]":"[Principal's name]"):appealTo.charAt(0).toUpperCase()+appealTo.slice(1)||coordName(d)||"[GT coordinator]"):sName||(st.out?coordName(d):"")||(own(SCHOOL_ROLE,st.d)&&contactRows(d,st).some(x=>x[2]==="At your school")?"["+SCHOOL_ROLE[st.d]+"'s name]":"[Principal or GT contact name]");
+  const salut=sName||(st.out?coordName(d):"")||"[name]";
   const today=now.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-  const head=[(APP.aud==="student"?"[A parent or guardian should send this letter.]\n\n":"")+today,"",toName,...(st.out?[]:[school]),d.name,""];
+  const head=[(APP.aud==="student"?"[A parent or guardian should send this letter.]\n\n":"")+today,"",toName,...(atSch?[school]:[]),d.name,""];
   const close=["","You can reach me at [phone number or email].","","Thank you,","[Your name]"];
   let body=[];
   const contactLine="I would also like to know who at "+d.short+" I can contact with questions ("+who+" is listed as the district GT coordinator).",toCoord=toName===who;
   if(type==="services"){
     const its=offersFor(d,st.g,st.gn,true),lst=its.generic?[]:its.items.filter(x=>x[0]==="yes").map(x=>x[1]);
-    const fit=!has("mismatch")?"Which other services could fit, and how are students placed in them?":(st.out?"The current school work does":"The current services do")+" not match my child's needs. Which other services could fit, and how are students placed in them?";
+    const fit=!has("mismatch")?"Which other services could fit, and how are students placed in them?":(st.out?"[Child's name] needs more challenge than the current work gives.":"The current services do not match my child's needs.")+" Which other services could fit, and how are students placed in them?";
     if(keptOf(st)) body=["Subject: GT identification of [child's name], "+gl,"","Dear "+salut+",","",
       "[Child's name], currently "+now1+", was identified as gifted and talented by "+d.name+". I am writing to ask what that identification means while my child is not enrolled in your schools.",...seeingLines(st),"",
       "Please tell me:",...numbered(["Does the identification still count while [child's name] is not enrolled?","Which GT services, if any, are open to a child who is not enrolled in your schools?","If [child's name] enrolls, will the identification still count, or will new screening be needed?","How can I get copies of the identification letter and test results?",
-        ...(has("mismatch")?["The current school work does not match my child's needs. What do you suggest?"]:[]),...markedQuestions(st,["transition","fulltime","planFit","el"])]),
+        ...(has("mismatch")?["[Child's name] needs more challenge than the current work gives. What do you suggest?"]:[]),...outAsk(d,st,now),...markedQuestions(st,["transition","fulltime","planFit","el"],d)]),
       ...(toCoord?[]:["",contactLine])];
     else body=["Subject: GT services for [child's name], "+gl,"","Dear "+salut+",","",
       "[Child's name], currently "+now1+", has been identified as gifted and talented. I am writing to ask about services this year.",...seeingLines(st),"",
       "Please tell me:",...numbered([st.out?"Which GT services, if any, are open to a child who is not enrolled in your schools?":"Which GT services does [child's name] receive now, and how much time each week?",fit,"How and when are services reviewed, and how will I hear about progress?",
-        ...markedQuestions(st,["transition","fulltime","planFit","el"])]),
+        ...markedQuestions(st,["transition","fulltime","planFit","el"],d)]),
       ...(lst.length?["","Your public materials list for this grade: "+lst.join("; ")+"."]:[]),
       ...(toCoord?[]:["",contactLine])];
   }else if(type==="plan"){
@@ -1591,15 +1657,15 @@ function letterDraft(type,st,d){
       "[Child's name], currently "+now1+", has "+PLAN_BLANK+". "+idd+" I am writing to ask how the plan and gifted and talented (GT) services can work together.",
       ...(st.out?[]:["","The Maryland State Department of Education says twice exceptional students, who qualify for GT and also have an IEP or 504 plan, \"are entitled to all G/T programs and services, as well as their mandated accommodations.\""]),"",
       "Please tell me:",...numbered([
-        ...(st.out?["Which GT screening or services, if any, are open to a child who is not enrolled in your schools?","Which of the plan's accommodations would be used in any GT testing?"]
+        ...(st.out?[...(st.was?["Does the identification still count while [child's name] is not enrolled in your schools?"]:[]),"Which GT screening or services, if any, are open to a child who is not enrolled in your schools?","Which of the plan's accommodations would be used in any GT testing?",...outAsk(d,st,now)]
           :st.was?["Does that identification count here, and which records do you need?","Which of the plan's accommodations would be used in any new GT testing?","How will GT services and the plan's supports work together?"]
           :st.s==="yes"?["How do [child's name]'s GT services and the plan's supports work together now?","Can GT services be written into the plan?","Do the plan's accommodations apply in GT classes and in GT testing?"]
-          :[...(st.s==="unsure"?["Has [child's name] been screened or identified for GT, and what were the results?"]:[]),"Which of the plan's accommodations will be used in GT screening and testing?","If [child's name] is identified, how will GT services and the plan's supports work together?"]),
+          :[...onFile(d,st),...nominateNow(d,st,now),"Which of the plan's accommodations will be used in GT screening and testing?","If [child's name] is identified, how will GT services and the plan's supports work together?"]),
         who2,...markedQuestions(st,["el"])]),
       ...(st.out?[]:["","Please share this letter with [child's name]'s IEP or 504 team."])];
   }else if(evalu){
     const again=has("twoe"),idd=st.s==="yes"?"[Child's name] has been identified as gifted and talented.":st.was?"[Child's name] was identified as gifted and talented at [previous school, district, or state].":"";
-    body=["Subject: "+(again?"Request for a new evaluation of [child's name], ":st.out?"Request to evaluate [child's name] for special education, ":"Request to evaluate [child's name] for an IEP or 504 plan, ")+gl,"","Dear "+(prin?"Principal "+prin.last:evalTo)+",","",
+    body=["Subject: "+(again?"Request for a new evaluation of [child's name], ":st.out?"Request to evaluate [child's name] for special education, ":"Request to evaluate [child's name] for an IEP or 504 plan, ")+gl,"","Dear "+(prin?"Principal "+prin.last:st.out?"[name]":evalTo)+",","",
       again?"[Child's name], currently "+now1+", has "+PLAN_BLANK+". I am asking for a new evaluation to find out whether that plan still fits."
         :st.out?"I am asking the school system to evaluate [child's name], currently "+now1+", for special education. I am concerned that a disability may be affecting my child's learning."
         :"I am asking the school to evaluate [child's name], currently "+now1+", for an IEP or a 504 plan. I am concerned that a disability may be affecting my child's learning. If the two evaluations are separate, please treat this letter as my request for both.",
@@ -1610,41 +1676,42 @@ function letterDraft(type,st,d){
   }else if(type==="referral"){
     const seen=seeingLines(st);
     body=["Subject: Request for GT screening or referral for [child's name], "+gl,"","Dear "+salut+",","",
-      "I am writing to ask that [child's name], currently "+now1+", be considered for gifted and talented identification.",
+      "I am writing to ask that [child's name], currently "+now2+", be considered for gifted and talented identification.",
       ...seen,(seen.length?"For example, "+(home?"I":"at home and in class I"):home?"I":"At home and in class I")+" am seeing: [two or three specific examples].","",
-      "Maryland's rules (COMAR 13A.04.07) call for identification using multiple measures and for results to be shared in writing. Please tell me:",
-      ...numbered([st.out?"Which screening or referral steps are open to a child who is not enrolled in your schools, and by what dates?":late(d,st)?"Can a student in this grade still be identified, and which steps and dates apply?":"Which screening or referral steps apply to my child, and by what dates?","Which measures will be used?","When can I expect the results in writing?",
-        ...markedQuestions(st,["planTest","el","transition","fulltime"])]),
-      ...(st.out&&outsideNote(d,st).found?["","Your public materials say: "+quoted(d,outsideNote(d,st).text)]:[]),
-      ...(!st.out&&openDateSentence(d,now,st)?["","Your public dates say: "+openDateSentence(d,now,st)]:[]),
-      ...(!st.out&&letterScreening(d,st)?["","Your public materials say: "+letterScreening(d,st)]:[]),
+      (st.out?"":"Maryland's rules (COMAR 13A.04.07) call for identification using multiple measures and for results to be shared in writing. ")+"Please tell me:",
+      ...numbered([...onFile(d,st),st.out?"Which screening or referral steps are open to a child who is not enrolled in your schools, and by what dates?":late(d,st)?"Can a student in this grade still be identified, and which steps and dates apply?":"Which screening or referral steps apply to my child, and by what dates?","Which measures will be used?","When can I expect the results in writing?",...outAsk(d,st,now),
+        ...markedQuestions(st,["planTest","el","transition","fulltime"],d)]),
+      ...(st.out&&outsideNote(d,st).found?quoteAsk(quoted(d,outsideNote(d,st).text),"What should I send, and by when?"):[]),
+      ...(nominateNow(d,st,now).length?["",...nominateNow(d,st,now)]:!st.out&&openDateSentence(d,now,st)?["","Your public dates say: "+openDateSentence(d,now,st)+(NOMINATE_DATE.test(openDateSentence(d,now,st))?" How do I take part?":" Will [child's name] be tested, and when will I get the results?")]:[]),
+      ...(!st.out?quoteAsk(letterScreening(d,st),"How does that apply to [child's name]?"):[]),
       "","If a parent referral form is needed, please send it to me."+(toCoord?"":" "+contactLine)];
   }else if(type==="appeal"){
     const a=ap||{}, dl=ap?appealDeadline(a,st.appealDate,now):null;
-    body=["Subject: Appeal of "+(st.s==="yes"?"a GT decision":"the GT identification decision")+" for [child's name]","","Dear "+(prin?"Principal "+prin.last:toName)+",","",
-      "I am appealing the decision about [child's name], in "+gl+", dated "+(/^\d{4}-\d{2}-\d{2}$/.test(st.appealDate||"")?ymdLocal(st.appealDate).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date of decision letter or meeting]")+".",
-      ...(ap?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days&&!dl.open?" I understand the deadline is "+fmtDate(dl.date)+
-        ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision")+".":"")]:[(apE.only?"The appeal steps I found online are for acceleration decisions only":apE.grades?"The appeal steps I found online are for grades "+apE.grades[0]+" to "+apE.grades[apE.grades.length-1]+" only":"I could not find "+possessive(d.short)+
+    body=["Subject: Appeal of "+(st.s==="yes"?"a GT decision":"the GT identification decision")+" for [child's name]","","Dear "+(prin?"Principal "+prin.last:/^\[/.test(toName)?"[name]":toName)+",","",
+      "I am appealing a decision about [child's name], who is "+now2+". The decision is dated "+(/^\d{4}-\d{2}-\d{2}$/.test(st.appealDate||"")?ymdLocal(st.appealDate).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}):"[date of decision letter or meeting]")+".",
+      ...(ap&&a.meet&&a.days?["The school principal and team reviewed the decision and met with me on [date of the meeting]. Under "+possessive(d.short)+" process, I have "+a.days+" "+(a.unit||"days")+" from that meeting to appeal in writing to "+a.to+"."]:ap&&a.meet?["Under "+possessive(d.short)+" process, an appeal starts with an informal conference with the teacher or principal. When can we meet?"]:ap?["Under "+possessive(d.short)+" process, appeals go to "+(a.to||"the school").replace(/^your child's/,"the").replace(/^your school's/,"the school's")+(a.how?(/^an? /.test(a.how)?", starting with ":", ")+a.how:"")+"."+(dl&&dl.date&&a.days&&!dl.open?" I understand the deadline is "+fmtDate(dl.date)+
+        ".":a.days?" I understand the deadline is "+a.days+" "+(a.unit||"days")+" from "+(a.from||"the decision").replace("your child's","the")+".":"")]:[(apE.only?"The appeal steps I found online are for acceleration decisions only":apE.grades?"The appeal steps I found online are for grades "+apE.grades[0]+" to "+apE.grades[apE.grades.length-1]+" only":"I could not find "+possessive(d.short)+
         " appeals steps online")+", so please tell me in writing how to appeal and by what date."]),
       ...(st.out&&ap?["[Child's name] does not attend your schools, so please tell me if this appeal should go to someone else."]:[]),
+      ...(ap&&/\bform\b/i.test((a.to||"")+" "+(a.how||""))?["I know that the appeal also needs your form. Please tell me if anything in it is missing."]:[]),
       "I am including "+(a.include?a.include.replace(/, but not .*$/,""):"[new information such as work samples or outside testing]")+".","",
       "Please also send me in writing:","1. The measures and scores that were used.","2. The reason for the decision.","3. The next step and its deadline."];
   }else if(type==="records"){
-    const more=[...(has("mismatch")?["The current "+(st.out?"school work does":"services do")+" not match my child's needs. Which services could fit, and how are students placed in them?"]:[]),...markedQuestions(st,["transition","fulltime","el"])];
-    body=["Subject: Request for GT records and transfer of identification for [child's name]","","Dear "+salut+",","",
-      "[Child's name] was identified or served as gifted and talented at [previous school, district, or state] and is now "+(st.out?now1:"in "+gl+" at "+school)+".",...seeingLines(st),
-      "Please send me copies of any GT screening results, identification letters, and service plans in [child's name]'s record.",
-      "I would also like to know how "+d.short+" recognizes an identification made elsewhere, which records you need from the previous school, and how services can start without a gap.",
-      ...(has("twoe")?["[Child's name] also has "+PLAN_BLANK+", so please tell me which records you need for that plan too."]:[]),
-      ...(more.length?["","Please also tell me:",...numbered(more)]:[]),
-      ...(transferFor(d,st.gn)?["","Your public materials say: "+quoted(d,transferFor(d,st.gn))]:[])];
+    const more=[...(has("mismatch")?[(st.out?"[Child's name] needs more challenge than the current work gives.":"The current services do not match my child's needs.")+" Which services could fit, and how are students placed in them?"]:[]),...markedQuestions(st,["transition","fulltime","el"],d)];
+    body=["Subject: Transfer of GT identification for [child's name]","","Dear "+salut+",","",
+      "[Child's name] was identified or served as gifted and talented at [previous school, district, or state] and is now "+now2+".",...seeingLines(st),
+      "I am gathering the identification letter, test results, and service plans from there.","",
+      "Please tell me:",...numbered([st.out?"Does that identification count while [child's name] is not enrolled in your schools?":"Does that identification count here, or will new screening be needed?","Which records do you need, and where should I send them?",
+        st.out?"Which GT services, if any, are open to a child who is not enrolled in your schools?":"How can services start without a gap?",...outAsk(d,st,now),...more]),
+      ...(has("twoe")?["","[Child's name] also has "+PLAN_BLANK+", so please tell me which records you need for that plan too."]:[]),
+      ...(transferFor(d,st.gn)?quoteAsk(quoted(d,transferFor(d,st.gn)),"What do I still need to send or do?"):[])];
   }else{
     const ac=acceleratedSentence(d,st.gn);
     body=["Subject: Request for an acceleration review for [child's name]","","Dear "+salut+",","",
       "I am asking for a review of [subject or whole grade] acceleration for [child's name], currently "+now1+".",...seeingLines(st),
       "The evidence I can share includes [work samples, assessment results, teacher comments].","",
       "Please tell me:",...numbered(["What steps and forms are involved, and who decides?","What evidence is needed and by what date?","Whether there is a trial period, and how it is reviewed.",...markedQuestions(st,["planKeep"])]),
-      ...(ac?["","Your public materials say: "+quoted(d,ac)]:[])];
+      ...(ac?quoteAsk(quoted(d,ac),"How does that apply to [child's name]?"):[])];
   }
   return [...head,...body,...close].join("\n");
 }
@@ -1669,7 +1736,7 @@ function letterNotes(type,st,d){
 function refreshLetter(force){
   const ta=$("letter-text"),st=state(),type=$("letter-type").value;
   if(!own(D,st.d)) return;   /* no school system chosen, or it was left out of the data: there is no letter to write yet */
-  const d=forGrade(enOf(D[st.d]),st.gn),src=inEnglish(()=>letterSource(type,st,d));
+  const d=forGrade(enOf(D[st.d]),st.gn,movedOf(st)),src=inEnglish(()=>letterSource(type,st,d));
   letterNotes(type,st,d);
   if(APP.letterDirty&&!force){$("letter-stale").hidden=src===APP.letterFor&&letterFits(type,st);return;}
   ta.value=inEnglish(()=>letterText(type,st,d));
@@ -1813,7 +1880,7 @@ function foldLine(line){   /* a calendar line may hold 75 bytes; the rest contin
 function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r\n?|\n/g,"\\n");}
 function ymd(dt){return dt.getFullYear()+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0");}
 function calendarEvents(st){
-  const d=D[st.d],now=new Date(),ev=[],loc=isLocal();
+  const d=forGrade(D[st.d],st.gn,movedOf(st)),now=new Date(),ev=[],loc=isLocal();
   d.dates.filter(x=>dateFits(d,x,st)).forEach(x=>{
     if(x.end&&new Date(x.end)>=now) ev.push({date:new Date(x.end),title:d.short+": "+x.label+(loc?"":" closes"),note:(st.out?tr(OUT_DATES)+" ":"")+(loc?dateEntry(x,now)[1]:x.endText||"")});
     if(x.start&&new Date(x.start)>=now) ev.push({date:new Date(x.start),title:d.short+": "+x.label+(loc?"":" opens"),note:(st.out?tr(OUT_DATES)+" ":"")+(loc?dateEntry(x,now)[1]:x.startText||"")});
@@ -2116,7 +2183,7 @@ function updateCounts(){
 function districtChanged(fromZip){
   if(!fromZip){$("zip").value="";$("zip-note").textContent="";}
   $("school").value="";
-  syncGradeLimit();syncCompare();refreshSchools();syncControls();
+  syncGradeLimit();syncCompare();refreshSchools();syncControls();renderLocator($("district").value);
 }
 function zipLookup(){
   const z=$("zip").value.replace(/\D/g,"").slice(0,5);
