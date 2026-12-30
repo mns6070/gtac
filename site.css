@@ -273,8 +273,6 @@ details.menu>summary:focus-visible{outline:3px solid var(--focus);outline-offset
 .menu-item:hover{background:var(--surface-2)}
 .menu-item:focus-visible{outline:3px solid var(--focus);outline-offset:-2px}
 .answers-line{display:none}
-form.steps.private>fieldset:not(:first-of-type),form.steps.private>details.fold{display:none}
-form.steps.private>fieldset:first-of-type::before{content:none}
 dl.gloss{margin:12px 0 0;display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:8px var(--s2)}
 dl.gloss dt{font-weight:600}
 dl.gloss dd{margin:0;color:var(--muted);font-size:var(--t-sm)}
@@ -329,8 +327,8 @@ details.fold .count{font-weight:400;color:var(--muted);font-size:var(--t-sm)}
 button.see{width:100%}
 @media (min-width:861px){button.see{display:none}}
 @media (max-width:860px){.linkbtn{display:inline-flex;align-items:center}}
-form.steps.locked>fieldset:not(:first-of-type),form.steps.locked>details.fold{opacity:1}
-form.steps.locked>fieldset:not(:first-of-type) :is(select,input:not([type=radio]),.chips){opacity:.55}
+form.steps.locked>fieldset:not(.open),form.steps.locked>details.fold{opacity:1}
+form.steps.locked>fieldset:not(.open) :is(select,input:not([type=radio]),.chips){opacity:.55}
 form.steps.locked>details.fold>summary{opacity:.75}
 form.steps.locked>details.fold>.foldbody :is(.checks,input){opacity:.55}
 .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px 2px 6px 6px;overflow:hidden}

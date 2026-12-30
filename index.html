@@ -61,30 +61,48 @@
   <div class="grid">
     <form class="steps" id="f" autocomplete="off">
       <p class="progress" id="progress" data-dyn hidden></p>
-      <fieldset>
-        <legend><span class="n">1</span>School system</legend>
+      <fieldset class="open">
+        <legend><span class="n" data-dyn>1</span>What kind of school does your child attend?</legend>
+        <div class="chips" role="radiogroup" aria-label="Kind of school">
+          <label class="chip"><input type="radio" name="kind" id="k-public" value="public" checked><span>Public or charter school</span></label>
+          <label class="chip"><input type="radio" name="kind" id="k-private" value="private"><span>Private school</span></label>
+          <label class="chip"><input type="radio" name="kind" id="k-home" value="home"><span>Homeschool</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="open" id="fs-priv" hidden>
+        <legend><span class="n" data-dyn>2</span><span id="priv-legend">Your private school (optional)</span></legend>
+        <input type="text" id="priv" maxlength="120" list="priv-list" autocomplete="off" data-nt aria-labelledby="priv-legend" aria-describedby="priv-help priv-note">
+        <datalist id="priv-list" data-dyn></datalist>
+        <p class="note" id="priv-help">Start typing the name, then choose it from the list. If it is not there, leave this blank and go on to the next question.</p>
+        <p class="note" id="priv-note" data-dyn aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="open">
+        <legend><span class="n" data-dyn>2</span>School system</legend>
         <select id="district" data-dyn aria-label="School system"><option value="">Choose your school system</option></select>
         <p class="note">Each county is a school system, plus Baltimore City. What each one publishes varies, and the results say so.</p>
+        <p class="note" id="sys-note" data-dyn aria-live="polite" hidden></p>
         <label class="note mt8" for="zip">Or find it by ZIP code (optional)</label>
         <input type="text" id="zip" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="12345" aria-describedby="zip-note">
         <p class="note" id="zip-note" data-dyn aria-live="polite"></p>
       </fieldset>
 
-      <fieldset>
-        <legend><span class="n">2</span><span id="school-legend">Your school (optional)</span></legend>
+      <fieldset id="fs-school">
+        <legend><span class="n" data-dyn>3</span><span id="school-legend">Your school (optional)</span></legend>
         <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
         <datalist id="school-list" data-dyn></datalist>
         <p class="note" id="loc-note" aria-live="polite"></p>
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">3</span>Grade</legend>
+        <legend><span class="n" data-dyn>4</span>Grade</legend>
         <select id="grade" data-nt></select>
         <p class="note" id="grade-note" aria-live="polite"></p>
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">4</span>Has your child been identified as GT?</legend>
+        <legend><span class="n" data-dyn>5</span>Has your child been identified as GT?</legend>
         <div class="chips" role="radiogroup" aria-label="Identification status" aria-describedby="gt-note">
           <label class="chip"><input type="radio" name="status" id="s-yes" value="yes"><span>Yes, by this school system</span></label>
           <label class="chip"><input type="radio" name="status" id="s-other" value="other"><span>Yes, by a different school system or state</span></label>
@@ -108,7 +126,6 @@
           <label><input type="checkbox" id="c-gt2e" value="gt2e"> My child is gifted and also has a learning difference or disability (twice exceptional, or 2e)</label>
           <label><input type="checkbox" id="c-el3e" value="el3e"> My child is gifted, has a learning difference or disability, and is also an English learner (3e)</label>
           <label><input type="checkbox" id="c-fulltime" value="fulltime"> I want to learn about GT center, magnet, and selective programs</label>
-          <label><input type="checkbox" id="c-nonpublic" value="nonpublic"> My child is in a private school, homeschool, or charter school</label>
           <label><input type="checkbox" id="c-transition" value="transition"> My child moves up to a new school level next year</label>
         </div>
           <p class="sub">Strengths</p><div class="checks">

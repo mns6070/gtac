@@ -5,6 +5,7 @@
                 SCHOOLS. Principals change, mostly in July and August: recheck each list at its source then, change the names, and change
                 the month in "checked" and in the note under the letter (index.html and each file in lang/). Leave out a name you can't confirm.
    ZIPS         the ZIP codes of each system
+   CHARTERS     the charter schools in each list, from MSDE's 2025 charter school report (KIPP Ujima and Monarch Global from their own names or systems)
    PRIVATE      the private schools (AIMS members, then MSDE's approved list)
    SOURCES      where shared facts came from
    LANG_PACKS   the file and SHA-256 fingerprint of each language in lang/
@@ -3174,6 +3175,8 @@ const D={
   },
   "scr":{"g":[2,5],"t":"Grades 2 and 5"},
   "name":"Frederick County Public Schools",
+  "homeschool":"Homeschooled students can take the CogAT only in grades 2 and 5, during the district testing window. Submit the homeschool contract in advance, and contact the public school that serves your address at least two weeks before testing.",
+  "homeschoolUrl":"https://www.fcps.org/advanced/homeschooled-students",
   "short":"Frederick",
   "twoe":{
    "note":"Frederick County says students with an IEP or 504 plan can also be identified as gifted and talented, and that these twice exceptional students receive services that address their needs. This page does not list a contact for twice exceptional services. Ask who coordinates between special education and GT staff. Details checked November 2026.",
@@ -4208,6 +4211,10 @@ const D={
   },
   "scr":{"g":[2],"t":"Grade 2, plus new students in grades 4 and 7"},
   "name":"Montgomery County Public Schools",
+  "nonpublic":"Montgomery County residents who attend private school or are homeschooled can submit documents for review in grade 3 for the Centers for Enriched Studies and in grade 5 for the middle school magnet programs. The grade 5 deadline for this school year was December 2, 2026. MCPS says the grade 3 details will be posted by January 2027.",
+  "nonpublicUrl":"https://www.montgomeryschoolsmd.org/curriculum/specialprograms/admissions/applications/",
+  "homeschool":"Montgomery County residents who attend private school or are homeschooled can submit documents for review in grade 3 for the Centers for Enriched Studies and in grade 5 for the middle school magnet programs. The grade 5 deadline for this school year was December 2, 2026. MCPS says the grade 3 details will be posted by January 2027.",
+  "homeschoolUrl":"https://www.montgomeryschoolsmd.org/curriculum/specialprograms/admissions/applications/",
   "short":"Montgomery",
   "twoe":{
    "note":"Montgomery County offers twice exceptional (2e) services through Special Education from kindergarten through Grade 12, for students with strong ability in at least one area who often struggle with written expression or other production tasks. Services range from supports at the local school to magnet or choice programs and special education services. The services page lists program locations at Barnsley Elementary School, Roberto Clemente, North Bethesda, and Odessa Shannon Middle Schools, and Walter Johnson, Watkins Mill, and Northwood High Schools (Northwood serves Grades 9 and 10 only). The district's gifted and talented guidance describes students who are intellectually gifted, with a standard score of 120 or above on a cognitive test such as the WISC, and who have an educational disability affecting reading, writing, or math. A consultation with the district's twice exceptional specialist is not required before placement, and parents can suggest that the team request one. An IEP team placement can override an invitation to a magnet or choice program. Intensive behavioral or emotional supports are not part of this service model. To start, a parent can ask the school team to schedule a meeting to consider an IEP or 504 plan. Details checked November 2026.",
@@ -4370,6 +4377,10 @@ const D={
   },
   "scr":{"g":[1,4],"t":"Grades 1 and 4"},
   "name":"Prince George's County Public Schools",
+  "nonpublic":"Students in grades 1 to 7 who live in Prince George's County and attend a private school or are homeschooled can apply for TAG screening. Applications for this school year closed December 11, 2026, and testing is on February 6, 2027.",
+  "nonpublicUrl":"https://www.pgcps.org/offices/talented-and-gifted/privatehome-school-tag-testing-application",
+  "homeschool":"Students in grades 1 to 7 who live in Prince George's County and attend a private school or are homeschooled can apply for TAG screening. Applications for this school year closed December 11, 2026, and testing is on February 6, 2027.",
+  "homeschoolUrl":"https://www.pgcps.org/offices/talented-and-gifted/privatehome-school-tag-testing-application",
   "short":"Prince George's",
   "twoe":{
    "note":"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program. Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP. For students eligible for special education, the IEP team decides on special education services, related services, and accommodations. Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses. The page does not describe how to request these services, so ask your child's school or the contact listed here. Details checked November 2026.",
@@ -4918,6 +4929,8 @@ const D={
   },
   "scr":{"g":[1],"t":"From grade 1"},
   "name":"Washington County Public Schools",
+  "homeschool":"Homeschooled elementary students who live in the county may be able to take the CogAT. Contact the Office of Advanced Programs first, then email academic records and test results to advancedprograms@wcps.k12.md.us.",
+  "homeschoolUrl":"https://www.wcpsmd.com/departments/advanced-programs/elementary-school-advanced-programs",
   "short":"Washington",
   "el3e":{
    "note":"The Maryland State Department of Education lists this person as the district's English learner contact for 2026 to 2027. Ask the GT contact and the English learner staff to work together on your child's services. Details checked November 2026.",
@@ -7817,6 +7830,15 @@ const ZIPS={
  "wicomico":["21801","21802","21803","21804","21810","21814","21826","21830","21837","21840","21849","21850","21852","21856","21861","21865","21874","21875"],
  "worcester":["21811","21813","21822","21829","21841","21842","21843","21851","21862","21863","21864","21872"]
 };
+const CHARTERS={
+ "annearundel":["Chesapeake Science Point", "Monarch Academy", "Monarch Global Academy PCS Laurel Campus", "New Village Academy"],
+ "baltcounty":["Watershed Public Charter"],
+ "charles":["Phoenix International School of the Arts"],
+ "frederick":["Carroll Creek Montessori Public Charter School", "Frederick Classical Charter School", "Monocacy Valley Montessori School", "Sabillasville Environmental School"],
+ "princegeorges":["Chesapeake Math and IT Public Charter", "Chesapeake Math and IT South Public Charter", "College Park Academy", "Friendship Aspire Bowie Charter Elementary", "Imagine Andrews Public Charter", "Imagine Foundations at Leeland PCS", "Imagine Foundations at Morningside PCS", "Imagine Lincoln PCS", "Legends Public Charter School"],
+ "stmarys":["Chesapeake Public Charter"],
+ "baltcity":["Baltimore Collegiate School for Boys", "Baltimore International Academy", "Baltimore International Academy West", "Baltimore Leadership School for Young Women", "Baltimore Montessori Public Charter School", "The Belair-Edison School", "City Neighbors Charter School", "City Neighbors Hamilton", "City Neighbors High", "City Springs Elementary/Middle", "Clay Hill Public Charter School", "ConneXions: A Community Based Arts School", "Coppin Academy", "Creative City Public Charter School", "Dream Academy", "Empowerment Academy", "Frederick Elementary", "Furman Templeton Preparatory Academy", "Govans Elementary", "Green Street Academy", "Hampstead Hill Academy", "KIPP Harmony Academy", "KIPP Ujima Village Academy", "Lillie May Carroll Jackson School", "Midtown Academy", "New Song Academy", "Patterson Park Public Charter School", "Pimlico Elementary/Middle", "The Crossroads School", "The Green School of Baltimore", "Tunbridge Public Charter School", "Wolfe Street Academy"]
+};
 const PRIVATE={
  "checked":"December 2026",
  "source":"AIMS member directory, the schools' own websites, and MSDE's lists of approved nonpublic and church exempt schools",
@@ -8252,29 +8274,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.b073f8be.json","b073f8be4557a1190d9a1bab814c51534add770b55717aee83d1be19b3cf0404"],
- "es":["lang/es.0ebf9e9d.json","0ebf9e9de3e14b57f34077b606df31a502c429346fac4320b2cd954da67667bd"],
- "fr":["lang/fr.89b5c717.json","89b5c717d5a4dbeae5871b37efafbd3630fce6d51e001124a0436dba07b2c947"],
- "ko":["lang/ko.5eef571c.json","5eef571cadd9d772e91baef212a70b18da9b8152d4f530b8b1205f2cd3225783"],
- "pt":["lang/pt.d7eb3061.json","d7eb306160e9658903760a1e8fe8bdd3fe680a581bccac83f9baad1bf696c36d"],
- "vi":["lang/vi.ee5d09f2.json","ee5d09f22eac06b5fbe831f75fb957b225230fd805cf81d1bff8dc2b642454af"],
- "zh":["lang/zh.b15296a7.json","b15296a7a19658f11b46e4dc4d671d555d6acd639809e4709e9ff7046c64ecc9"],
- "ar":["lang/ar.edd25c6e.json","edd25c6e65fa5fd159e29d889f36d20df3c08e11c466d2008b4e81ede62ac759"],
- "bn":["lang/bn.694d458a.json","694d458a18bd268b4448f5bdeeb6b0c569e18efe3573542aa20bd17aa03e43cd"],
- "my":["lang/my.ef061ac0.json","ef061ac0c419e56eacbca45c4ddb12d111b4d62cfafedab39f231a881c900a74"],
- "zh-Hant":["lang/zh-Hant.e815ef01.json","e815ef01dff5bedbd72c749d84006b30baf8055e4a5c8d2e8dbdbb0702fd580f"],
- "prs":["lang/prs.800c2db8.json","800c2db87abf34e7545c3876dd29ee7429ebb8289c00b11155837ebe92b4434b"],
- "gu":["lang/gu.e3cba0c7.json","e3cba0c76e7f822327e749db3adc10c7acc754a558a61df753c97414779273a0"],
- "ht":["lang/ht.447a623c.json","447a623c975944471f85acfa37da406ee8ddfc445318e719d6db01211558948a"],
- "he":["lang/he.fd6aa639.json","fd6aa639f47a4ad02a9958f1154cb334fd18a6cbd14880f73c13440f3c308092"],
- "hi":["lang/hi.387ecd38.json","387ecd3855431791764ab7fd28f2e79e5e172625ebfa1a410aa18c51fb0af87c"],
- "ja":["lang/ja.f16aa834.json","f16aa83474c3ccfb270c0f6143bff2607fad759e31e44409249f9ee3df2d74c1"],
- "ne":["lang/ne.5d8c5a9d.json","5d8c5a9d69ae375af71fca9ab58acafdd864b0464d16580fa318923a2cdd3119"],
- "ps":["lang/ps.a366933c.json","a366933c6b582bd5e0f3a1d64c79ca61f4a8d257e16142b50afeb805dc9bb8ce"],
- "pl":["lang/pl.cf9c7791.json","cf9c7791c0a53809516768de5f2b38102291479f61b6c51e921036f44db4607c"],
- "ru":["lang/ru.60fb2a22.json","60fb2a22f8aef4d84ec3f6346f12a3b275443e6bc158cc877579573c606e8e5f"],
- "tl":["lang/tl.ccf0e35f.json","ccf0e35f1866baafa8a436e000486a97660b1d44b663deef569f1dd4e4a363f0"],
- "tr":["lang/tr.b214b2cf.json","b214b2cf720b91d7591ab03c319e71357e5b908be623eb03a5b8d9e84c3b655d"],
- "ur":["lang/ur.2bd19fc0.json","2bd19fc0055ab52c9361a907536232d59be995546778d9105dbe5391556b2b97"],
- "yo":["lang/yo.40ff9b70.json","40ff9b70d1dc36e07002f060fb598eff3e71cd2eeec8d9d6077ecdbf369a1908"]
+ "am":["lang/am.7b4c68b6.json","7b4c68b699745af7d13c9a000c7a934fe7d77f4648911b5ba4efa2594edcacb5"],
+ "es":["lang/es.4b4a973c.json","4b4a973c05e0ba0a62b06c2b45a4ea6b610bb4ec1e0b6cb3d493aef5d03bd1f3"],
+ "fr":["lang/fr.b838434d.json","b838434df92a67a4e7513a3d2eefbf1cd08866a3959b8fc99a248b29ff1824fe"],
+ "ko":["lang/ko.004c3928.json","004c3928f56a1c720f6283ff285973a67e2090921138075690f32fcde53fb17d"],
+ "pt":["lang/pt.b6d46a4b.json","b6d46a4be9a4322d26305047e538eb51c215e072bdbfe85252808c7d97855a74"],
+ "vi":["lang/vi.545d4a54.json","545d4a54b6fe5d7ebf8e4a6c9f8d6bdaa876693b163b2c1ca6dc1d7d0bcb8ce7"],
+ "zh":["lang/zh.c16f2ae1.json","c16f2ae1a2bc3f94f306f7a915a3b827d4cefcd2dcb5b28cbe2b977294d59709"],
+ "ar":["lang/ar.79a99fdf.json","79a99fdfb91ef0dc59cba0101ea893e8795e6176fa885ddef00844d714bcb04d"],
+ "bn":["lang/bn.f7faf48f.json","f7faf48f99b026dad79cebb0078a8130875a75bbc630c4b837a834236e5fa295"],
+ "my":["lang/my.2ac907b2.json","2ac907b288e4583c2bff5f27074f2fe9af90334467250fcf1647dc23b03745d4"],
+ "zh-Hant":["lang/zh-Hant.d9772a0c.json","d9772a0c135a1616b4c8c71b1f94eaab20ad0cb55d6da02b61f68ffc51f387cf"],
+ "prs":["lang/prs.e4ba2cca.json","e4ba2cca21d669f214b2cb1921c0c06413d7c7472ad4d61099f47de79513d303"],
+ "gu":["lang/gu.bd0bad90.json","bd0bad90d489e97f461175919b7e1f7fe73ed7e90ba294d3f9fb3a70d6485085"],
+ "ht":["lang/ht.af9f9111.json","af9f9111093094c44dcd56c704ccc2877b8e0885d5997c615831d0601760a9a1"],
+ "he":["lang/he.95eaac38.json","95eaac3861640f28728a604920a63c71504f52900dbadf85157dab5a6e974872"],
+ "hi":["lang/hi.5a690b09.json","5a690b09ceef544b0eb3bca26edffafe80977fc50f50bd24ae802abd0c17409c"],
+ "ja":["lang/ja.3dddce48.json","3dddce48bfcb0c7487db4710104c1e15007cc09f42197b37fa73dd96adca3d0c"],
+ "ne":["lang/ne.9176dbb6.json","9176dbb627ebee30b05c8febf55004b4276cc416983b8dc328fe8596ae3a0cb5"],
+ "ps":["lang/ps.b3b15c7a.json","b3b15c7a9b0505b0945b31f1d13ed75df3efa4d5a0a05692224c117f0d22ed38"],
+ "pl":["lang/pl.3bc3f229.json","3bc3f229400d0d886c196475af8ec0510d5173fb864f7056d14c845765833062"],
+ "ru":["lang/ru.a48eebe2.json","a48eebe20334ef1bf172a6db2a36b22078181d72113bab136819ec258798b103"],
+ "tl":["lang/tl.3a898b99.json","3a898b992f4ba0268506a92297dddc0ab89049786c2ca5431bf06bed66562600"],
+ "tr":["lang/tr.8b7176dc.json","8b7176dc8c50ee8b42ab115343b8d6bf14f2e208e903f14857f45a1cbb3ca1f5"],
+ "ur":["lang/ur.6b627abf.json","6b627abf5503725bb964ced8d52481158e12177e8dfde979184f6f42754fc153"],
+ "yo":["lang/yo.bef67053.json","bef67053820ba770b0b5c0abf24545f1286076cd5db8487989c790f800b79d38"]
 };
