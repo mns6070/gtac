@@ -77,6 +77,8 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .chip input:focus-visible + span, select:focus-visible, button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .checks{display:flex;flex-direction:column;gap:6px}
 .checks label{display:flex;gap:12px;align-items:center;min-height:var(--tap);font-size:var(--t-sm);padding:8px 10px;border-radius:8px;border:1px solid transparent;cursor:pointer}
+.tick{display:flex;gap:12px;align-items:center;min-height:var(--tap);font-size:var(--t-sm);cursor:pointer}
+.tick input{accent-color:var(--accent);width:24px;height:24px;flex:none;margin:0}
 .checks label:hover{background:var(--surface-2)}
 .checks input{accent-color:var(--accent);width:24px;height:24px;flex:none}
 .note{font-size:var(--t-sm);color:var(--muted);margin:0}

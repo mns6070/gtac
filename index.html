@@ -71,11 +71,12 @@
       </fieldset>
 
       <fieldset class="open" id="fs-priv" hidden>
-        <legend><span class="n" data-dyn>2</span><span id="priv-legend">Your private school (optional)</span></legend>
+        <legend><span class="n" data-dyn>2</span><span id="priv-legend">Your private school</span></legend>
         <input type="text" id="priv" maxlength="120" list="priv-list" autocomplete="off" data-nt aria-labelledby="priv-legend" aria-describedby="priv-help priv-note">
         <datalist id="priv-list" data-dyn></datalist>
-        <p class="note" id="priv-help">Start typing the name, then choose it from the list. If it is not there, leave this blank and go on to the next question.</p>
+        <p class="note" id="priv-help">Start typing the name, then choose it from the list. If it isn&#39;t there, mark the box below.</p>
         <p class="note" id="priv-note" data-dyn aria-live="polite"></p>
+        <label class="tick"><input type="checkbox" id="priv-none"> <span>My school isn&#39;t listed</span></label>
       </fieldset>
 
       <fieldset class="open">

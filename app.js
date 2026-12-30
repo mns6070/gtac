@@ -594,25 +594,30 @@ function privArea(i){const s=PRIVATE.schools[i],k=s?s[7]||ZIP_TO_KEY[s[1]]:"";re
 /* A new private school also picks the school system it stands in. "done" is true when the family has left the box: part of a name is then
    enough when only one school fits. Returns true when the choice changed. */
 function privChanged(done){
-  let i=privPick();const q=PRIV_KEY($("priv").value);
-  if(i<0&&done&&q.length>=4){const m=PRIVATE.schools.filter(x=>PRIV_KEY(x[0]).includes(q));if(m.length===1){$("priv").value=m[0][0];i=privPick();}}
-  APP.privMiss=i<0&&!!q&&(done||q.length>=4&&!PRIVATE.schools.some(x=>PRIV_KEY(x[0]).includes(q)));
+  const none=$("priv-none");let i=privPick();const q=PRIV_KEY($("priv").value);
+  if(i>=0) none.checked=false;   /* a school on the list was chosen, so "isn't listed" no longer holds */
+  if(i<0&&!none.checked&&done&&q.length>=4){const m=PRIVATE.schools.filter(x=>PRIV_KEY(x[0]).includes(q));if(m.length===1){$("priv").value=m[0][0];i=privPick();}}
+  APP.privMiss=i<0&&!none.checked&&!!q&&(done||q.length>=4&&!PRIVATE.schools.some(x=>PRIV_KEY(x[0]).includes(q)));
   const changed=i!==(APP.priv==null?-1:APP.priv);
   APP.priv=i;
   if(changed&&i>=0&&privArea(i)){$("district").value=privArea(i);districtChanged(false);}
-  return changed;
+  const nm=none.checked?$("priv").value.trim():"",renamed=nm!==(APP.privNm||"");APP.privNm=nm;   /* a name typed for a school that isn't listed goes into the letters */
+  return changed||renamed;
 }
-function kindChanged(){$("school").value="";$("priv").value="";APP.priv=-1;APP.privMiss=false;syncGradeLimit();refreshSchools();}
-/* Shows the questions that go with the kind of school, numbers them, and returns the numbers of the three that need an answer. */
+/* "My school isn't listed" was marked or unmarked. A school already chosen from the list is cleared; a name we could not match is kept for the letters. */
+function privNoneChanged(){if($("priv-none").checked&&privPick()>=0)$("priv").value="";privChanged(!$("priv-none").checked);}
+function privAnswered(){return privPick()>=0||$("priv-none").checked;}
+function kindChanged(){$("school").value="";$("priv").value="";$("priv-none").checked=false;APP.priv=-1;APP.privMiss=false;syncGradeLimit();refreshSchools();}
+/* Shows the questions that go with the kind of school, numbers them, and returns the numbers of the ones that need an answer. */
 function syncKind(){
   const k=kindOf(),i=privPick(),dk=$("district").value;
   $("fs-priv").hidden=k!=="private";$("fs-school").hidden=k!=="public";
   let n=0;const num={};
-  $("f").querySelectorAll("fieldset").forEach(f=>{if(f.hidden)return;n++;f.querySelector(".n").textContent=n;["district","grade","s-yes"].forEach(id=>{if(f.querySelector("#"+id))num[id]=n;});});
-  $("priv-note").textContent=APP.privMiss?tr("No private school on our list matches that name. Check the spelling, or leave this blank and go on to the next question."):"";
+  $("f").querySelectorAll("fieldset").forEach(f=>{if(f.hidden)return;n++;f.querySelector(".n").textContent=n;["priv","district","grade","s-yes"].forEach(id=>{if(f.querySelector("#"+id))num[id]=n;});});
+  $("priv-note").textContent=APP.privMiss?tr("No private school on our list matches that name. Check the spelling, or mark the box below."):"";
   const sn=$("sys-note");sn.hidden=k==="public";
   sn.textContent=k==="public"?"":i>=0&&dk&&dk===privArea(i)?trf("{s} is in the {d} area, so we chose that school system. If you live in another one, choose it here.",{s:PRIVATE.schools[i][0],d:D[dk].short}):tr("Choose the school system where you live.");
-  return {a:num.district,b:num.grade,c:num["s-yes"]};
+  return k==="private"?{a:num.priv,b:num.district,c:num.grade,d:num["s-yes"]}:{a:num.district,b:num.grade,c:num["s-yes"]};
 }
 function kindLabel(st){return st.k==="private"?(st.priv>=0?PRIVATE.schools[st.priv][0]:tr("Private school")):st.k==="home"?tr("Homeschool"):"";}
 /* What the school system says about screening a child who is not enrolled, or that we did not find it. */
@@ -633,7 +638,7 @@ function state(){
   if(s==="yes") c=c.filter(x=>x!=="missed");
   if(g==="912") c=c.filter(x=>x!=="transition");
   let cmp=$("compare").value; if(cmp===$("district").value||!own(D,cmp)) cmp="";
-  return {d:$("district").value,cmp,gr,gn,g,s,c,k,out,priv:privPick(),school:out?"":($("school").value||"").trim().slice(0,MAXLEN.school),appealDate:$("appeal-date").value||""};
+  return {d:$("district").value,cmp,gr,gn,g,s,c,k,out,priv:privPick(),privName:k==="private"&&privPick()<0?$("priv").value.trim().slice(0,MAXLEN.school):"",school:out?"":($("school").value||"").trim().slice(0,MAXLEN.school),appealDate:$("appeal-date").value||""};
 }
 function stepText(k){if(!own(STEPS,k))return "";return tr(STEPS[k][studentMode()?"s":"p"]);}
 function qList(k){const g=own(Q,k)?Q[k]:{p:[],s:[]};return (studentMode()?g.s:g.p).map(tr);}
@@ -796,7 +801,7 @@ function renderExtra(d,st,now,ex){
     sec.append(el("div","",kv([["Who",f.who||""],["Where",f.where||""],["How to apply",f.how||""],["Transportation",f.transport||""]])));
     ex.append(sec);
   }
-  if(st.priv>=0){const sec=el("section","block");sec.append(el("h3","",esc(PRIVATE.schools[st.priv][0])));sec.append(...privateFacts(st.priv,"h4").childNodes);ex.append(sec);}
+  if(st.k==="private"){const sec=el("section","block");sec.append(el("h3","",esc(kindLabel(st))));sec.append(...privateFacts(st.priv,"h4").childNodes);ex.append(sec);}
 }
 function ymdLocal(v){const p=String(v).split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);}
 function msdeLink(d){return extLink(safeUrl(d.msde.page),esc(trf("{d} school system page on the MSDE website",{d:d.short})));}
@@ -810,13 +815,18 @@ function detailRow(tag,t,linkLabel){
   return svcRow("info",tr(tag),"<p>"+linkifyContact("",t.note)+"</p>"+(t.contact?'<div class="cx">'+contactHTML("",t.contact)+"</div>":"")+(safeUrl(t.url)?"<p>"+extLink(safeUrl(t.url),esc(tr(linkLabel)))+"</p>":""));
 }
 /* ---- the pieces render() assembles. Each builds into a detached element and touches nothing on the page. ---- */
+function threeAnswered(){return !own(D,$("district").value)?0:1+($("grade").value?1:0)+(document.querySelector('input[name="status"]:checked')?1:0);}   /* school system, grade, identified */
 function showEmptyState(){
   $("f").classList.remove("collapsed");$("answers-line").hidden=true;
   $("r-eyebrow").textContent="";
-  $("r-title").textContent=trf("Start by answering questions {a}, {b}, and {c}",syncKind());
-  const pk=$("pick"); pk.replaceChildren(el("p","",esc(tr("Choose your school system, your child's grade, and whether your child has been identified as GT. Then you will see:"))));
+  const nums=syncKind(),pv=kindOf()==="private",pk=$("pick");$("see-results").hidden=true;
+  if(pv&&!privAnswered()&&threeAnswered()===3){   /* everything else is answered, so name the one question that is holding the results */
+    $("r-title").textContent=tr("One question left: your private school");
+    pk.replaceChildren(el("p","",esc(trf("Choose it in question {a}, or mark the box there that says your school isn't listed.",nums))));return;
+  }
+  $("r-title").textContent=trf(pv?"Start by answering questions {a}, {b}, {c}, and {d}":"Start by answering questions {a}, {b}, and {c}",nums);
+  pk.replaceChildren(el("p","",esc(tr(pv?"Then you will see:":"Choose your school system, your child's grade, and whether your child has been identified as GT. Then you will see:"))));
   const pl=el("ul"); ["What your school system offers at that grade","Who to contact, with phone and email where published","Questions to ask and your next steps","A letter you can edit and send yourself"].forEach(t=>pl.append(el("li","",esc(tr(t))))); pk.append(pl);
-  $("see-results").hidden=true;
   }
 function buildOffer(d,st,now){
   const off=document.createElement("div");
@@ -929,21 +939,24 @@ function buildSummaries(d,st,now,steps){
   return {sumC,sumD,sumS};
 }
 function privIndex(v){const m=/^p:(\d{1,3})$/.exec(v||"");return m&&+m[1]<PRIVATE.schools.length?+m[1]:-1;}   /* a private school in a saved link */
+function privateAsk(box,hTag){   /* what holds for every private school, listed or not, and what to ask it */
+  box.append(el("p","note",esc(tr("Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests."))));
+  box.append(el(hTag,hTag==="h4"?"grp-h":"",esc(tr("What to ask the school"))));
+  const ol=el("ol","qs","");
+  ["Does the school have a gifted or advanced program, and which grades does it cover?","How do you apply, and which tests or other measures does the school use?","Does the school consider testing or identification done by the public school system?","What are the deadlines, the cost, and the financial aid?"].forEach(q=>ol.append(el("li","",esc(tr(q)))));
+  box.append(ol);return box;
+}
 function privateFacts(i,hTag){   /* a private school's facts and what to ask it */
-  const s=PRIVATE.schools[i];
+  const s=PRIVATE.schools[i],box=document.createElement("div");
+  if(!s) return privateAsk(box,hTag);   /* a school that isn't on our list: what holds for every private school */
   const kind=[s[3],s[4]].filter(Boolean).map(x=>tr(x)).join(", ");
   const bits=[esc(trf("Grades {g}",{g:s[2]}))].concat(kind?[esc(kind)]:[]);
   if(s[5]) bits.push(linkifyContact("Phone",s[5]));
   const u=safeUrl("https://"+s[6]);
   if(u) bits.push(extLink(u,esc(s[6].replace(/\/.*$/,""))));
-  const box=document.createElement("div");
   box.append(el("p","",bits.join(" · ")));
-  box.append(el("p","note",esc(tr("Maryland's gifted and talented rules cover public school systems only. A private school sets its own admissions and its own advanced programs, so ask each school what it offers and how it tests."))));
   box.append(el("p","note",esc(tr(s[8]==="c"?"This school is on MSDE's list of church exempt schools. We have not read its website, so ask the school directly about advanced work.":s[8]==="m"?"This school is on MSDE's list of approved nonpublic schools. We have not read its website, so ask the school directly about advanced work.":"We read each school's own website in December 2026. None of them describes a gifted and talented program under that name, so ask the school directly about advanced work."))));
-  box.append(el(hTag,hTag==="h4"?"grp-h":"",esc(tr("What to ask the school"))));
-  const ol=el("ol","qs","");
-  ["Does the school have a gifted or advanced program, and which grades does it cover?","How do you apply, and which tests or other measures does the school use?","Does the school consider testing or identification done by the public school system?","What are the deadlines, the cost, and the financial aid?"].forEach(q=>ol.append(el("li","",esc(tr(q)))));
-  box.append(ol);
+  privateAsk(box,hTag);
   box.append(el("p","note",esc(trf(s[8]==="c"?"From MSDE's list of church exempt schools, {m}, with grades from MSDE's nonpublic school enrollment reports. Schools that offer only preschool or kindergarten are not listed.":s[8]==="m"?"From MSDE's list of approved nonpublic schools, {m}. Schools that offer only preschool or kindergarten are not listed.":"From the AIMS member directory and the schools' own websites, {m}.",{m:tr("December 2026")}))));
   return box;
 }
@@ -962,7 +975,7 @@ function renderPrivateSchool(i,st){
 }
 function render(){
   const st=state();
-  const R=$("results"),empty=!own(D,st.d)||$("grade").value===""||!document.querySelector('input[name="status"]:checked');
+  const R=$("results"),empty=!own(D,st.d)||$("grade").value===""||!document.querySelector('input[name="status"]:checked')||(st.k==="private"&&!privAnswered());
   R.classList.toggle("empty",empty);$("pick").hidden=!empty;$("see-results").hidden=empty;
   if(empty){if(st.priv>=0) renderPrivateSchool(st.priv,st); else showEmptyState();return;}
   const {d,qs,steps}=build(st);
@@ -1115,7 +1128,7 @@ function principalOf(st,d){
 }
 function letterText(type,st,d){
   const now=new Date();
-  const own1=st.priv>=0?PRIVATE.schools[st.priv][0]:"a private school";   /* only used for a private school child */
+  const own1=st.priv>=0?PRIVATE.schools[st.priv][0]:st.privName||"[School name]";   /* only used for a private school child */
   const school=st.k==="private"?own1:st.school||"[School name]";
   const gl=gradeLabel(st.gr,"en"),home=st.k==="home";
   const now1=home?"homeschooled in "+gl:"in "+gl+(st.k==="private"?" at "+own1:"");
@@ -1165,7 +1178,7 @@ function letterText(type,st,d){
 }
 /* What the letter text was written for. If the family edits the letter and then changes any of these, the edited text is kept
    (we never overwrite their words) but a notice says it may no longer match, with a button to replace it. */
-function letterKey(st){return JSON.stringify([st.d,st.k,st.priv,st.gr,st.s,[...st.c].sort(),st.school,$("letter-type").value]);}
+function letterKey(st){return JSON.stringify([st.d,st.k,st.priv,st.privName,st.gr,st.s,[...st.c].sort(),st.school,$("letter-type").value]);}
 function refreshLetter(force){
   const ta=$("letter-text"),st=state(),key=letterKey(st);
   if(APP.letterDirty&&!force){$("letter-stale").hidden=(key===APP.letterFor);return;}
@@ -1461,8 +1474,8 @@ function syncControls(){
   const locked=!own(D,$("district").value);
   syncKind();
   $("f").classList.toggle("locked",locked);renderNear();
-  {const pg=$("progress");if(pg){const n=(locked?0:1)+(!locked&&$("grade").value?1:0)+(document.querySelector('input[name="status"]:checked')?1:0);pg.textContent=n&&n<3?trf("{n} of 3 questions answered",{n}):"";pg.hidden=!pg.textContent;}}
-  $("f").querySelectorAll("input,select").forEach(i=>{if(i.id!=="district"&&i.id!=="zip"&&i.id!=="school"&&i.id!=="priv"&&i.name!=="kind")i.disabled=locked;});
+  {const pg=$("progress");if(pg){const pv=kindOf()==="private",m=pv?4:3,n=threeAnswered()+(pv&&privAnswered()?1:0);pg.textContent=n&&n<m?trf("{n} of {m} questions answered",{n,m}):"";pg.hidden=!pg.textContent;}}
+  $("f").querySelectorAll("input,select").forEach(i=>{if(i.id!=="district"&&i.id!=="zip"&&i.id!=="school"&&i.id!=="priv"&&i.id!=="priv-none"&&i.name!=="kind")i.disabled=locked;});
   $("compare").disabled=locked;
   if(!locked&&$("school").disabled){$("school").disabled=false;}
   if(locked) $("school").disabled=true;
@@ -1483,7 +1496,7 @@ function readHash(){
   let any=false;
   const step=f=>{try{f();}catch(e){reportError("hash",e);}};
   step(()=>{const i=privIndex(d);
-    if(i>=0){$("k-private").checked=true;$("priv").value=PRIVATE.schools[i][0];APP.priv=i;APP.privMiss=false;$("district").value=privArea(i);any=true;}
+    if(i>=0){$("k-private").checked=true;$("priv").value=PRIVATE.schools[i][0];$("priv-none").checked=false;APP.priv=i;APP.privMiss=false;$("district").value=privArea(i);any=true;}
     else if(own(D,d)){if($("priv").value){$("priv").value="";APP.priv=-1;}$("district").value=d;any=true;}});
   step(()=>{if(GRADE_LIST.includes(gr)){$("grade").value=gr;any=true;}else if(own(BAND_DEFAULT,g)){$("grade").value=BAND_DEFAULT[g];any=true;}});
   step(()=>{if(own(D,c)){$("compare").value=c;any=true;}});
@@ -1592,6 +1605,7 @@ function wireForm(){
   const shown={};
   $("f").addEventListener("change",guard("form",e=>{
     if(e.target&&e.target.id==="priv"){const c=privChanged(true);syncControls();if(c){APP.touched=true;safeRender();}return;}   /* nothing new: results stay as drawn */
+    if(e.target&&e.target.id==="priv-none"){privNoneChanged();APP.touched=true;syncControls();safeRender();return;}
     if(e.target&&e.target.name==="kind")kindChanged();
     if(e.target&&shown[e.target.id]===e.target.value) return;
     APP.touched=true;
