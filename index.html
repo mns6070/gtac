@@ -73,8 +73,8 @@
 
       <fieldset class="open" id="fs-priv" hidden>
         <legend><span class="n" data-dyn>2</span><span id="priv-legend">Your private school</span></legend>
-        <input type="text" id="priv" maxlength="120" list="priv-list" autocomplete="off" data-nt aria-labelledby="priv-legend" aria-describedby="priv-help priv-note">
-        <datalist id="priv-list" data-dyn></datalist>
+        <div class="combo"><input type="text" id="priv" maxlength="120" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="priv-list" data-nt aria-labelledby="priv-legend" aria-describedby="priv-help priv-note">
+          <ul class="options" id="priv-list" role="listbox" aria-labelledby="priv-legend" data-dyn hidden></ul></div>
         <p class="note" id="priv-help">Start typing the name, then choose it from the list. If it isn&#39;t there, mark the box below.</p>
         <p class="note" id="priv-note" data-dyn aria-live="polite"></p>
         <label class="tick"><input type="checkbox" id="priv-none"> <span>My school isn&#39;t listed</span></label>
@@ -92,8 +92,8 @@
 
       <fieldset id="fs-school">
         <legend><span class="n" data-dyn>3</span><span id="school-legend">Your school (optional)</span></legend>
-        <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
-        <datalist id="school-list" data-dyn></datalist>
+        <div class="combo"><input type="text" id="school" maxlength="120" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="school-list" placeholder="School name" aria-labelledby="school-legend">
+          <ul class="options" id="school-list" role="listbox" aria-labelledby="school-legend" data-dyn hidden></ul></div>
         <p class="note mt8" id="school-note" data-dyn aria-live="polite" hidden></p>
         <div class="near" id="near" hidden>
           <p class="near-h" id="near-h" data-dyn></p>

@@ -730,7 +730,7 @@ function privChanged(done){
 /* "My school isn't listed" was marked or unmarked. A school already chosen from the list is cleared; a name we could not match is kept for the letters. */
 function privNoneChanged(){if($("priv-none").checked&&privPick()>=0)$("priv").value="";privChanged(!$("priv-none").checked);}
 function privAnswered(){return privPick()>=0||$("priv-none").checked;}
-function kindChanged(){$("school").value="";$("priv").value="";$("priv-none").checked=false;APP.priv=-1;APP.privMiss=false;syncGradeLimit();refreshSchools();}
+function kindChanged(){if(COMBO.priv)COMBO.priv.close();$("school").value="";$("priv").value="";$("priv-none").checked=false;APP.priv=-1;APP.privMiss=false;syncGradeLimit();refreshSchools();}
 /* Shows the questions that go with the kind of school, numbers them, and returns the numbers of the ones that need an answer. */
 function syncKind(){
   const k=kindOf(),i=privPick(),dk=$("district").value;
@@ -1933,13 +1933,70 @@ function renderNear(){
 }
 function refreshSchools(){
   SM.d=null;
-  const dl=$("school-list"); dl.replaceChildren();
   const has=own(D,$("district").value),sc=$("school");
   sc.disabled=!has; if(!has) sc.value="";
   sc.placeholder=tr(has?"School name":"Choose a school system first");
-  const d=has?D[$("district").value]:null;
-  const gv=$("grade").value;
-  ((d&&d.schools)||[]).filter(x=>servesGrade(x,gv)).forEach(x=>{const o=document.createElement("option");o.value=x.name;const g=gradesText(x)||(x.level?tr(x.level):"");if(g||x.ct)o.label=[g,x.ct].filter(Boolean).join(" · ");dl.append(o);});
+  if(COMBO.school) COMBO.school.close();
+}
+/* ---------- the school boxes: type to search, or tap to see the whole list ----------
+   A browser's own suggestion list does not open on an empty box on an iPhone, so the page draws the list itself. It follows the standard combobox
+   pattern: focus stays in the box, the arrow keys move through the list, Enter chooses, Escape closes. Choosing a school sends the same "change"
+   event a typed name does, so everything that reads the box works as before. */
+const COMBO={};
+const NAME_KEY=s=>PRIV_KEY(String(s||"").replace(/\bsaint\b/gi,"st").replace(/\bmount\b/gi,"mt"));   /* capitals, accents, and punctuation don't matter; Saint is St., Mount is Mt. */
+function schoolOptions(){
+  const d=own(D,$("district").value)?D[$("district").value]:null,gv=$("grade").value;
+  return ((d&&d.schools)||[]).filter(x=>servesGrade(x,gv)).map(x=>({name:x.name,sub:[gradesText(x)||(x.level?tr(x.level):""),x.ct].filter(Boolean).join(" · ")})).sort((a,b)=>COLL.compare(a.name,b.name));
+}
+function privOptions(){
+  return PRIVATE.schools.map((x,i)=>({name:x[0],sub:[x[2]?trf("Grades {g}",{g:x[2]}):"",own(D,privArea(i))?D[privArea(i)].short:""].filter(Boolean).join(" · ")})).sort((a,b)=>COLL.compare(a.name,b.name));
+}
+function combo(id,listId,options,emptyText){
+  const box=$(id),list=$(listId),wrap=box.parentNode;
+  let all=[],now=-1,isOpen=false;
+  const rows=()=>list.querySelectorAll('[role="option"]');
+  const mark=i=>{const r=rows();if(now>=0&&r[now])r[now].classList.remove("on");now=i;
+    if(i<0||!r[i]){now=-1;box.removeAttribute("aria-activedescendant");return;}
+    r[i].classList.add("on");box.setAttribute("aria-activedescendant",r[i].id);
+    const t=r[i].offsetTop,b=t+r[i].offsetHeight;if(t<list.scrollTop)list.scrollTop=t;else if(b>list.scrollTop+list.clientHeight)list.scrollTop=b-list.clientHeight;};
+  const draw=q=>{   /* q: what was typed, "" for the whole list */
+    const k=NAME_KEY(q),words=String(q).split(/\s+/).map(NAME_KEY).filter(Boolean),cur=box.value.trim().toLowerCase();
+    const hits=k?all.filter(o=>o.key.includes(k)||words.every(w=>o.words.some(x=>x.startsWith(w)))):all;
+    const f=document.createDocumentFragment();let sel=-1;
+    hits.forEach((o,i)=>{const li=document.createElement("li"),n=document.createElement("span"),s=document.createElement("span");
+      li.id=listId+"-"+i;li.setAttribute("role","option");li.dataset.name=o.name;const on=o.name.toLowerCase()===cur;li.setAttribute("aria-selected",String(on));if(on)sel=i;
+      n.className="opt";n.textContent=o.name;s.className="sub";s.textContent=o.sub;li.append(n,s);f.append(li);});
+    list.replaceChildren(f);now=-1;box.removeAttribute("aria-activedescendant");
+    if(!hits.length){if(!emptyText){hide();return;}const li=document.createElement("li");li.className="none";li.setAttribute("role","presentation");li.textContent=tr(emptyText);list.append(li);}
+    list.scrollTop=0;if(sel>=0&&!k){const r=rows()[sel];list.scrollTop=Math.max(0,r.offsetTop-r.offsetHeight);}
+  };
+  /* keep the whole list in the part of the screen that is left above a phone's keyboard */
+  const room=()=>{const v=window.visualViewport,b=v?v.offsetTop+v.height:window.innerHeight;return b-box.getBoundingClientRect().bottom-12;};
+  const fit=()=>{if(!isOpen)return;
+    if(room()<260&&box.getBoundingClientRect().top>20)box.scrollIntoView({block:"start"});
+    list.style.setProperty("max-height",Math.max(150,Math.min(420,room()))+"px");};
+  const show=q=>{
+    if(box.disabled)return;
+    if(!isOpen){all=options().map(o=>({...o,key:NAME_KEY(o.name),words:o.name.split(/[^A-Za-z0-9'’.]+/).map(NAME_KEY)}));isOpen=true;list.hidden=false;wrap.classList.add("open");box.setAttribute("aria-expanded","true");}
+    draw(q);fit();};
+  const hide=()=>{if(!isOpen)return;isOpen=false;now=-1;list.hidden=true;list.replaceChildren();wrap.classList.remove("open");box.setAttribute("aria-expanded","false");box.removeAttribute("aria-activedescendant");};
+  const typed=()=>{const v=box.value.trim(),k=v.toLowerCase();return !v||all.concat(isOpen?[]:options()).some(o=>o.name.toLowerCase()===k)?"":v;};   /* a school already chosen shows the whole list again, with that school marked */
+  const pick=name=>{box.value=name;hide();box.dispatchEvent(new Event("change",{bubbles:true}));};
+  box.addEventListener("click",()=>{if(!isOpen)show(typed());});
+  box.addEventListener("input",()=>show(box.value));
+  box.addEventListener("keydown",e=>{
+    if(e.isComposing)return;
+    const n=rows().length;
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!isOpen){show(typed());const s=[...rows()].findIndex(r=>r.getAttribute("aria-selected")==="true");mark(s>=0?s:e.key==="ArrowDown"?0:rows().length-1);return;}
+      if(n)mark(e.key==="ArrowDown"?(now+1)%n:(now<=0?n:now)-1);}
+    else if(e.key==="Enter"){if(isOpen){e.preventDefault();const r=rows();if(now>=0)pick(r[now].dataset.name);else if(r.length===1)pick(r[0].dataset.name);else if(r.length)mark(0);else hide();}}
+    else if(e.key==="Tab")hide();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&isOpen){e.stopPropagation();hide();}});
+  list.addEventListener("mousedown",e=>e.preventDefault());   /* the box keeps the focus while a school is tapped or the list is scrolled */
+  list.addEventListener("click",e=>{const li=e.target.closest('[role="option"]');if(li)pick(li.dataset.name);});
+  document.addEventListener("pointerdown",e=>{if(isOpen&&!wrap.contains(e.target))hide();});
+  if(window.visualViewport)window.visualViewport.addEventListener("resize",fit);
+  return {close:hide};
 }
 function updateCounts(){
   document.querySelectorAll("details.fold").forEach(f=>{
@@ -1984,7 +2041,8 @@ function populateControls(){
     const o=document.createElement("option");o.value=k;o.textContent=D[k].name;sel.append(o);
     const c=document.createElement("option");c.value=k;c.textContent=D[k].name;cmp.append(c);CMP_OPTS[k]=c;
   });
-  PRIVATE.schools.map(x=>x[0]).sort(COLL.compare).forEach(n=>{const o=document.createElement("option");o.value=n;$("priv-list").append(o);});
+  COMBO.school=combo("school","school-list",schoolOptions,"No school on the list has that name.");
+  COMBO.priv=combo("priv","priv-list",privOptions,"");   /* the line under the box already says when no name matches */
   syncDropdownLabels();
   sel.value="";
   buildGradeOptions();
@@ -2053,7 +2111,7 @@ function wireButtons(){
   {const menu=$("share-menu");
    menu.querySelectorAll(".menu-item").forEach(b=>b.addEventListener("click",()=>{menu.open=false;}));
    menu.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus();}});
-   document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});}
+   document.addEventListener("pointerdown",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});}
   document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=$(a.dataset.go);if(!t)return;
     const f=t.tagName==="DETAILS"?(t.open=true,t.querySelector("summary")):t;
     t.scrollIntoView({behavior:motion(),block:"start"});if(f.matches("a[href],input,select,button,textarea,summary,[tabindex]"))f.focus({preventScroll:true});}));
