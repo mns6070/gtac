@@ -71,26 +71,27 @@
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">2</span><span id="school-legend">Your school (optional)</span></legend>
-        <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
-        <datalist id="school-list" data-dyn></datalist>
-        <p class="note" id="loc-note" aria-live="polite"></p>
-      </fieldset>
-
-      <fieldset>
-        <legend><span class="n">3</span>Grade</legend>
+        <legend><span class="n">2</span>Grade</legend>
         <select id="grade" data-nt></select>
         <p class="note" id="grade-note" aria-live="polite"></p>
       </fieldset>
 
       <fieldset>
-        <legend><span class="n">4</span>Has your child been identified as GT?</legend>
-        <div class="chips" role="radiogroup" aria-label="Identification status">
+        <legend><span class="n">3</span>Has your child been identified as GT?</legend>
+        <div class="chips" role="radiogroup" aria-label="Identification status" aria-describedby="gt-note">
           <label class="chip"><input type="radio" name="status" id="s-yes" value="yes"><span>Yes, by this school system</span></label>
           <label class="chip"><input type="radio" name="status" id="s-other" value="other"><span>Yes, by a different school system or state</span></label>
           <label class="chip"><input type="radio" name="status" id="s-no" value="no"><span>No, not identified</span></label>
           <label class="chip"><input type="radio" name="status" id="s-unsure" value="unsure"><span>Not sure</span></label>
         </div>
+        <p class="note" id="gt-note"><b>GT:</b> <span>Short for gifted and talented. A student the school system has identified as having outstanding talent, or the potential for it, compared with others of a similar age and experience.</span></p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">4</span><span id="school-legend">Your school (optional)</span></legend>
+        <input type="text" id="school" maxlength="120" list="school-list" autocomplete="off" placeholder="School name" aria-labelledby="school-legend">
+        <datalist id="school-list" data-dyn></datalist>
+        <p class="note" id="loc-note" aria-live="polite"></p>
       </fieldset>
 
       <details class="fold" data-scope="checks" id="more-fold">
@@ -144,21 +145,6 @@
             <button type="button" class="textbtn" id="report-top">Report a correction</button>
           </div>
         </div>
-        <div class="head-actions">
-          <div class="btns">
-            <button type="button" class="copy" id="copy">Copy summary</button>
-            <details class="menu" id="share-menu">
-              <summary class="copy alt">Save or share</summary>
-              <div class="menu-list">
-                <button type="button" class="menu-item" id="plan">Download plan</button>
-                <button type="button" class="menu-item" id="ics">Add dates to calendar</button>
-                <button type="button" class="menu-item" id="copylink">Copy link</button>
-                <button type="button" class="menu-item" id="print">Print</button>
-              </div>
-            </details>
-          </div>
-          <span class="toast" id="toast" data-dyn role="status"></span>
-        </div>
       </div>
       <div class="pick" id="pick" hidden></div>
       <nav class="jump" id="jump" aria-label="On this page">
@@ -172,6 +158,20 @@
         <div><p class="k">Next date</p><div id="sum-date" data-dyn></div></div>
         <div><p class="k">First step</p><div id="sum-step" data-dyn></div></div>
       </section>
+      <div class="head-actions">
+        <div class="btns">
+          <button type="button" class="copy" id="copy">Copy summary</button>
+          <details class="menu" id="share-menu">
+            <summary class="copy alt">Save or share</summary>
+            <div class="menu-list">
+              <button type="button" class="menu-item" id="plan">Download plan</button>
+              <button type="button" class="menu-item" id="ics">Add dates to calendar</button>
+              <button type="button" class="menu-item" id="copylink">Copy link</button>
+              <button type="button" class="menu-item" id="print">Print</button>
+            </div>
+          </details>
+        </div>
+      </div>
       <div id="manual" hidden><label for="manual-text" class="note">Your browser blocked copying or downloading. Select all of this text and copy it:</label><textarea id="manual-text" data-dyn readonly rows="8"></textarea></div>
 
       <div class="zone" id="z-options" tabindex="-1">
@@ -296,6 +296,7 @@
     <p hidden id="desc-newtab">Opens in a new tab.</p>
     <p hidden id="desc-sort">Sorts the table by this column.</p>
 </footer>
+<div class="toast" id="toast" data-dyn role="status"></div>
 </div>
 
 <script src="data.js"></script>
