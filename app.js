@@ -658,6 +658,7 @@ function state(){
   if(raw==="other") c.push("transfer");
   if(out) c.push("nonpublic");
   if(s==="yes"||was) c=c.filter(x=>x!=="missed");
+  if(raw==="no") c=c.filter(x=>x!=="mismatch");
   if(g==="912") c=c.filter(x=>x!=="transition");
   let cmp=$("compare").value; if(cmp===$("district").value||!own(D,cmp)) cmp="";
   return {d:$("district").value,cmp,gr,gn,g,s,c,k,out,was,priv:privPick(),privName:k==="private"&&privPick()<0?$("priv").value.trim().slice(0,MAXLEN.school):"",school:out?"":($("school").value||"").trim().slice(0,MAXLEN.school),appealDate:s==="yes"?"":$("appeal-date").value||""};   /* a child identified by this system has no identification decision to appeal: the date question is hidden and a date typed earlier is not used */
@@ -1606,8 +1607,10 @@ function syncControls(){
   $("compare").disabled=locked;
   if(!locked&&$("school").disabled){$("school").disabled=false;}
   if(locked) $("school").disabled=true;
-  const yes=/^(yes|other)$/.test((document.querySelector('input[name="status"]:checked')||{}).value||"");
-  const m=$("c-missed"); m.disabled=yes||locked; if(yes) m.checked=false; m.closest("label").hidden=yes;
+  /* A box that would contradict the identified answer is hidden. A tick in it is not used (state() skips it) and comes back if the answer changes back. */
+  const said=(document.querySelector('input[name="status"]:checked')||{}).value||"",fit=(id,no)=>{const m=$(id);m.disabled=no||locked;m.closest("label").hidden=no;};
+  fit("c-missed",said==="yes"||said==="other");   /* already identified */
+  fit("c-mismatch",said==="no");   /* not identified, so no GT services yet */
   const g=bandOf(gradeNum($("grade").value||"4"));
   const tr_=$("c-transition"); tr_.disabled=(g==="912")||locked; if(g==="912") tr_.checked=false; tr_.closest("label").hidden=(g==="912");
 }
@@ -1678,7 +1681,7 @@ function updateCounts(){
     const out=f.querySelector(".count"); if(!out) return;
     /* Only the checklists keep a count. A single date or dropdown already shows its own value, so a count of one adds nothing. */
     if(f.dataset.scope!=="checks"){out.textContent="";return;}
-    const n=f.querySelectorAll(".checks input:checked").length;
+    const n=[...f.querySelectorAll(".checks input:checked")].filter(i=>!i.closest("label").hidden).length;
     out.textContent=n?" · "+trf("{n} selected",{n}):"";
   });
 }
