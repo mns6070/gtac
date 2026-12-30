@@ -5799,7 +5799,7 @@ const SCHOOLS={
    ["Francis Scott Key High School","H","9-12","3825 Bark Hill Road","Union Bridge","21791"],
    ["Freedom District Elementary School","E","K-5","5626 Sykesville Road","Sykesville","21784"],
    ["Friendship Valley Elementary School","E","K-5","1100 Gist Road","Westminster","21157"],
-   ["Gateway School","H","6-12","45 Kate Wagner Road","Westminster","21157",1],
+   ["Gateway School","H","9-12","45 Kate Wagner Road","Westminster","21157",1],
    ["Hampstead Elementary School","E","PK-5","3737 Shiloh Road","Hampstead","21074"],
    ["Liberty High School","H","9-12","5855 Bartholow Road","Sykesville","21784"],
    ["Linton Springs Elementary School","E","PK-5","375 Ronsdale Road","Sykesville","21784"],
