@@ -1667,12 +1667,6 @@ const D={
     "urlLabel":"Advanced Academics facilitator list"
    },
    {
-    "name":"Golden Ring Middle",
-    "note":"Advanced Academics facilitator: Lisa Evelyn, levelyn@bcps.org. From the BCPS facilitator list, checked September 2026.",
-    "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/secondary_advanced_academics_facilitators",
-    "urlLabel":"Advanced Academics facilitator list"
-   },
-   {
     "name":"Grange Elementary",
     "note":"Advanced Academics facilitator: Richard York, ryork@bcps.org. From the BCPS facilitator list, checked September 2026.",
     "url":"https://www.bcps.org/curriculum/programsandoptions/educational_opportunities_and_services/advanced_academics_gt/contact_your_school/elementary_advanced_academics_facilitators",
