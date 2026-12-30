@@ -8,3 +8,5 @@
   Cross-Origin-Resource-Policy: same-origin
   Strict-Transport-Security: max-age=31536000
   ! Access-Control-Allow-Origin
+/
+  Link: </site.css>; rel=preload; as=style, </data.js>; rel=preload; as=script, </app.js>; rel=preload; as=script
