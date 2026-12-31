@@ -448,6 +448,7 @@ function validateExtras(key,d){
   if(d.identified!=null){
     const i=d.identified;
     if(typeof i!=="object"||typeof i.pct!=="number"||!(i.pct>=0&&i.pct<=100)){warn(key+": identified needs a pct between 0 and 100");delete d.identified;}
+    else if((i.doc!=null||i.url!=null)&&!(isStr(i.doc)&&safeUrl(i.url))){warn(key+": identified.doc and identified.url go together, and url must be a valid https:// link");delete i.doc;delete i.url;}
   }
   ["twoe","el3e"].forEach(f=>{
     if(d[f]==null) return;
@@ -999,7 +1000,7 @@ function sourceLine(d){
   if(d.verified) h+=' '+esc(trf("Confirmed by {b} on {dt}.",{b:d.verified.by,dt:d.verified.date}));
   if(d.identified){
     const i=d.identified;
-    h+=' '+esc(trf("Reported share identified: {pct} percent of {scope} ({year}).",{pct:i.pct,scope:i.scope||"students",year:i.year||"year not stated"}));
+    h+=' '+(i.url?esc(trf("Reported share identified: {pct} percent of {scope}.",{pct:i.pct,scope:i.scope||"students"}))+' '+extLink(safeUrl(i.url),esc(tr(i.doc))):esc(trf("Reported share identified: {pct} percent of {scope} ({year}).",{pct:i.pct,scope:i.scope||"students",year:i.year||"year not stated"})));
     if(i.pct<10) h+=' '+esc(tr("Maryland's rule calls for universal screening to identify at least 10 percent of students in each school system."));
   }
   return h.split(' · ').map(x=>'<span class="src-l">'+x+'</span>').join("");
