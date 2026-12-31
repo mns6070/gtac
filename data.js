@@ -233,7 +233,6 @@ const D={
   "locator":{"url":"https://aacps-transpo.maps.arcgis.com/apps/instant/lookup/index.html?appid=ae0e61779b23489a86f49a4699b78bb0","kind":"addr"}
  },
  "baltcity":{
-  "checked":"November 2026",
   "msde":{
    "page":"https://msde.maryland.gov/school-systems/baltimore-city",
    "first":"2026-08-24",
@@ -246,7 +245,7 @@ const D={
   "name":"Baltimore City Public Schools",
   "short":"Baltimore City",
   "twoe":{
-   "note":"Baltimore City Public Schools says it serves gifted and advanced learners who may also have learning challenges, also called twice exceptional learners. This page does not list a contact for twice exceptional services. Ask who coordinates between special education and GT staff. Details checked November 2026.",
+   "note":"Baltimore City Public Schools says it serves gifted and advanced learners who may also have learning challenges, also called twice exceptional learners. This page does not list a contact for twice exceptional services. Ask who coordinates between special education and GT staff. Details checked December 2026.",
    "url":"https://www.baltimorecityschools.org/page/gifted-and-advanced-learning"
   },
   "el3e":{
