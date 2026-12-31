@@ -2744,13 +2744,20 @@ const D={
   "url":"https://www.carrollk12.org/academics/gtadvanced-academic-programs",
   "screening":[
    "Universal CogAT screening in grades 2 and 6 (February and March, with scores valid for 3 years).",
-   "A stanine of 8 or 9 identifies a student in that area, and a stanine of 7 (verbal or quantitative) is reviewed with other data such as MAP, MCAP Level 4 or above, and work samples.",
+   "A CogAT stanine of 8 or 9 identifies a student in reading (verbal score) or math (quantitative score).",
+   "A verbal or quantitative stanine of 7, or a nonverbal stanine of 8 or 9, leads to a review of other data, such as class tests, work samples, and behavior checklists.",
+   "Students who score a 4 on the state test (MCAP) are reviewed for possible GT identification.",
+   "For grade 6, Carroll's page says students who score a 5 on the state test (MCAP) are reviewed, but the highest level on that test is now 4. Ask the school which score it uses.",
    "In high school there is no formal process, but parents can ask or appeal.",
    "Committee decisions on appeals are sent by July 31.",
    "Acceptable appeal evidence includes a parent checklist, up to 5 work samples, outside testing from a licensed psychologist within 24 months, above level talent search scores, and up to 5 awards or activities.",
    "In grades without universal screening, a school based Referral and Review Team uses ability, academic, and affective measures.",
    "Parents can also request reconsideration during the year through the school's advanced academic specialist.",
-   "A student identified as gifted and talented in math or English language arts by a previous school, in or out of state, keeps that identification in Carroll County if the records transfer with them."
+   "A student identified as gifted and talented in math or English language arts by a previous school, in or out of state, keeps that identification in Carroll County if the records transfer with them.",
+   "If a new student was not identified before but may be gifted, tell an administrator at the new school. The advanced academic specialist then follows the student's progress for the first quarter or semester and can include the student in advanced work if it fits. The school can also give an ability test to a new student who missed the CogAT.",
+   "Families of identified students get a letter from the school's advanced academic specialist with the fourth quarter report card.",
+   "Families of identified students get a letter from the school's advanced academic specialist at the start of the fourth quarter.",
+   "Once identified, a student stays identified unless a parent asks to change it."
   ],
   "fulltime":"No full-time or magnet GT program is listed.",
   "contact":[
@@ -2763,18 +2770,37 @@ const D={
   ],
   "grades":{
    "35":[
-    ["yes","Cluster grouping",""],
-    ["yes","Curricular extensions in ELA and math",""],
-    ["ask","Referral and Review Team","Request reconsideration before the annual meeting."]
+    ["yes","Cluster grouping","Students with advanced needs are grouped together within their class."],
+    ["yes","Curricular extensions in ELA and math","The advanced academic specialist is at each elementary school two and a half days a week and works with small groups, in the classroom or outside it. Extensions should take the place of grade level assignments, so ask the teacher if your child has to make up missed work."],
+    ["ask","Referral and Review Team","Request reconsideration before the annual meeting."],
+    ["ask","Advanced Academic Parent Nights and Parent Committee","Carroll's page names both but gives no dates, so ask the GT coordinator."]
    ],
    "68":[
     ["yes","Honors ELA, math, and science",""],
+    ["yes","Math path to Algebra I in grade 8","Honors math in grade 6 covers grades 6 and 7, honors Pre-Algebra comes in grade 7, and honors Algebra I in grade 8 earns high school credit."],
+    ["yes","Spanish I for high school credit","Offered in grade 8, or split over grades 7 and 8, depending on the school. Space can be limited."],
+    ["yes","National History Day and robotics","Carroll encourages students identified in reading to enter National History Day, with a county contest usually in late February or early March, and students identified in math to join the robotics program. Ask the school's advanced academic specialist."],
     ["yes","G&T Schoology groups","Optional virtual enrichment."],
-    ["yes","Visual Arts Advanced Enrichment Program",""]
+    ["yes","Visual Arts Advanced Enrichment Program",""],
+    ["yes","Social and emotional support","Advanced academic specialists meet with students as needed, and families can contact the school counselor at any time."],
+    ["ask","Gifted and Talented Program at Carroll Community College","For students under 16 who have finished grade 7. The college, not the school system, decides who gets in. Carroll County Public Schools students need proof of GT identification, a 90th percentile score on a test such as the CogAT, or an SAT score of 1200 or higher, plus transcripts, an advising session with a parent or guardian, and placement tests."],
+    ["ask","Advanced Academic Parent Nights and Parent Committee","Carroll's page names both but gives no dates, so ask the GT coordinator."]
    ],
-   "912":[["yes","AP and AP Capstone",""],["yes","Dual enrollment","With Carroll Community College."],["yes","Advanced career completers and internships",""]],
-   "k2":[["yes","Primary Thinking Skills (PTS) lessons","For all students in PreK to grade 2."]]
+   "912":[
+    ["yes","Honors courses","Carroll encourages students to take the most demanding courses in their areas of strength, whether honors, AP, or dual enrollment."],
+    ["yes","AP and AP Capstone",""],
+    ["yes","Dual enrollment","Students can take Carroll Community College courses at their high school or on the college's campus."],
+    ["yes","Advanced career completers and internships",""],
+    ["ask","Gifted and Talented Program at Carroll Community College","For students under 16 who have finished grade 7. The college, not the school system, decides who gets in. Carroll County Public Schools students need proof of GT identification, a 90th percentile score on a test such as the CogAT, or an SAT score of 1200 or higher, plus transcripts, an advising session with a parent or guardian, and placement tests."],
+    ["ask","Advanced Academic Parent Nights and Parent Committee","Carroll's page names both but gives no dates, so ask the GT coordinator."]
+   ],
+   "k2":[["yes","Primary Thinking Skills (PTS) lessons","For all students in PreK to grade 2."],["ask","Advanced Academic Parent Nights and Parent Committee","Carroll's page names both but gives no dates, so ask the GT coordinator."]]
   },
+  "essa":"https://www.carrollk12.org/fs/resource-manager/view/e18099f2-e48d-459c-9f4c-012bf60e01ce",
+  "essaYear":"2022 to 2023",
+  "essaPage":13,
+  "identified":{"pct":12.9,"scope":"students","year":"end of the 2021 to 2022 school year, from the ESSA plan"},
+  "srcDocs":"the Gifted and Talented Program page of Carroll Community College",
   "contactSource":"msde-coordinators",
   "locator":{"url":"https://www.carrollk12.org/about/school-boundary-maps","kind":"addr"}
  },
@@ -5234,7 +5260,7 @@ const FIT={
   "said":"6-12","route":"3-12"},
  "calvert":{"quote":{"Ask which tests are used now.":""},"items":{"k2|Early admission":{"g":"0"}},"screening":["2,7","2,7","*i","0-3"],"kind":"whko","ft":"0-8"},
  "caroline":{"way":[{"g":"0-5","i":[2]}],"lines":{"Every elementary school uses pull-out enrichment and classroom differentiation.":"0-5"},"quote":{"The district lists these measures: cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input.":"Measures include cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input."},"screening":["2","2-5","0-5","2-5","*","k-8i"],"kind":"wharox","route":"3-5"},
- "carroll":{"way":[{"g":"3-8","i":[6]},{"g":"9-12","i":[2]}],"screening":["2,6","2,6","9-12","*","*","3-5,7-8","*","*"],"kind":"whwpphpm","route":"3-12"},
+ "carroll":{"way":[{"g":"3-8","i":[9]},{"g":"9-12","i":[5]}],"items":{"68|Gifted and Talented Program at Carroll Community College":{"g":"7-8"},"912|Gifted and Talented Program at Carroll Community College":{"g":"9-10"}},"screening":["2,6","2,6","2,6","3-5,7-8","6","9-12","*","*","3-5,7-8","*","*","0-8","2-5","6-8","*I"],"kind":"whhhhwpphpmmrrk","route":"3-12"},
  "cecil":{"way":[{"g":"3-12","i":[3]}],"lines":{"Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10.":{"g":"0-10","then":"Open to students who met Maryland's College and Career Readiness standard by the end of grade 10."}},"items":{"k2|Early admission to kindergarten":{"g":"p"},"35|GT coach services":{"who":"id"},"912|Early College Academy at Elkton and Perryville High Schools":{"g":"8"}},
   "screening":["0-3","*","*","*","*","k-8i"],"kind":"whhwrx","said":"0-12","route":"3-12","contacts":{"At your school":"0-5","GT coaches by school":"0-5"}},
  "charles":{"way":[{"g":"0-8","i":[4]}],"quote":{"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.":"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence."},"dates":{"Referrals to be screened":{"g":"2-8","who":"seek"},"End of year acceleration requests":{"g":"0-11"}},"screening":["2-8","2","3-8","2-8","0-8","*","*i","*i","*","*"],"kind":"wwmhamxxrp"},
@@ -8421,29 +8447,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.e90ec2c5.json","e90ec2c5ac7f61ac241d5edf2d35897d37a4057b3a4cc3a5e3a866e42e2c0ee3"],
- "es":["lang/es.fff9768e.json","fff9768e51630b0051956f8080f3dfc5e7051064337c85f2baa450dea0e15144"],
- "fr":["lang/fr.c746d72f.json","c746d72f3bff07e9b90a46e0f4f589d2d58de3f65e83f3c5006ff8f0b7aaaf5b"],
- "ko":["lang/ko.b965f4d3.json","b965f4d31f5104d0dc7ec5c5cd4370cad08c5648d84d3a4eed4851c9899ca82f"],
- "pt":["lang/pt.c414403d.json","c414403d3bdf5a4bc6d55c72e1ff85c5aa16c54da825d0f581ed9a4608b69525"],
- "vi":["lang/vi.3e47b492.json","3e47b4926c73585624aa117a4f847e96a3405b788123a9a67796289621b9be87"],
- "zh":["lang/zh.bce8dc6f.json","bce8dc6fcce6a98f45d6ee3bccc6d8c69ee09031f663b1af608b2e1840504071"],
- "ar":["lang/ar.87115a1a.json","87115a1aef5d76e4294b14e4c8823b45bff9b69d214e5b52755638eaa7f8fcec"],
- "bn":["lang/bn.94b65b58.json","94b65b5864c4172490b56e3970f1109deb21f856528b4f4a3573cd99fbaac7e4"],
- "my":["lang/my.49cb62ed.json","49cb62ed1eb46dcb3bd2c3db9bbb9a6c88518a0a7e2ae9a68f4034397423c555"],
- "zh-Hant":["lang/zh-Hant.1fae8c7d.json","1fae8c7dbf8e2c030ac3dd1545acf4af6e7ec540b4bda310c1b2cb30d688dd03"],
- "prs":["lang/prs.5df0a09e.json","5df0a09eae49834e220ddb333ecfdf635d35a37b5d0a8aad8c0b8979c29ec782"],
- "gu":["lang/gu.56d2d30e.json","56d2d30e808ff0d43f9c65f526b50e217fb930765fe78819af33693d8aae649e"],
- "ht":["lang/ht.80e86837.json","80e86837e0463a17ec6b14e7208994a19e8c6b1798df4f5a320c73f9f68b5969"],
- "he":["lang/he.f9825f52.json","f9825f5219d82dbec2bfeb4484ec90fd0d4d3015913b643eafaf175ff5ae4515"],
- "hi":["lang/hi.0ce9740b.json","0ce9740bbb1ce6b66ab9d7e58c3121946002e97540f9430bc511eea1271c41bc"],
- "ja":["lang/ja.30937c0f.json","30937c0f227387dfb7a1de018c52abe4b67ab5ef8629576166724bbac9715aa8"],
- "ne":["lang/ne.e01a65e8.json","e01a65e84983538da0514cf7ec0fe195f19c76e5abfab98301d8ee38ed73834a"],
- "ps":["lang/ps.680f029e.json","680f029e88f5c9f2f7e3162a78f732f32df08d1c4cb9ff33bd72bb662448090c"],
- "pl":["lang/pl.ad47b60c.json","ad47b60ca97ba3d7df01eff0c6617772c12194a98eeb0aea50a7e540a794e498"],
- "ru":["lang/ru.feb2b518.json","feb2b5181b59159d5ee5c68967d38b9dc025d2006b7aaa0ce6c89fae9b93dc8a"],
- "tl":["lang/tl.2a91bdf0.json","2a91bdf0a1d0a1c935c073b8ff7099babfc4cf7b61f00276dd60fa3d34201d9a"],
- "tr":["lang/tr.3cc323b6.json","3cc323b689812b0059eee521e98e36cd925331e5306d821540b1eacde458bef7"],
- "ur":["lang/ur.2270dc55.json","2270dc55cdfceae0fd7fe768f2bf6cf2e84608ee734346d7051ac3eb0a87e9c4"],
- "yo":["lang/yo.94fa28db.json","94fa28db9c0b0e1cf734623a077d00ed04c5db485d95581e87ef8e4a2b7f162e"]
+ "am":["lang/am.68228d55.json","68228d55edd9314ec33771be86495ecd7b69f3ce3d9e348409d745046576c241"],
+ "es":["lang/es.dc2935de.json","dc2935de8926c2197b1291ef302db142502efb3b5e0e08b68feba96ed30d11e2"],
+ "fr":["lang/fr.c4d13baa.json","c4d13baa974e1ef2565aa555a6cfb2d22d50f4ab1eb397c5bfecf7f32f7b827a"],
+ "ko":["lang/ko.64328c45.json","64328c4501665abef9b1141e95108296af1b4032854215147b67146d658e9a67"],
+ "pt":["lang/pt.9b28ebb4.json","9b28ebb4ccc5360d09face15bcac7e8317fc90a8efe6ef5b468fc956a6619bae"],
+ "vi":["lang/vi.d31babf9.json","d31babf99f124091bf4698749e46eb3713f2a27ac7c10d6804f559a42579943e"],
+ "zh":["lang/zh.1b22bbc8.json","1b22bbc8e96159c073ccd9c4023f65bed21494ed1cdc60cb3b9991e2c1aabb7d"],
+ "ar":["lang/ar.a58c0ae0.json","a58c0ae07f90507880f39407ce36fb32f41667e74f624f65b0dadf32c9cf626f"],
+ "bn":["lang/bn.259f0264.json","259f0264cb7221c49a3b442cbb2d4911a43e929190d36ae58fe7bf5f2940d223"],
+ "my":["lang/my.e4081360.json","e40813603eb7634ad278b392ef0321c99e2d970442feac49958fe192bc4bd662"],
+ "zh-Hant":["lang/zh-Hant.eb8d3ae9.json","eb8d3ae979d3f5b202cc789b264f96b0da98e48a677011377ba0e9810133c3de"],
+ "prs":["lang/prs.e597e8ad.json","e597e8ad9156932ce0c74b3b5d15f9b798bb66f6185e1d93f99868e9fda2337b"],
+ "gu":["lang/gu.20f7ed18.json","20f7ed18e16b7a8d18146f22c6494c3cda7549069fea537fee746e1278045702"],
+ "ht":["lang/ht.3f3c6981.json","3f3c6981ba79c208985584e69fa592e12ca1033ff68854ddcc27db5d6345f74d"],
+ "he":["lang/he.2b03990a.json","2b03990ac8f55107b9f84343a9464c7218ddae1c55f20e434ac7376083cfad31"],
+ "hi":["lang/hi.abd76519.json","abd765197cef968f6bf134f6e9999a0250c56d26587d3da47a70ea01197086c4"],
+ "ja":["lang/ja.52868e6e.json","52868e6ee55ce7bb312eff67f0241d3538b2ef599482eeeda10664089bc5345b"],
+ "ne":["lang/ne.895b1569.json","895b15694fc90742da95915841bf8ab5df57c85aae14f79bdc9c0833437df96f"],
+ "ps":["lang/ps.a8478477.json","a8478477a113ccfc215220f179b06b060086995af57494faa7917fefbee9e725"],
+ "pl":["lang/pl.edbb22fe.json","edbb22fec802ecd3c5862cf575846092c3c63b8f351757578e6bbdc15dc78612"],
+ "ru":["lang/ru.d07279bc.json","d07279bc9cdac51c13dd668ffdfd422ea0a66cd09836ae0bab918abb162c61bf"],
+ "tl":["lang/tl.565234ba.json","565234ba263ea015c17f44051e6091f8706dc5ebbc72671d8beea61e7b3586ab"],
+ "tr":["lang/tr.14aae669.json","14aae669800ade32622c5303bb6a09f46ecf86e28c7217cc84b3533e89f49f54"],
+ "ur":["lang/ur.d20ef2bf.json","d20ef2bf965546a207d50a3660a6df0ed88ec7c1cb9c5a000270657535b67a31"],
+ "yo":["lang/yo.929a1ad8.json","929a1ad8724b3924cae8753333bd25cca25e7a62a86d9def04f1a761b6e59abf"]
 };
