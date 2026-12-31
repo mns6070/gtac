@@ -86,7 +86,9 @@ const D={
     ],
     ["yes","Mentoring, internships, and online courses",""]
    ],
-   "k2":[]
+   "k2":[
+    ["yes","Lessons matched to each child","All children in PreK to grade 2 get lessons that fit their needs, interests, and abilities. In grades 1 and 2, teachers record what they see on the Gifted Learning Behavioral Checklist, which stays in the permanent file for later enrichment."]
+   ]
   },
   "contactSource":"msde-coordinators"
  },
@@ -189,87 +191,27 @@ const D={
   ],
   "grades":{
    "35":[
-    [
-     "yes",
-     "Intermediate ALPs",
-     "Language arts uses the ALPs curriculum with William and Mary literature units, and math uses compacted instruction followed by Mentoring Mathematical Minds (M3). Students also have a 30 minute Academic Enrichment block. Schools choose whether to group identified students in one class or in small groups across the grade. Gifted and Advanced students receive the same ALPs service."
-    ],
-    [
-     "yes",
-     "Accelerated mathematics",
-     "By invitation only, decided by the central office from required assessment scores. The pathway starts in grade 3 and runs through grade 7, when students take courses for high school credit."
-    ],
-    [
-     "yes",
-     "Conditional placement",
-     "A trial of 9 to 18 weeks for a student who is not identified but seems able to succeed. Parents can suggest it by contacting the classroom teacher. Success earns a School Referred Advanced designation in math or reading."
-    ],
+    ["yes","Intermediate ALPs","Language arts uses the ALPs curriculum with William and Mary literature units, and math uses compacted instruction followed by Mentoring Mathematical Minds (M3). Students also have a 30 minute Academic Enrichment block. Schools choose whether to group identified students in one class or in small groups across the grade. Gifted and Advanced students receive the same ALPs service."],
+    ["yes","Accelerated mathematics","By invitation only, decided by the central office from required assessment scores. The pathway starts in grade 3 and runs through grade 7, when students take courses for high school credit. Classes are live and online, with a certified teacher. A child not chosen in grade 3 can still enter in a later grade."],
+    ["yes","Conditional placement","A trial of 9 to 18 weeks for a student who is not identified but seems able to succeed. Parents can suggest it by contacting the classroom teacher. Success earns a School Referred Advanced designation in math or reading."],
     ["yes","Enrichment units","Triple E STEM (K to 5), William and Mary literature units (1 to 5), and Mentoring Mathematical Minds (3 to 5)."],
-    [
-     "ask",
-     "Grade acceleration",
-     "Parents can request it for kindergarten through grade 4 by contacting the school principal. The student needs to score at or above the 90th percentile on the TerraNova against students in the next grade, the Advanced Learner Programs Office reviews the data and testing, and the family gets a written report. Grade 5 students can seek full acceleration or content acceleration in reading or math."
-    ],
-    [
-     "yes",
-     "Twice exceptional and English learners",
-     "A student identified Gifted or Advanced who also has an IEP or 504 plan is twice exceptional (2e), and the ALPs and Special Education offices work with the school team. English learners identified Gifted or Advanced, or who exited English learner services within two years, are supported by the ALPs and English Language Development offices."
-    ]
+    ["ask","Grade acceleration","Parents can request it for kindergarten through grade 4 by contacting the school principal. The student needs to score at or above the 90th percentile on the TerraNova against students in the next grade, the Advanced Learner Programs Office reviews the data and testing, and the family gets a written report. Grade 5 students can seek full acceleration or content acceleration in reading or math."],
+    ["yes","Twice exceptional and English learners","A student identified Gifted or Advanced who also has an IEP or 504 plan is twice exceptional (2e), and the ALPs and Special Education offices work with the school team. English learners identified Gifted or Advanced, or who exited English learner services within two years, are supported by the ALPs and English Language Development offices."]
    ],
    "68":[
-    [
-     "yes",
-     "Middle School ALPs",
-     "Advanced English Language Arts 6, 7, and 8 (grade 8 starts in 2025 to 2026) and accelerated math courses. Advanced ELA needs a GT or Advanced Reading designation, or a conditional placement for students who meet the data points."
-    ],
-    [
-     "yes",
-     "Accelerated mathematics",
-     "Math 6/7, Math 7/8, and Algebra I. Entry needs a Performance Level 3 or higher on MCAP, a district quarterly assessment average of at least 75 percent, an on grade level or above i-Ready result, and a Summer Bridge course passed at 75 percent to move up from on grade level."
-    ],
-    [
-     "yes",
-     "Conditional placement in Advanced ELA",
-     "A trial of at least one marking period (9 weeks) and no longer than one semester (18 weeks). Parents can suggest it by contacting the teacher. Success earns a School Referred Advanced designation."
-    ],
-    [
-     "yes",
-     "Associate Pathway for 7th grade GT students (new)",
-     "Current 7th graders identified Gifted (not Advanced) with a cumulative unweighted GPA of 3.0 or higher can start AACC courses the summer after grade 7 and work toward an associate degree alongside the diploma. The application is emailed to families on January 4 and closes on January 31, 2027. If you missed the October session, write to ecap@aacps.org. Students must meet AACC's under 16 criteria, including the English Accuplacer."
-    ],
-    [
-     "yes",
-     "Early College Access Program (ECAP)",
-     "Students in grades 8 to 10 who are identified Gifted and Talented, with a cumulative unweighted GPA of 3.0 or higher, can take Anne Arundel Community College classes with no tuition or fees. Students under 16 must also meet the college's under 16 admission criteria. After age 16, GT identification is no longer required. In grades 8 to 10, students take one college course per term, up to 2 per year, and the courses cannot replace AACPS courses or count for high school credit. Funding is not available for the winter term. Questions go to ecap@aacc.edu or 410-777-2246."
-    ],
-    [
-     "ask",
-     "Grade acceleration",
-     "Students in grades 6 and 7 can seek full grade acceleration, or content acceleration in reading (Advanced ELA) or math (Math 6/7, 7/8, or Algebra I). Families start by contacting the principal or counselor. The student needs to score at or above the 90th percentile against students in the next grade, and the office reviews data and testing and shares a written report."
-    ],
-    [
-     "yes",
-     "Twice exceptional and English learners",
-     "A student identified Gifted or Advanced who also has an IEP or 504 plan is twice exceptional (2e), and the ALPs and Special Education offices work with the school team. English learners identified Gifted or Advanced, or who exited English learner services within two years, are supported by the ALPs and English Language Development offices."
-    ]
+    ["yes","Middle School ALPs","Advanced English Language Arts 6, 7, and 8 (grade 8 starts in 2025 to 2026) and accelerated math courses. Advanced ELA needs a GT or Advanced Reading designation, or a conditional placement for students who meet the data points."],
+    ["yes","Accelerated mathematics","Math 6/7, Math 7/8, and Algebra I. Entry needs a Performance Level 3 or higher on MCAP, a district quarterly assessment average of at least 75 percent, an on grade level or above i-Ready result, and a Summer Bridge course passed at 75 percent to move up from on grade level."],
+    ["yes","Conditional placement in Advanced ELA","A trial of at least one marking period (9 weeks) and no longer than one semester (18 weeks). Parents can suggest it by contacting the teacher. Success earns a School Referred Advanced designation."],
+    ["yes","Associate Pathway for 7th grade GT students (new)","Current 7th graders identified Gifted (not Advanced) with a cumulative unweighted GPA of 3.0 or higher can start AACC courses the summer after grade 7 and work toward an associate degree alongside the diploma. The application is emailed to families on January 4 and closes on January 31, 2027. If you missed the October session, write to ecap@aacps.org. Students must meet AACC's under 16 criteria, including the English Accuplacer."],
+    ["yes","Early College Access Program (ECAP)","Students in grades 8 to 10 who are identified Gifted and Talented, with a cumulative unweighted GPA of 3.0 or higher, can take Anne Arundel Community College classes with no tuition or fees. Students under 16 must also meet the college's under 16 admission criteria. After age 16, GT identification is no longer required. In grades 8 to 10, students take one college course per term, up to 2 per year, and the courses cannot replace AACPS courses or count for high school credit. Funding is not available for the winter term. Questions go to ecap@aacc.edu or 410-777-2246. A grade below C ends the funding, and you can appeal."],
+    ["ask","Grade acceleration","Students in grades 6 and 7 can seek full grade acceleration, or content acceleration in reading (Advanced ELA) or math (Math 6/7, 7/8, or Algebra I). Families start by contacting the principal or counselor. The student needs to score at or above the 90th percentile against students in the next grade, and the office reviews data and testing and shares a written report."],
+    ["yes","Twice exceptional and English learners","A student identified Gifted or Advanced who also has an IEP or 504 plan is twice exceptional (2e), and the ALPs and Special Education offices work with the school team. English learners identified Gifted or Advanced, or who exited English learner services within two years, are supported by the ALPs and English Language Development offices."]
    ],
    "912":[
-    [
-     "yes",
-     "Honors, AP, IB, and dual enrollment",
-     "Gifted and Advanced students are encouraged to take rigorous courses. Course offerings vary from school to school, and school counselors can explain the options."
-    ],
-    [
-     "yes",
-     "Early College Access Program (ECAP)",
-     "Students in grades 8 to 10 who are identified Gifted and Talented, with a cumulative unweighted GPA of 3.0 or higher, can take Anne Arundel Community College classes with no tuition or fees. Students under 16 must also meet the college's under 16 admission criteria. After age 16, GT identification is no longer required. In grades 8 to 10, students take one college course per term, up to 2 per year, and the courses cannot replace AACPS courses or count for high school credit. Funding is not available for the winter term. Questions go to ecap@aacc.edu or 410-777-2246."
-    ],
-    ["yes","Early College Access Program (ECAP) for students 16 and older","After age 16, GT identification is no longer required for tuition free classes at Anne Arundel Community College. Questions go to ecap@aacc.edu or 410-777-2246."],
-    [
-     "yes",
-     "Twice exceptional and English learners",
-     "A student identified Gifted or Advanced who also has an IEP or 504 plan is twice exceptional (2e), and the ALPs and Special Education offices work with the school team. English learners identified Gifted or Advanced, or who exited English learner services within two years, are supported by the ALPs and English Language Development offices."
-    ]
+    ["yes","Honors, AP, IB, and dual enrollment","Gifted and Advanced students are encouraged to take rigorous courses. Course offerings vary from school to school, and school counselors can explain the options."],
+    ["yes","Early College Access Program (ECAP)","Students in grades 8 to 10 who are identified Gifted and Talented, with a cumulative unweighted GPA of 3.0 or higher, can take Anne Arundel Community College classes with no tuition or fees. Students under 16 must also meet the college's under 16 admission criteria. After age 16, GT identification is no longer required. In grades 8 to 10, students take one college course per term, up to 2 per year, and the courses cannot replace AACPS courses or count for high school credit. Funding is not available for the winter term. Questions go to ecap@aacc.edu or 410-777-2246. A grade below C ends the funding, and you can appeal."],
+    ["yes","Early College Access Program (ECAP) in grades 11 and 12","Students who meet the college and career readiness standard can take up to four tuition free courses a year at Anne Arundel Community College. Others need a 3.0 unweighted GPA (one course a semester), or a 2.0 GPA and age 16 for Signature pathway courses. A grade below C ends the funding, and you can appeal. Questions go to ecap@aacc.edu or 410-777-2246."],
+    ["yes","Twice exceptional and English learners","A student identified Gifted or Advanced who also has an IEP or 504 plan is twice exceptional (2e), and the ALPs and Special Education offices work with the school team. English learners identified Gifted or Advanced, or who exited English learner services within two years, are supported by the ALPs and English Language Development offices."]
    ],
    "k2":[
     [
@@ -286,7 +228,7 @@ const D={
   },
   "docUrl":"https://sites.google.com/aacps.org/advanced-learning-family-handb/home",
   "srcDocs":"the Advanced Learning Family Handbook",
-  "transfer":"Enroll in the neighborhood AACPS school first, then complete the online Transfer Student Seeking Gifted Services Form. The Advanced Learner Programs Office reviews the proof of prior identification, test scores, and transcripts, and tells the family and the principal. AACPS does not screen transfer students, so a student without a prior identification can submit transcripts, data, and a written reason for advanced placement. A decision can be appealed in writing within 10 business days to the Coordinator of Advanced Learning.",
+  "transfer":"Enroll in the neighborhood AACPS school first, then complete the online Transfer Student Seeking Gifted Services Form. The Advanced Learner Programs Office reviews the proof of prior identification, test scores, and transcripts, and tells the family and the principal. AACPS does not screen transfer students, so a student without a prior identification can submit transcripts, data, and a written reason for advanced placement. A decision can be appealed in writing within 10 business days to the Coordinator of Advanced Learning. Bring the test scores, because a GT letter alone is not accepted. If AACPS identified your child before, the identification comes back when your child enrolls again, so tell the school.",
   "contactSource":"msde-coordinators",
   "locator":{"url":"https://aacps-transpo.maps.arcgis.com/apps/instant/lookup/index.html?appid=ae0e61779b23489a86f49a4699b78bb0","kind":"addr"}
  },
@@ -332,948 +274,163 @@ const D={
    "transport":"Not stated on the pages we reviewed. Ask."
   },
   "schools":[
-   {
-    "name":"Baltimore Polytechnic Institute",
-    "note":"Ingenuity Project GAL lead: Shirley Ucol-Cobaria. Email as listed: SUcol@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Abbottston Elementary",
-    "note":"GAL lead: Deb Price. Email as listed: dsprice@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Academy for College and Career Exploration",
-    "note":"GAL lead: Abby Weeks. Email as listed: weeks@theacceschool.org or AAWeeks@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Achievement Academy at Harbor City High",
-    "note":"GAL lead: Jennifer Penn. Email as listed: jlpenn@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Arlington Elementary",
-    "note":"GAL lead: Amber Hopkins. Email as listed: amhopkins@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Armistead Gardens Elementary/Middle",
-    "note":"GAL lead: Gwen Gomez. Email as listed: gpost@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Arundel Elementary",
-    "note":"GAL lead: Meghan Scannell. Email as listed: mcscannell@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Augusta Fells Savage Institute of Visual Arts",
-    "note":"GAL lead: Cara Cassell. Email as listed: cbcassell@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore City College High",
-    "note":"International Baccalaureate. GAL lead: Kevin Barnett. Email as listed: KMBarnett@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore Design School",
-    "note":"GAL lead: Allyse Algarin & Shannon Hayes. Email as listed: aalgarin@bcps.k12.md.us & shayes01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore International Academy",
-    "note":"GAL lead: Henriette Sindjui & Tatiana Burgess. Email as listed: hnsindjui@bcps.k12.md.us & TABurgess@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore International Academy West",
-    "note":"GAL lead: Velma Taboada. Email as listed: vataboada@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore Leadership School for Young Women",
-    "note":"GAL lead: Keegan Cassady. Email as listed: kncassady@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore Montessori Public Charter School",
-    "note":"GAL lead: Shannon Jetter. Email as listed: sjeter@bcps.k12.md.us or shannon@baltimoremontessoricharter.org. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore Revolutionary Academy for Virtual Education",
-    "note":"GAL lead: Matt Lummel & Nicole Boston. Email as listed: mjlummel@bcps.k12.md.us & NKBoston@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Baltimore School for the Arts",
-    "note":"GAL lead: Alicia Tatum & Thomas Askey. Email as listed: amtatum@bcps.k12.md.us & taskey@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Barclay Elementary/Middle",
-    "note":"GAL lead: Alexia McCain. Email as listed: alotts@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Bard High School Early College",
-    "note":"GAL lead: Jak Schmitt. Email as listed: jgschmitt@bcps.k12.md.us or jschmitt@bhsec.bard.edu. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Bay-Brook Elementary/Middle",
-    "note":"GAL lead: Kelly Humble & Sarah Aguda & Matthew Levine. Email as listed: ksentinek@bcps.k12.md.us & saguda@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Beechfield Elementary/Middle",
-    "note":"GAL lead: NiShonta Beach. Email as listed: NLBeach@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Belmont Elementary",
-    "note":"GAL lead: Crystal Miles Ruffin & Aliema Kanu. Email as listed: cmiles-ruffin@bcps.k12.md.us & aekanu@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Benjamin Franklin High School at Masonville Cove",
-    "note":"GAL lead: Kristin Garrett & Daina Johnson. Email as listed: kkgarrett@bcps.k12.md.us & DJohnson02@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Billie Holiday Elementary",
-    "note":"GAL lead: Jenn Wendler & Hannah Soper. Email as listed: JLWendler@bcps.k12.md.us & HESoper@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Booker T. Washington Middle",
-    "note":"GAL lead: Rochele Chambers. Email as listed: RAChambers@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Callaway Elementary",
-    "note":"GAL lead: Regene White. Email as listed: RMWhite@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Calvin M. Rodwell Elementary/Middle",
-    "note":"GAL lead: Ellyn Boney & Alisha Ward. Email as listed: ecberkowitz@bcps.k12.md.us & adward@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Career Academy",
-    "note":"GAL lead: Shannon Stanton. Email as listed: Sstanton@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Carver Vocational-Technical High",
-    "note":"GAL lead: Jason Rose. Email as listed: jrose01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Cecil Elementary",
-    "note":"GAL lead: Ryan Kiel. Email as listed: rkiel@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Charles Carroll Barrister Elementary",
-    "note":"GAL lead: Margaret Propheter. Email as listed: MMPropheter@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Historic Cherry Hill Elementary/Middle",
-    "note":"GAL lead: Takira McMillan. Email as listed: fstakira@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"City Neighbors Charter School",
-    "note":"GAL lead: Kevin Chandler. Email as listed: KRChandler@bcps.k12.md.us or kchandler@cityneighbors.org. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"City Neighbors Hamilton",
-    "note":"GAL lead: Georgina Creamer. Email as listed: GMCreamer@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"City Neighbors High",
-    "note":"GAL lead: Brynn Toops. Email as listed: bstoops@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"City Springs Elementary/Middle",
-    "note":"GAL lead: Stevenson, Devin. Email as listed: dstevenson@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Claremont School",
-    "note":"The BCPS GAL leads list shows no lead for this program.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Clay Hill Public Charter School",
-    "note":"GAL lead: Erin Beuglass. Email as listed: ebeuglass@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Collington Square Elementary/Middle",
-    "note":"GAL lead: Erica Foote. Email as listed: EFoote@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Commodore John Rodgers Elementary/Middle",
-    "note":"GAL lead: Katharine Wolf & Ay Vinijkul. Email as listed: kwolf@bcps.k12.md.us & SVinijkul@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"ConneXions: A Community Based Arts School",
-    "note":"GAL lead: Kerwyn Barbour. Email as listed: KWBarbour@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Coppin Academy",
-    "note":"GAL lead: Marcia Grove. Email as listed: MMurray01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Creative City Public Charter School",
-    "note":"GAL lead: Oma Graham. Email as listed: osgraham@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Cross Country Elementary/Middle",
-    "note":"GAL lead: Katie Bishop. Email as listed: KAJenkins@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Crossroads School",
-    "note":"GAL lead: Ernest Jones. Email as listed: ERJones@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Curtis Bay Elementary",
-    "note":"GAL lead: Raina Somogyi. Email as listed: rsomogyi@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Dallas F. Nicholas, Sr. Elementary",
-    "note":"GAL lead: Tyhera Watts & Linda Singletary. Email as listed: twatts@bcps.k12.md.us & LSingletary01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Dickey Hill Elementary/Middle",
-    "note":"GAL lead: Lia Vance. Email as listed: lvance@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Digital Harbor High School",
-    "note":"GAL lead: James Peters. Email as listed: jepeters@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Dorothy I. Height Elementary",
-    "note":"GAL lead: Hollie Mincey & Gary Argiro. Email as listed: hnhood@bcps.k12.md.us & gargiro@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Dr. Bernard Harris, Sr. Elementary",
-    "note":"GAL lead: Lionell Leak. Email as listed: lrleak@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Dr. Nathan A. Pitts-Ashburton Elementary/Middle",
-    "note":"GAL lead: Nicole Ingram. Email as listed: NHankerson@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Dream Academy",
-    "note":"GAL lead: Danielle Long. Email as listed: dlong01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Eager Street Academy",
-    "note":"GAL lead: Laura D'Anna. Email as listed: ldanna@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Edmondson-Westside High",
-    "note":"GAL lead: Lynn Rhue. Email as listed: LRhue@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Elmer A. Henderson: A Johns Hopkins Partnership School",
-    "note":"GAL lead: Candice Russ. Email as listed: clruss@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Empowerment Academy",
-    "note":"GAL lead: Kimberly Patterson & Patricia Kelly. Email as listed: kcpatterson@bcps.k12.md.us & PKelly@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Excel Academy at Francis M. Wood High",
-    "note":"GAL lead: Monica Williams-Truitt. Email as listed: MWilliams-Truitt@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Fallstaff Elementary/Middle",
-    "note":"GAL lead: Nicole Merman & Jennifer James Henry. Email as listed: NMMerman@bcps.k12.md.us & JAJameshenry@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Federal Hill Preparatory Academy",
-    "note":"GAL lead: Jessica Baker & Apryl Lannigan. Email as listed: jrbaker01@bcps.k12.md.us & alannigan@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Forest Park High",
-    "note":"GAL lead: Kyle Eichman & Shalain Lewis. Email as listed: keichman@bcps.k12.md.us & slewis01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Fort Worthington Elementary/Middle",
-    "note":"GAL lead: Denise Clark. Email as listed: DAGreen01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Francis Scott Key Elementary/Middle",
-    "note":"GAL lead: Felicity Ross & Ashley Demski. Email as listed: fross@bcps.k12.md.us & ANDemski@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Franklin Square Elementary/Middle",
-    "note":"GAL lead: Taye Rucker & Allison Greco. Email as listed: trucker@bcps.k12.md.us & agreco@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Frederick Douglass High",
-    "note":"GAL lead: Danielle Bagonis. Email as listed: dbagonis@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Frederick Elementary",
-    "note":"GAL lead: Jodi-Ann Jones. Email as listed: jjjones@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Furley Elementary",
-    "note":"GAL lead: Mary Parizek. Email as listed: MEParizek@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Furman Templeton Preparatory Academy",
-    "note":"GAL lead: Kathy Benton. Email as listed: klbenton@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Gardenville Elementary",
-    "note":"GAL lead: Sandra Janes. Email as listed: sjanes@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Garrett Heights Elementary/Middle",
-    "note":"GAL lead: Christine Clark. Email as listed: cclark01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"George Washington Elementary",
-    "note":"GAL lead: Maia Delogu. Email as listed: mjdelogu@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Glenmount Elementary/Middle",
-    "note":"GAL lead: Christina Pollack. Email as listed: choleczy@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Govans Elementary",
-    "note":"GAL lead: Rebecca Wheeler. Email as listed: rwheeler@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Graceland Park/O'Donnell Heights Elementary/Middle",
-    "note":"GAL lead: Chandra Perkins & Lauren Andrews. Email as listed: crperkins@bcps.k12.md.us & lcandrews@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Green School of Baltimore",
-    "note":"GAL lead: Jessica Heley & Jose Hernandez. Email as listed: jess.heley@thegsb.org & jose.hernandez@thegsb.org or jheley@bcps.k12.md.us & jhernandez@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Green Street Academy",
-    "note":"GAL lead: Jessica Silva. Email as listed: jsilva@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Gwynns Falls Elementary",
-    "note":"GAL lead: Darlene Brown. Email as listed: DRBrown01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Hamilton Elementary/Middle",
-    "note":"GAL lead: Zaakira Muhammad & Sandra Knutson. Email as listed: zmuhammad@bcps.k12.md.us & seknutson@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Hampden Elementary/Middle",
-    "note":"GAL lead: Meredith Kroger & Colleen Everett. Email as listed: mkroger@bcps.k12.md.us & CCEverett@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Hampstead Hill Academy",
-    "note":"GAL lead: Laura Guitian. Email as listed: LMGuitian@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Harford Heights Elementary",
-    "note":"GAL lead: Hope Kimbrow & Julia Kennel. Email as listed: hakimbrow@bcps.k12.md.us & JBonkowski@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Harlem Park Elementary/Middle",
-    "note":"GAL lead: Margaret Benson & Andre Carr. Email as listed: mwbenson@bcps.k12.md.us & alcarr@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Hazelwood Elementary/Middle",
-    "note":"GAL lead: Theresa Cherry. Email as listed: tycherry@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Highlandtown Elementary/Middle #215",
-    "note":"GAL lead: Susan Moore & Karla Serrano. Email as listed: samoore@bcps.k12.md.us & kserrano@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Highlandtown Elementary/Middle #237",
-    "note":"GAL lead: Michelle Smith (Anthony Endler & Tanefa Wallace). Email as listed: MMSmith01@bcps.k12.md.us (abendler@bcps.k12.md.us & TWallace@bcps.k12.md.us). From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Hilton Elementary",
-    "note":"GAL lead: Chanee Robinson. Email as listed: cpgranger@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Historic Samuel Coleridge-Taylor Elementary",
-    "note":"GAL lead: Emily Cupps. Email as listed: ERCupps@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Holabird Academy",
-    "note":"GAL lead: Samantha Gergela (overall) & Katlyn Finke (PK-3) & Katie Webb (4-6) & Donna Rineholt (7-8). Email as listed: SRSines@bcps.k12.md.us & kngutshall@bcps.k12.md.us & kwebb@bcps.k12.md.us & drineholt@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Home and Hospital Program",
-    "note":"The BCPS GAL leads list shows no lead for this program.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"James McHenry Elementary/Middle",
-    "note":"GAL lead: Renee Samuel & Maddy Waters. Email as listed: rfsamuel@bcps.k12.md.us & MWaters@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"John Ruhrah Elementary/Middle",
-    "note":"GAL lead: Blakely Deutsch. Email as listed: BDGlotfelty@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Johnston Square Elementary",
-    "note":"GAL lead: Shannon Lee. Email as listed: SALee@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Joseph C. Briscoe Academy",
-    "note":"GAL lead: Andrea Nish. Email as listed: annish@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Katherine Johnson Global Academy",
-    "note":"GAL lead: Rob Novak. Email as listed: rsnovak@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"KIPP Harmony Academy",
-    "note":"GAL lead: Tamaria Crossdale & Brad Nornhold. Email as listed: tcrossdale@kippbaltimore.org & bnornhold@kippbaltimore.org or tcrossdale@bcps.k12.md.us & bnornhold@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026. KIPP Baltimore's gifted page (updated October 30, 2025) says KIPP Harmony Academy serves PreK to grade 5 and KIPP Ujima Village Academy serves grades 6 to 8. All kindergarteners take the NNAT3 by the end of December, gifted students in grades 1 to 5 are grouped in GAL cluster homerooms, and middle school students can take honors courses, the Advanced Math Program (Algebra I in grade 8), and Advanced Reading Comprehension (English I in grade 9). General contact: info@kippbaltimore.org or 443-642-2027.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"KIPP Ujima Village Academy",
-    "note":"KIPP Baltimore's gifted page (updated October 30, 2025) says KIPP Harmony Academy serves PreK to grade 5 and KIPP Ujima Village Academy serves grades 6 to 8. All kindergarteners take the NNAT3 by the end of December, gifted students in grades 1 to 5 are grouped in GAL cluster homerooms, and middle school students can take honors courses, the Advanced Math Program (Algebra I in grade 8), and Advanced Reading Comprehension (English I in grade 9). General contact: info@kippbaltimore.org or 443-642-2027.",
-    "url":"https://kippbaltimore.org/gifted-advanced-academics/",
-    "urlLabel":"KIPP Baltimore gifted page"
-   },
-   {
-    "name":"Lakeland Elementary/Middle",
-    "note":"GAL lead: Eileen Merriman. Email as listed: emerriman@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Lakewood Elementary",
-    "note":"GAL lead: Marite Zanzola. Email as listed: mzanzola@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Leith Walk Elementary/Middle",
-    "note":"GAL lead: Nicole Hall. Email as listed: NHall@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Liberty Elementary",
-    "note":"GAL lead: Candance James & Charita Bryant. Email as listed: CAJames01@bcps.k12.md.us & CBryant01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Lillie May Carroll Jackson School",
-    "note":"GAL lead: Nikia Reynolds. Email as listed: NSReynolds@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Lois T. Murray Elementary/Middle",
-    "note":"GAL lead: Leslie Diaz. Email as listed: ljdiaz01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Maree Garnett Farring Elementary/Middle",
-    "note":"GAL lead: Hannah Scinta & Anna Curtis. Email as listed: hmscinta@bcps.k12.md.us, ACurtis@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Margaret Brent Elementary/Middle",
-    "note":"GAL lead: Amber Wood. Email as listed: ARWood@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Mary Ann Winterling Elementary at Bentalou",
-    "note":"GAL lead: Brianna Punte. Email as listed: BFPunte@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Mary E. Rodman Elementary",
-    "note":"GAL lead: Lisa Harrison. Email as listed: ldharrison@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Matthew A. Henson Elementary",
-    "note":"GAL lead: Tashawna King. Email as listed: TVKing@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Medfield Heights Elementary",
-    "note":"GAL lead: Megan Waller. Email as listed: mepingel@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Mergenthaler Vocational-Technical High",
-    "note":"GAL lead: Jessica Stith. Email as listed: jstith@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Middle Alternative Program",
-    "note":"GAL lead: Marie Rebecca Rayos. Email as listed: Mtrayos@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Midtown Academy",
-    "note":"GAL lead: Donna Dean. Email as listed: djdean@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Montebello Elementary/Middle",
-    "note":"GAL lead: Jaki McNeil & Tara Singleton Welch. Email as listed: jmcneil@bcps.k12.md.us & tssingletonwelch@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Moravia Park Elementary",
-    "note":"GAL lead: Jeannine Disviscour. Email as listed: JADisviscour@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Morrell Park Elementary/Middle",
-    "note":"GAL lead: April Scott. Email as listed: ascott01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Mount Royal Elementary/Middle",
-    "note":"GAL lead: Erica Dunston. Email as listed: esdunston@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Mount Washington School",
-    "note":"GAL lead: Robyn Ford & Natyra Blount. Email as listed: raford@bcps.k12.md.us & nlblount@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"National Academy Foundation",
-    "note":"GAL lead: Fandreia Bowman. Email as listed: FBowman@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"North Bend Elementary/Middle",
-    "note":"GAL lead: Tiffany Verhoosel. Email as listed: trverhoosel@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Northwood Elementary",
-    "note":"GAL lead: Amber Kilcoyne & Bridget Ochs. Email as listed: akilcoyne@bcps.k12.md.us & BWalters@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Park Heights Academy",
-    "note":"GAL lead: Stephanie Cook. Email as listed: stcook@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Patterson High",
-    "note":"GAL lead: Hannah Scouten. Email as listed: HGScouten@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Patterson Park Public Charter School",
-    "note":"GAL lead: Leroy Smith. Email as listed: LASmith01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Paul Laurence Dunbar High",
-    "note":"GAL lead: Meredith Maddox. Email as listed: msmaddox@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Pimlico Elementary/Middle",
-    "note":"GAL lead: Thomas Judd. Email as listed: twjudd@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"P-TECH at Carver Vocational-Technical High School",
-    "note":"GAL lead: Jason Rose. Email as listed: jrose01@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"P-TECH at Digital",
-    "note":"GAL lead: James Peters. Email as listed: jepeters@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"P-TECH at Paul Laurence Dunbar High School",
-    "note":"GAL lead: Meredith Maddox. Email as listed: msmaddox@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Reach! Partnership School",
-    "note":"GAL lead: Anita Snyder. Email as listed: amontes@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Reginald F. Lewis High",
-    "note":"GAL lead: Gracie Shewell. Email as listed: CGShewell@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Renaissance Academy",
-    "note":"GAL lead: LaCrystal Wiggins. Email as listed: lcforeman@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Robert W. Coleman Elementary",
-    "note":"GAL lead: Lakia Wilson. Email as listed: lcolter@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Roland Park Elementary/Middle",
-    "note":"GAL lead: Kristen McGinness. Email as listed: KBMcGinness@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Rosemont Elementary/Middle",
-    "note":"GAL lead: DaMariah Jones. Email as listed: DRJones@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Sandtown-Winchester Achievement Academy",
-    "note":"GAL lead: Genevieve Bandas & Mila Aguas. Email as listed: GBandas@bcps.k12.md.us & MAguas@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Sharp-Leadenhall Elementary/Middle",
-    "note":"GAL lead: Michelle Hiegel. Email as listed: mbrennan@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Sinclair Lane Elementary",
-    "note":"GAL lead: Taresa Crawford & Travis Swaney. Email as listed: TWright01@bcps.k12.md.us & TSwaney@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Southwest Baltimore Community School",
-    "note":"GAL lead: Arya Espahbodi. Email as listed: AEspahbodi@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Stadium School",
-    "note":"GAL lead: TriShanna Blake. Email as listed: TKBlake@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Success Academy (East & West)",
-    "note":"GAL lead: James Sargent. Email as listed: jpsargent@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Tench Tilghman Elementary/Middle",
-    "note":"GAL lead: Melinda Bowersox. Email as listed: mbowersox@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"The Belair-Edison School",
-    "note":"GAL lead: Courtney Weimer (elem) & Lindsay Fitzpatrick (sec). Email as listed: CMMarlatt@bcps.k12.md.us or cweimer@afyabaltimore.org & lfitzpatrick@afyabaltimore.org or lefitzpatrick@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Thomas Johnson Elementary/Middle",
-    "note":"GAL lead: Lindsey Labar. Email as listed: LMLabar@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Tunbridge Public Charter School",
-    "note":"GAL lead: Karen Golimowska. Email as listed: kgolimowska@afyabaltimore.org. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Vanguard Collegiate Middle",
-    "note":"GAL lead: April Edwards. Email as listed: AMEdwards@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Violetville Elementary/Middle",
-    "note":"GAL lead: Tiarra Zollicoffer & Kianga McKinney. Email as listed: tczollicoffer@bcps.k12.md.us & ktmckinney@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Vivien T. Thomas Medical Arts Academy",
-    "note":"GAL lead: Trish Singleterry. Email as listed: TNSingleterry@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Walter P. Carter Elementary/Middle",
-    "note":"GAL lead: Shanell Bryant. Email as listed: SLBryant@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Waverly Elementary/Middle",
-    "note":"GAL lead: John Glatz. Email as listed: JJGlatz@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Western High",
-    "note":"GAL lead: Monica Dailey & Jemima Buchanan Carter. Email as listed: mdailey@bcps.k12.md.us & jbuchanan@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Westport Academy",
-    "note":"GAL lead: Antainez Keene Graham. Email as listed: ADKeenegraham@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Wildwood Elementary/Middle",
-    "note":"GAL lead: Tylia Worthington & Fametta Jackson. Email as listed: taworthington@bcps.k12.md.us & FCJackson@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"William Paca Elementary",
-    "note":"GAL lead: Abeni Amidu. Email as listed: AFAmidu@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"William S. Baer School",
-    "note":"GAL lead: Zulema Sockwell Moore. Email as listed: ZSockwell@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Windsor Hills Elementary/Middle",
-    "note":"GAL lead: Benjamin Blackburn. Email as listed: blblackburn@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Wolfe Street Academy",
-    "note":"GAL lead: Ashley Green. Email as listed: atgreen@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Woodhome Elementary/Middle",
-    "note":"GAL lead: Elaina Gomez-Alcala. Email as listed: ecgomez-alcala@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Yorkwood Elementary",
-    "note":"GAL lead: Ruanne Bongon. Email as listed: rbongon@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   },
-   {
-    "name":"Youth Opportunity",
-    "note":"GAL lead: Federico Adams. Email as listed: fradams@bcps.k12.md.us. From the BCPS GAL leads list for 2025 to 2026, checked September 2026.",
-    "url":"https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3843/Bcps/29851d77-7690-42fe-98d4-570d69f0eaf5/GAL_Leads_Listing_for_Website_2025-2026_-_Denn.pdf",
-    "urlLabel":"BCPS GAL leads list"
-   }
+   {"name":"Baltimore Polytechnic Institute","note":"GAL lead: Shirley Ucol. Email as listed: SUcol@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Abbottston Elementary","note":"GAL lead: Sarah Beachy. Email as listed: SBBeachy@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Academy for College and Career Exploration","note":"GAL lead: Abby Weeks. Email as listed: aaweeks@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Achievement Academy at Harbor City High","note":"GAL lead: Kyle Gatchalian. Email as listed: KMGatchalian@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Arlington Elementary","note":"GAL lead: Amber Hopkins. Email as listed: amhopkins@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Armistead Gardens Elementary/Middle","note":"GAL lead: Gwen Gomez. Email as listed: GPost@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Arundel Elementary","note":"GAL lead: Meghan Scannell. Email as listed: mcscannell@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Augusta Fells Savage Institute of Visual Arts","note":"GAL lead: Harper Gambill. Email as listed: HWGambill@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore City College High","note":"International Baccalaureate. GAL lead: S. Jeanblanc. Email as listed: SEHeinrich@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore Design School","note":"GAL lead: Allyse Algarin. Email as listed: aalgarin@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore International Academy","note":"GAL lead: Henriette Sindjui & Fanmao Meng. Email as listed: HNSindjui@bcps.k12.md.us & fmeng@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore International Academy West","note":"GAL lead: Velma Taboada. Email as listed: VATaboada@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore Leadership School for Young Women","note":"GAL lead: Kevin Dixon. Email as listed: Kadixon@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore Montessori Public Charter School","note":"GAL lead: Blake Lyle & Eboni Zook. Email as listed: bplyle@bcps.k12.md.us & EZook@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore Revolutionary Academy for Virtual Education","note":"GAL lead: Matthew Lummel. Email as listed: mjlummel@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Baltimore School for the Arts","note":"GAL lead: Alicia Tatum. Email as listed: amtatum@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Barclay Elementary/Middle","note":"GAL lead: Danielle Bagonis. Email as listed: dbagonis@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Bard High School Early College","note":"GAL lead: Arnetta Young. Email as listed: AYoung04@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Bay-Brook Elementary/Middle","note":"GAL lead: April Mongan. Email as listed: admongan@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Beechfield Elementary/Middle","note":"GAL lead: Melissa Kline. Email as listed: MDKline@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Belmont Elementary","note":"GAL lead: Crystal Miles Ruffin & Davon Lilly. Email as listed: CMiles-Ruffin@bcps.k12.md.us & dlilly@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Benjamin Franklin High School at Masonville Cove","note":"GAL lead: Kristian Garrett. Email as listed: kkgarrett@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Billie Holiday Elementary","note":"GAL lead: Jenn Wendler. Email as listed: JLWendler@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Booker T. Washington Middle","note":"GAL lead: Timothy Arbuckle. Email as listed: TBArbuckle@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Callaway Elementary","note":"GAL lead: Regene White. Email as listed: rmwhite@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Calvin M. Rodwell Elementary/Middle","note":"GAL lead: Ellyn Berkowitz & Zabrina Harris. Email as listed: ECBerkowitz@bcps.k12.md.us & ZHarris@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Career Academy","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Carver Vocational-Technical High","note":"GAL lead: Jason Rose. Email as listed: JRose01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Cecil Elementary","note":"GAL lead: Ryan Kiel. Email as listed: rkiel@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Charles Carroll Barrister Elementary","note":"GAL lead: Camille Greaney. Email as listed: CRGreaney@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Historic Cherry Hill Elementary/Middle","note":"GAL lead: Quanya Williams. Email as listed: qwilliams@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"City Neighbors Charter School","note":"GAL lead: Adia Cummings & Desmond Rudd. Email as listed: acummings@cityneighbors.org & drudd@cityneighbors.org. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"City Neighbors Hamilton","note":"GAL lead: Georgina Kramer. Email as listed: GMCreamer@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"City Neighbors High","note":"GAL lead: Brynn Toops. Email as listed: bstoops@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"City Springs Elementary/Middle","note":"GAL lead: Emily Abel. Email as listed: elgarrish@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Claremont School","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Clay Hill Public Charter School","note":"GAL lead: Jenna Adams. Email as listed: jradams@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Collington Square Elementary/Middle","note":"GAL lead: Monique Carr. Ask the school office for contact details. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Commodore John Rodgers Elementary/Middle","note":"GAL lead: Katie Wolf. Email as listed: KWolf@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"ConneXions: A Community Based Arts School","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Coppin Academy","note":"GAL lead: Marcia Grove. Email as listed: MMurray01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Creative City Public Charter School","note":"GAL lead: Clare Gilmore. Email as listed: CLgilmore01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Cross Country Elementary/Middle","note":"GAL lead: Katie Bishop. Email as listed: KAJenkins@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Crossroads School","note":"GAL lead: Ernest Jones. Email as listed: ERJones@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Curtis Bay Elementary","note":"GAL lead: Raina Somogyi & Kate Amberger. Email as listed: rsomogyi@bcps.k12.md.us & kbamberger@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Dallas F. Nicholas, Sr. Elementary","note":"GAL lead: Tyhera Watts. Email as listed: TWatts@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Dickey Hill Elementary/Middle","note":"GAL lead: Lia Vance. Email as listed: lvance@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Digital Harbor High School","note":"GAL lead: Charlie Roberts. Email as listed: CARoberts@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Dorothy I. Height Elementary","note":"GAL lead: Holly Hood-Mincey. Email as listed: hnhood@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Dr. Bernard Harris, Sr. Elementary","note":"GAL lead: Brandi Worley. Email as listed: BAWorley@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Dr. Nathan A. Pitts-Ashburton Elementary/Middle","note":"GAL lead: Dr. Tami James. Email as listed: thatcher-james@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Dream Academy","note":"GAL lead: Danielle Long. Email as listed: DLong01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Eager Street Academy","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Edmondson-Westside High","note":"GAL lead: Aliza Zenilman. Email as listed: AHZenilman@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Elmer A. Henderson: A Johns Hopkins Partnership School","note":"GAL lead: Jessalyn Timson. Email as listed: sltimson@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Empowerment Academy","note":"GAL lead: Patricia Kelly. Email as listed: Pkelly@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Excel Academy at Francis M. Wood High","note":"GAL lead: Ashlee Faulcon. Email as listed: ALFaulcon@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Fallstaff Elementary/Middle","note":"GAL lead: Marilyn Nugent. Email as listed: MNugent@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Federal Hill Preparatory Academy","note":"GAL lead: Jessica Baker & Apryl Lannigan. Email as listed: jrbaker01@bcps.k12.md.us & ALannigan@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Forest Park High","note":"GAL lead: Andy Renteria. Email as listed: AERenteria@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Fort Worthington Elementary/Middle","note":"GAL lead: Denise Clark. Email as listed: DAGreen01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Francis Scott Key Elementary/Middle","note":"GAL lead: Felicity Ross & Ashley Demski. Email as listed: fross@bcps.k12.md.us & andemski@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Franklin Square Elementary/Middle","note":"GAL lead: Taye Rucker. Email as listed: trucker@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Frederick Douglass High","note":"GAL lead: Daniel Parsons. Email as listed: DDParsons@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Frederick Elementary","note":"GAL lead: Jodi Jones. Email as listed: jodi.jones@wearefrederick.org. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Furley Elementary","note":"GAL lead: Margaret Benson. Email as listed: mwbenson@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Furman Templeton Preparatory Academy","note":"GAL lead: Kathy Benton. Email as listed: KLBenton@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Gardenville Elementary","note":"GAL lead: Tenille Garrison. Email as listed: Tgarrison@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Garrett Heights Elementary/Middle","note":"GAL lead: Christine Clark. Email as listed: CClark01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"George Washington Elementary","note":"GAL lead: Maia Delogu. Email as listed: mjdelogu@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Glenmount Elementary/Middle","note":"GAL lead: Christina Pollack & Deonta Grice. Email as listed: choleczy@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Govans Elementary","note":"GAL lead: Rebecca Wheeler. Email as listed: RWheeler@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Graceland Park/O'Donnell Heights Elementary/Middle","note":"GAL lead: Lauren Andrews. Email as listed: LCAndrews@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Green School of Baltimore","note":"GAL lead: Jess Heley & Jose Hernandez. Email as listed: jess.heley@thegsb.org & Jose.hernandez@thegsb.org. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Green Street Academy","note":"GAL lead: Madeline Large. Email as listed: MALarge@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Gwynns Falls Elementary","note":"GAL lead: Ulrica Berry & Tanniece Chinn. Email as listed: UBerry@bcps.k12.md.us & TChinn01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Hamilton Elementary/Middle","note":"GAL lead: Sandra Knutson. Email as listed: seknutson@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Hampden Elementary/Middle","note":"GAL lead: Meredith Kroger. Email as listed: MKroger@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Hampstead Hill Academy","note":"GAL lead: Amanda Kowalik. Email as listed: akowalik@hha47.org. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Harford Heights Elementary","note":"GAL lead: Hope Kimbrow. Email as listed: HAKimbrow@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Harlem Park Elementary/Middle","note":"GAL lead: Angela Franklin & Kimberly Felton & Sanora Dutton & Dr. Ashley Battle. Email as listed: ARFranklin01@bcps.k12.md.us & Kfelton@bcps.k12.md.us & SLDutton@bcps.k12.md.us & ABattle@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Hazelwood Elementary/Middle","note":"GAL lead: Erica Foote. Email as listed: EFoote@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Highlandtown Elementary/Middle #215","note":"GAL lead: Susan Moore. Email as listed: SAMoore@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Highlandtown Elementary/Middle #237","note":"GAL lead: Dr. Lisa Calicchia & Shaleshae March. Email as listed: lcalicchia@bcps.k12.md.us & SJMarch@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Hilton Elementary","note":"GAL lead: Larissa Bagley-Shaw. Email as listed: LBagley@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Historic Samuel Coleridge-Taylor Elementary","note":"GAL lead: Emily Cupps. Email as listed: ercupps@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Holabird Academy","note":"GAL lead: Samantha Sines Gergela. Email as listed: SRSines@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Home and Hospital Program","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"James McHenry Elementary/Middle","note":"GAL lead: Renee Samuel. Email as listed: RFSamuel@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"John Ruhrah Elementary/Middle","note":"GAL lead: Blakely Deutsch. Email as listed: BDGlotfelty@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Johnston Square Elementary","note":"GAL lead: Amber Seriki. Email as listed: acseriki@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Joseph C. Briscoe Academy","note":"GAL lead: Andrea Nish. Email as listed: ANNish@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Katherine Johnson Global Academy","note":"GAL lead: Alexus Applegate. Email as listed: AApplegate@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"KIPP Harmony Academy","note":"GAL lead: C. Wells & B. Nornhold & T. Crossdale. Email as listed: cwells@kippbaltimore.org & bnornhold@kippbaltimore.org & tcrossdale@kippbaltimore.org. From the BCPS GAL leads list for 2026 to 2027, checked December 2026. KIPP Baltimore's gifted page (updated October 30, 2025) says KIPP Harmony Academy serves PreK to grade 5 and KIPP Ujima Village Academy serves grades 6 to 8. All kindergarteners take the NNAT3 by the end of December, gifted students in grades 1 to 5 are grouped in GAL cluster homerooms, and middle school students can take honors courses, the Advanced Math Program (Algebra I in grade 8), and Advanced Reading Comprehension (English I in grade 9). General contact: info@kippbaltimore.org or 443-642-2027.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"KIPP Ujima Village Academy","note":"KIPP Baltimore's gifted page (updated October 30, 2025) says KIPP Harmony Academy serves PreK to grade 5 and KIPP Ujima Village Academy serves grades 6 to 8. All kindergarteners take the NNAT3 by the end of December, gifted students in grades 1 to 5 are grouped in GAL cluster homerooms, and middle school students can take honors courses, the Advanced Math Program (Algebra I in grade 8), and Advanced Reading Comprehension (English I in grade 9). General contact: info@kippbaltimore.org or 443-642-2027.","url":"https://kippbaltimore.org/gifted-advanced-academics/","urlLabel":"KIPP Baltimore gifted page"},
+   {"name":"Lakeland Elementary/Middle","note":"GAL lead: Eileen Merriman. Email as listed: emerriman@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Lakewood Elementary","note":"GAL lead: Shawn McKay. Email as listed: smckay01@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Leith Walk Elementary/Middle","note":"GAL lead: Nicole Hall. Email as listed: NHall@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Liberty Elementary","note":"GAL lead: Candace James & Manisha Sapkota. Email as listed: Cajames01@bcps.k12.md.us & MSapkota@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Lillie May Carroll Jackson School","note":"GAL lead: Nikia Reynolds. Email as listed: nsreynolds@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Lois T. Murray Elementary/Middle","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Maree Garnett Farring Elementary/Middle","note":"GAL lead: Chasity Nicoli. Email as listed: cnicoli@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Margaret Brent Elementary/Middle","note":"GAL lead: Amber Wood. Email as listed: ARWood@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Mary Ann Winterling Elementary at Bentalou","note":"GAL lead: Brianna Punte. Email as listed: BFPunte@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Mary E. Rodman Elementary","note":"GAL lead: Lisa Harrison. Email as listed: ldharrison@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Matthew A. Henson Elementary","note":"GAL lead: Megan Prutzer. Email as listed: MLPrutzer@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Medfield Heights Elementary","note":"GAL lead: Megan Waller. Email as listed: mepingel@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Mergenthaler Vocational-Technical High","note":"GAL lead: Jessica Stith. Email as listed: JStith@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Middle Alternative Program","note":"GAL lead: L. Wilson. Email as listed: LWilson04@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Midtown Academy","note":"GAL lead: Donna Dean. Email as listed: DJDean@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Montebello Elementary/Middle","note":"GAL lead: Tara Singleton-Welch. Email as listed: tssingletonwelch@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Moravia Park Elementary","note":"GAL lead: Jeanine Disviscour. Email as listed: JADisviscour@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Morrell Park Elementary/Middle","note":"GAL lead: Kimberly Spears. Email as listed: KHSpears@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Mount Royal Elementary/Middle","note":"GAL lead: Erica Dunston. Email as listed: esdunston@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Mount Washington School","note":"GAL lead: Lee Homesley. Email as listed: LWHomesley@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"National Academy Foundation","note":"GAL lead: Latonya Donaldson. Email as listed: LADonaldson@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"North Bend Elementary/Middle","note":"GAL lead: Abbie Johnson. Email as listed: aljohnson@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Northwood Elementary","note":"GAL lead: Amber Kilcoyne. Email as listed: Akilcoyne@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Park Heights Academy","note":"GAL lead: Ebony Allen. Email as listed: EOwens@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Patterson High","note":"GAL lead: Hannah Scouten. Email as listed: HGScouten@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Patterson Park Public Charter School","note":"GAL lead: Janet Pinkett. Email as listed: Janet.Pinkett@bluebirdnet.org. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Paul Laurence Dunbar High","note":"GAL lead: Meredith Maddox. Email as listed: MSMaddox@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Pimlico Elementary/Middle","note":"GAL lead: Thomas Judd. Email as listed: twjudd@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"P-TECH at Carver Vocational-Technical High School","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"P-TECH at Digital","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"P-TECH at Paul Laurence Dunbar High School","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Reach! Partnership School","note":"GAL lead: Anita Snyder. Email as listed: amontes@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Reginald F. Lewis High","note":"GAL lead: Gracie Murray. Email as listed: CGShewell@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Renaissance Academy","note":"GAL lead: LaCrystal Wiggins. Email as listed: LCForeman@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Robert W. Coleman Elementary","note":"GAL lead: Lakia Wilson. Email as listed: LColter@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Roland Park Elementary/Middle","note":"GAL lead: Kristen McGinness. Email as listed: KBMcGinness@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Rosemont Elementary/Middle","note":"GAL lead: DaMariah Jones. Email as listed: drjones@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Sandtown-Winchester Achievement Academy","note":"GAL lead: Esme Bentil. Email as listed: EBentilDawson@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Sharp-Leadenhall Elementary/Middle","note":"GAL lead: Michelle Hiegel. Email as listed: mbrennan@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Sinclair Lane Elementary","note":"GAL lead: Tiffany Friend. Email as listed: TBurton@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Southwest Baltimore Community School","note":"GAL lead: Caitlin Smith. Email as listed: csmith05@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Stadium School","note":"GAL lead: Bahiya Augustin. Email as listed: baugustin@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Success Academy (East & West)","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Tench Tilghman Elementary/Middle","note":"GAL lead: Melinda Bowersox. Email as listed: MBowersox@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"The Belair-Edison School","note":"GAL lead: Lindsay Fitzpatrick. Email as listed: LEFitzpatrick@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Thomas Johnson Elementary/Middle","note":"GAL lead: Lindsay Labar. Email as listed: lmlabar@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Tunbridge Public Charter School","note":"GAL lead: Karen Golimowska. Email as listed: kaporter@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Vanguard Collegiate Middle","note":"GAL lead: Chandra Perkins. Email as listed: CRPerkins@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Violetville Elementary/Middle","note":"GAL lead: Misha Johnson. Email as listed: MOBazemore@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Vivien T. Thomas Medical Arts Academy","note":"GAL lead: Trish Singleterry & Virgilio Alcayde. Email as listed: TNSingleterry@bcps.k12.md.us & VAlcayde@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Walter P. Carter Elementary/Middle","note":"GAL lead: Shanell Bryant. Email as listed: SLBryant@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Waverly Elementary/Middle","note":"GAL lead: John Glatz. Email as listed: jjglatz@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Western High","note":"GAL lead: Brittany Horne. Email as listed: bjhorne@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Westport Academy","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Wildwood Elementary/Middle","note":"GAL lead: Trevea Lambirth & Gillian DiMuzio. Email as listed: TNPaschall@bcps.k12.md.us & GDiMuzio@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"William Paca Elementary","note":"GAL lead: Abeni Amidu. Email as listed: AFAmidu@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"William S. Baer School","note":"GAL lead: Zulema Sockwell-Moore. Email as listed: ZSockwell@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Windsor Hills Elementary/Middle","note":"GAL lead: Ben Blackburn. Email as listed: blblackburn@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Wolfe Street Academy","note":"GAL lead: Ashley Green. Email as listed: ATGreen@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Woodhome Elementary/Middle","note":"GAL lead: Nicole Butler. Email as listed: Nabutler@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Yorkwood Elementary","note":"GAL lead: Ruanne Bongon. Email as listed: Rbongon@bcps.k12.md.us. From the BCPS GAL leads list for 2026 to 2027, checked December 2026.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"},
+   {"name":"Youth Opportunity","note":"The BCPS GAL leads list for 2026 to 2027 names no one for this school. Ask the school office who handles GT.","url":"https://cityschools2013-my.sharepoint.com/:x:/g/personal/aclough_bcps_k12_md_us/IQDQ7i4r5qXKT7aorvET4Nm2AWnyKea3FdmicJ6rRowpHIY","urlLabel":"BCPS GAL leads list"}
   ],
   "appeal":{
    "days":15,
@@ -1285,11 +442,17 @@ const D={
   },
   "srcDocs":"Regulation IHBB-RA",
   "url":"https://www.baltimorecityschools.org/page/gifted-and-advanced-learning",
+  "transfer":[
+   "Students who enroll after kindergarten can take the ability screener once they are placed in a school.",
+   "This school system's pages do not say whether an identification from elsewhere carries over."
+  ],
   "screening":[
    "Every kindergartner is screened in the first semester with the NNAT3.",
    "After kindergarten, achievement data can trigger screening.",
    "Three tiers: Talent Development (NNAT3 75th to 99th percentile), Advanced (80th to 89th on ability and achievement), and Gifted (90th to 99th on both).",
-   "Parents, students, or teachers can request identification with the online form at any grade."
+   "When a score falls just below a cutoff, the district can consider homelessness, special education, trauma, poverty, or learning English.",
+   "Parents, students, or teachers can request identification with the online form at any grade.",
+   "Once a child is identified, the level is not taken away, and it can move up."
   ],
   "fulltime":"No full-time GT classroom. Advanced Academics middle schools and the Ingenuity Project are selective programs through the school choice process, starting in grade 6; formal GAL identification is not required.",
   "contact":[
@@ -1300,35 +463,25 @@ const D={
    ["IB coordinators",[{"name":"John Neubauer","email":"JJNeubauer@bcps.k12.md.us","role":"PYP, MYP, DP"}]]
   ],
   "grades":{
-   "35":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
+   "35":[
+    ["ask","SENG parent group and monthly office hours","Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
+    ["yes","Individualized Learning Plan (ILP)","Written with the GAL lead, teachers, parents, and the student within three months of identification, reviewed each year, with progress updates each quarter. The plan covers academic, social, and emotional support."],
     ["yes","Cluster grouping with enrichment","Jacob's Ladder, Project M2 and M3, William and Mary units, and Renzulli Learning."],
-    [
-     "yes",
-     "Talent Mentoring Program (grade 3)",
-     "University of Maryland School of Medicine mentors work with students for about an hour a week over the school year, and each school has a program liaison."
-    ],
+    ["yes","Talent Mentoring Program (grade 3)","University of Maryland School of Medicine mentors work with students for about an hour a week over the school year, and each school has a program liaison. Only some schools take part, so ask the GAL lead about yours."],
     ["ask","Advanced Academics and Ingenuity Project","Grade 5 students apply through middle school choice."],
-    [
-     "ask",
-     "Whole grade or subject acceleration",
-     "Whole grade requests go to the Teaching and Learning Office. Subject acceleration needs its approval before placement. Use the online forms on the GAL page (English, French, Spanish)."
-    ]
+    ["ask","Whole grade or subject acceleration","Whole grade requests go to the Teaching and Learning Office. Subject acceleration needs its approval before placement. Use the online forms on the GAL page (English, French, Spanish)."]
    ],
-   "68":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
-    [
-     "yes",
-     "Honors in all core subjects",
-     "Identified Gifted and Advanced students must be invited. Other students can qualify with a test score above grade level, a final grade of 85 or higher, or 85 or higher on an end of course assessment, plus an interest survey and consultation."
-    ],
+   "68":[
+    ["ask","SENG parent group and monthly office hours","Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
+    ["yes","Individualized Learning Plan (ILP)","Written with the GAL lead, teachers, parents, and the student within three months of identification, reviewed each year, with progress updates each quarter. The plan covers academic, social, and emotional support."],
+    ["yes","Honors in all core subjects","Identified Gifted and Advanced students must be invited. Other students can qualify with a test score above grade level, a final grade of 85 or higher, or 85 or higher on an end of course assessment, plus an interest survey and consultation."],
     ["yes","Advanced Academics schools and the Ingenuity Project","Selective, by application through school choice."],
     ["ask","Subject acceleration or credit by exam","Request through the GAL page."]
    ],
-   "912":[["ask", "SENG parent group and monthly office hours", "Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
-    [
-     "yes",
-     "Honors and AP at all high schools",
-     "Every high school must offer honors and AP or IB. Students not identified can qualify with an 85 or higher, MCAP level 5, or a PSAT or SAT score of 560 or higher."
-    ],
+   "912":[
+    ["ask","SENG parent group and monthly office hours","Live Baltimore reported on May 16, 2025 that the Gifted and Advanced Learning office facilitates a Supporting the Emotional Needs of the Gifted (SENG) parent group, holds virtual office hours for GAL families on the third Tuesday of every month, and hosts Get to Know Gifted events during the school year. City Schools' own pages don't list these, so ask the GAL office for current dates."],
+    ["yes","Individualized Learning Plan (ILP)","Written with the GAL lead, teachers, parents, and the student within three months of identification, reviewed each year, with progress updates each quarter. The plan covers academic, social, and emotional support."],
+    ["yes","Honors and AP at all high schools","Every high school must offer honors and AP or IB. Students not identified can qualify with an 85 or higher, MCAP level 5, or a PSAT or SAT score of 560 or higher."],
     ["yes","Ingenuity Project at Baltimore Polytechnic Institute",""],
     ["yes","International Baccalaureate at Baltimore City College",""],
     ["yes","Dual enrollment and mentorships",""]
@@ -2319,13 +1472,8 @@ const D={
    "transport":"Only inside each program's transportation zone, from pickup points at schools."
   },
   "dates":[
-   {
-    "label":"Magnet applications for 2027 to 2028 (decisions come January 8, 2027, for elementary and middle, February 19, 2027, for high school)",
-    "start":"2026-09-15T12:00:00",
-    "startText":"September 15, 2026, at noon",
-    "end":"2026-10-20T13:00:00",
-    "endText":"October 20, 2026, at 1 p.m."
-   }
+   {"label":"Magnet applications for 2027 to 2028 (decisions come January 8, 2027, for elementary and middle, February 19, 2027, for high school)","start":"2026-09-15T12:00:00","startText":"September 15, 2026, at noon","end":"2026-10-20T13:00:00","endText":"October 20, 2026, at 1 p.m."},
+   {"label":"Academic acceleration requests","end":"2027-05-15T23:59:00","endText":"May 15, 2027"}
   ],
   "essa":"https://www.bcps.org/UserFiles/Servers/Server_2744/File/2022%20Local%20Every%20Student%20Succeeds%20Act%20(ESSA)%20Consolidated%20Strategic%20Plan.pdf",
   "essaYear":"2022",
@@ -2353,7 +1501,8 @@ const D={
    "Screening is finished by mid April, and grade 2 and grade 5 recommendations are entered by May 1.",
    "A Diagnostic Placement lets a student with conflicting data try a GT or Advanced Academics course for one marking period.",
    "A missing parent survey does not count against a student.",
-   "In grades 6 to 12, a teacher, parent, administrator, counselor, or the student can ask for a review at any time. The review uses teacher surveys, work samples, parent surveys, STAR and MCAP data, and a conversation with the student. High school students can also self select advanced courses."
+   "In grades 6 to 12, a teacher, parent, administrator, counselor, or the student can ask for a review at any time. The review uses teacher surveys, work samples, parent surveys, STAR and MCAP data, and a conversation with the student. High school students can also self select advanced courses.",
+   "The parent request form says the school team answers within 30 business days."
   ],
   "fulltime":"No full-time GT classroom is listed. Magnet programs at elementary, middle, and high schools use a central application.",
   "contact":[
@@ -2369,13 +1518,14 @@ const D={
     ["yes","Advanced ELA","Advanced, differentiated learning for identified students."],
     ["yes","Advanced Mathematics (grades 3 to 5)","Grade 3 extends into grade 4 standards; grade 5 covers grade 6 and half of grade 7."],
     ["ask","Review and Referral Team (grades 3 and 4)","Ask how to have your child considered."],
-    ["ask","Math or grade acceleration","BCPS has a written acceleration process."],
+    ["ask","Math or grade acceleration","A parent, student, or teacher can ask the school's Review and Referral Team. For a fall placement, the district office must have the request by May 15. An IEP or 504 plan does not rule a child out."],
     ["ask","Magnet programs","Central application. Applications for 2027 to 2028 closed October 20, 2026. Check the district page for the next cycle."]
    ],
    "68":[
     ["yes","GT/Advanced Academics classes","ELA, math, social studies, science, and visual arts."],
     ["ask","Placement","Based on the elementary Review and Referral Team's recommendation, with ongoing review by the middle school GT team."],
-    ["ask","Magnet programs","Central application. Applications for 2027 to 2028 closed October 20, 2026. Check the district page for the next cycle."]
+    ["ask","Magnet programs","Central application. Applications for 2027 to 2028 closed October 20, 2026. Check the district page for the next cycle."],
+    ["ask","Math or grade acceleration","A parent, student, or teacher can ask the school's Review and Referral Team. For a fall placement, the district office must have the request by May 15. An IEP or 504 plan does not rule a child out."]
    ],
    "912":[
     ["yes","GT/Advanced Academics classes",""],
@@ -2386,7 +1536,8 @@ const D={
    ],
    "k2":[
     ["yes","Advanced ELA and math opportunities","Novel studies, small-group lessons, research, and enrichment tasks based on each student's readiness."],
-    ["ask","Early kindergarten entrance","Ask about the guidelines and process."]
+    ["ask","Early kindergarten entrance","For children who turn 5 between September 2 and October 14. Send the request to the principal of your home school. The last window was January 15 to May 1, 2026, so ask for this year's dates."],
+    ["ask","Math or grade acceleration","A parent, student, or teacher can ask the school's Review and Referral Team. For a fall placement, the district office must have the request by May 15. An IEP or 504 plan does not rule a child out."]
    ]
   },
   "contactSource":"msde-coordinators",
@@ -2415,7 +1566,9 @@ const D={
   "essa":"https://resources.finalsite.net/images/v1692815046/calvertnetk12mdus/dmsphzt2umtwhv6jwgmk/ESSA-Strategic-Plan-Calvert-County-2022.pdf",
   "essaYear":"2022",
   "dates":[
-   {"label":"CogAT screening (grades 2 and 7)","start":"2026-10-01T00:00:00","startText":"October 2026","end":"2026-11-30T23:59:00","endText":"November 2026"}
+   {"label":"CogAT screening (grades 2 and 7)","start":"2026-10-01T00:00:00","startText":"October 2026","end":"2026-11-30T23:59:00","endText":"November 2026"},
+   {"label":"STEM DAZE trip to the National Air and Space Museum for grades 6 to 8, January 9, 2027","news":true,"end":"2027-01-09T23:59:00","endText":"January 9, 2027","more":{"t":"There are 55 seats. Sign up through the GT newsletter on the district's GT page."}},
+   {"label":"FIRST LEGO League robotics competition at Barstow Elementary School, March 18, 2027","news":true,"end":"2027-03-18T23:59:00","endText":"March 18, 2027"}
   ],
   "url":"https://www.calvertnet.k12.md.us/departments/instruction/programs/gate-stem",
   "screening":[
@@ -2442,21 +1595,24 @@ const D={
   ],
   "grades":{
    "35":[
-    [
-     "yes",
-     "Gifted and Advanced Learning Services",
-     "Cluster grouping in grades 4 and 5, curriculum compacting, Junior Great Books, Awesome Math, and Renzulli Learning."
-    ],
+    ["yes","Gifted and Advanced Learning Services","Cluster grouping in grades 4 and 5, curriculum compacting, Junior Great Books, Awesome Math, and Renzulli Learning."],
     ["yes","STEM DAZE","Districtwide STEM enrichment."],
+    ["yes","MESA","Mathematics, Engineering, Science Achievement. This after school program is for grades 3 to 12. Sign up through your child's teacher or Dr. Crystal Ricks."],
     ["yes","GT Liaison afterschool enrichment",""],
     ["ask","Acceleration","Math, subject, or whole grade acceleration. Parents request grade acceleration in writing to the principal."]
    ],
    "68":[
     ["yes","Gifted and Advanced Learning Services","Including advanced course placement."],
-    ["yes","MESA","Mathematics, Engineering, Science Achievement."],
+    ["yes","MESA","Mathematics, Engineering, Science Achievement. This after school program is for grades 3 to 12. Sign up through your child's teacher or Dr. Crystal Ricks."],
     ["ask","Subject acceleration",""]
    ],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","Dual enrollment","Through the College of Southern Maryland. CCPS pays tuition and fees for its Dual In-School and Dual Enrollment programs, and the High School Educational Planning Guide lists the requirements. CCPS does not pay for concurrent enrollment courses, which do not count toward graduation. Ask your school counselor."],["yes","Early College","Tuition free, for eligible juniors and seniors, with the College of Southern Maryland. Students work toward an associate's degree in Business Administration or a General Studies Transfer Certificate."],["yes","Career and Technical Education pathways",""]],
+   "912":[
+    ["yes","Honors and Advanced Placement",""],
+    ["yes","Dual enrollment","Through the College of Southern Maryland. CCPS pays tuition and fees for its Dual In-School and Dual Enrollment programs, and the High School Educational Planning Guide lists the requirements. CCPS does not pay for concurrent enrollment courses, which do not count toward graduation. Ask your school counselor."],
+    ["yes","Early College","Tuition free, for eligible juniors and seniors, with the College of Southern Maryland. Students work toward an associate's degree in Business Administration or a General Studies Transfer Certificate."],
+    ["yes","Career and Technical Education pathways",""],
+    ["yes","MESA","Mathematics, Engineering, Science Achievement. This after school program is for grades 3 to 12. Sign up through your child's teacher or Dr. Crystal Ricks."]
+   ],
    "k2":[
     ["yes","Early Talent Development","Science-based lessons in critical and creative thinking."],
     ["ask","Early admission",""]
@@ -2938,6 +2094,7 @@ const D={
    "School teams select students for identification or for monitoring.",
    "Identification is rolling and can happen at any time, and teams record it in PowerSchool.",
    "Families of identified students receive an identification letter.",
+   "Families of identified students get a GT services report each quarter.",
    "Whole grade acceleration (kindergarten to grade 8) follows policy IGBB-RD. A team of the principal, a central office supervisor, a counselor or psychologist, and teachers looks for two things. The first is a score two standard deviations above the mean. The second is second semester level work in reading and math for the grade the student would enter."
   ],
   "fulltime":"No full-time GT program is listed. Grade acceleration and subject acceleration go through a formal team review that includes the school psychologist.",
@@ -2971,13 +2128,17 @@ const D={
     ["yes","Cluster grouping, enrichment groups, and independent study",""],
     ["yes","Curriculum compacting and Depth and Complexity",""],
     ["yes","Chess, Destination Imagination, and LEGO League","Outside-the-classroom programs."],
-    ["ask","Whole grade acceleration","Available in K to 8."]
+    ["ask","Whole grade acceleration","Available in K to 8. For whole grade acceleration, start with a letter to the principal. A conference, your permission for testing, a team meeting, and a meeting with you follow."]
    ],
-   "68":[["yes","Accelerated math and English",""],["yes","Destination Imagination and LEGO League",""],["ask","Subject or whole grade acceleration",""]],
+   "68":[
+    ["yes","Accelerated math and English",""],
+    ["yes","Destination Imagination and LEGO League",""],
+    ["ask","Subject or whole grade acceleration","For whole grade acceleration, start with a letter to the principal. A conference, your permission for testing, a team meeting, and a meeting with you follow."]
+   ],
    "912":[["yes","Honors and Advanced Placement","AP courses vary by high school, and AP Seminar and AP Research count toward the Maryland AP Option. Honors and AP courses can add weight to the GPA."],["yes","Dual enrollment","Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10. College courses count in the high school GPA. Ask your school counselor."],["yes","Early College Academy at Elkton and Perryville High Schools","A four year high school program with Cecil College. Eighth graders who have finished Algebra I can apply, and students who complete it earn an associate's degree in General Studies from Cecil College."],["ask","Subject acceleration",""]],
    "k2":[
     ["ask","Early admission to kindergarten","Defined in the GT handbook. Ask the school or the GT coordinator how to apply."],
-    ["ask","Whole grade acceleration","Available in K to 8."]
+    ["ask","Whole grade acceleration","Available in K to 8. For whole grade acceleration, start with a letter to the principal. A conference, your permission for testing, a team meeting, and a meeting with you follow."]
    ]
   },
   "contactSource":"msde-coordinators",
@@ -3060,6 +2221,7 @@ const D={
    "Newly enrolled students in grades 3 to 8 who have not taken the CogAT take it too.",
    "A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.",
    "Parents, teachers, staff, or the student can refer a child year round, and referrals turned in to the school Learning Resource Teacher by December 1 are screened that school year.",
+   "The referral form comes in English and Spanish.",
    "Students identified elsewhere should contact the school's Learning Resource Teacher.",
    "Acceleration requests are accepted year round, and end of year requests are due May 1.",
    "The process takes about 8 weeks.",
@@ -3079,18 +2241,26 @@ const D={
     ["yes","Gifted reading","Cluster grouped, with shared inquiry discussion, Socratic dialogue, advanced vocabulary, and novel study."],
     ["yes","Advanced Math (Tier II)","At least three times a week."],
     ["yes","Summer enrichment programs",""],
-    ["ask","Subject or grade acceleration","For highly gifted learners."]
+    ["ask","Subject or grade acceleration","For highly gifted learners. For grade acceleration, write to the principal. The child must have been enrolled for at least 30 days."],
+    ["ask","Enrichment and competitions","The district lists chess tournaments, Destination Imagination, MathCounts, and, for high school students, It's Academic. Ask your school what it offers."]
    ],
    "68":[
     ["yes","Honors ELA, science, and social studies","For identified students or those meeting honors criteria."],
     ["yes","Accelerated math, Algebra I, and Geometry Honors","Up to five high school credits in middle school."],
     ["yes","Scholars Course of Study","Recognizes a 3.2 or higher GPA in five of seven advanced courses in grade 8."],
-    ["yes","Learning Resource Teacher at each middle school",""]
+    ["yes","Learning Resource Teacher at each middle school",""],
+    ["ask","Subject or grade acceleration","For highly gifted learners. For grade acceleration, write to the principal. The child must have been enrolled for at least 30 days."],
+    ["ask","Enrichment and competitions","The district lists chess tournaments, Destination Imagination, MathCounts, and, for high school students, It's Academic. Ask your school what it offers."]
    ],
-   "912":[["yes","AP, dual enrollment, and Early College with the College of Southern Maryland","Qualified juniors and seniors can take college classes free of charge on the College of Southern Maryland's La Plata campus while meeting high school graduation requirements. Qualifying AP exam scores can earn college credit, placement, or both."]],
+   "912":[
+    ["yes","AP, dual enrollment, and Early College with the College of Southern Maryland","Qualified juniors and seniors can take college classes free of charge on the College of Southern Maryland's La Plata campus while meeting high school graduation requirements. Qualifying AP exam scores can earn college credit, placement, or both."],
+    ["ask","Enrichment and competitions","The district lists chess tournaments, Destination Imagination, MathCounts, and, for high school students, It's Academic. Ask your school what it offers."]
+   ],
    "k2":[
     ["yes","Learning Resource Teacher (LRT)","Every elementary school has one to support advanced learners."],
-    ["yes","Talent Development Reading and Enrichment Math in grades 1 and 2",""]
+    ["yes","Talent Development Reading and Enrichment Math in grades 1 and 2",""],
+    ["ask","Early kindergarten entrance","For children who turn 5 between September 2 and October 15. Apply by June 15, or by July 31 if you are new to the county. A child who is admitted has a 30 day trial. You can appeal in writing within 10 days. Questions go to earlychildhood@ccboe.com or 301-934-7376."],
+    ["ask","Subject or grade acceleration","For highly gifted learners. For grade acceleration, write to the principal. The child must have been enrolled for at least 30 days."]
    ]
   },
   "contactSource":"msde-coordinators"
@@ -3112,7 +2282,7 @@ const D={
    "contact":{"name":"Renee Warfield","role":"Coordinator of Multilingual Learners and Family Support","email":"warfieldr@dcpsmd.org"}
   },
   "level":"detailed",
-  "url":"https://www.dcps.k12.md.us/",
+  "url":"https://www.dcps.k12.md.us/page/parents",
   "srcDocs":"GT Handbook (revised October 2024) and Chesapeake College's dual enrollment page",
   "transfer":["Students identified as gifted in another school system are grandfathered in.", "Students moving up to middle school in grade 6 may be assessed after the transition."],
   "screening":[
@@ -3159,7 +2329,10 @@ const D={
     ]
    ],
    "912":[["yes","AP, dual enrollment, internships, and apprenticeships","Chesapeake College says Dorchester public high schools pay dual enrollment tuition for rising juniors and seniors with a cumulative GPA of 2.5 or higher, with approval from the school counselor and a parent. Classes are online or in person, including at the college's Cambridge Center."],["yes","Summer centers",""]],
-   "k2":[["yes","Primary Talent Development","Classroom lessons for all students."]]
+   "k2":[
+    ["yes","Primary Talent Development","Classroom lessons for all students."],
+    ["ask","Early kindergarten entrance","For children who turn 5 between September 2 and October 15. Send a written request to the Supervisor of Early Childhood or your home school. The last window was May 1 to July 1, 2026, so ask for this year's dates."]
+   ]
   },
   "dates":[
    {"label":"Grade acceleration requests for grades 2 to 8, due by April 2027 (ask the school for the exact day)","noEnd":true,"end":"2027-04-30T23:59:00","endText":"April 2027"}
@@ -3238,6 +2411,7 @@ const D={
      {"name":"Justin Ridenour","phone":"240-586-7839"}
     ]
    ],
+   ["AP and dual enrollment",{"name":"Laurie Atwell","phone":"240-586-7777"}],
    ["AP coordinators",[{"name":"Jessica Reinhard","email":"jessica.reinhard@fcps.org"}]],
    ["IB coordinators",[{"name":"Jessica McBroom","email":"Jessica.McBroom@fcps.org","role":"DP at Urbana High"}]]
   ],
@@ -3259,18 +2433,16 @@ const D={
     ["yes","Honors courses",""],
     ["yes","Accelerated math pathways",""],
     ["yes","Advanced academics specialists","Assigned to middle schools."],
-    [
-     "yes",
-     "Highly Able Learner (HAL) cluster groups",
-     "Groups of about 3 to 10 students in Honors English, higher level math, and select science and social studies classes at every middle school. Rising grade 6 students are screened."
-    ],
-    [
-     "ask",
-     "Subject or full grade acceleration",
-     "Subject acceleration follows a HAL Plan. Full grade acceleration follows Regulation 416-01 (Academic Advancement): a written request to the principal with a rationale, and a 45 instructional day trial."
-    ]
+    ["yes","Highly Able Learner (HAL) cluster groups","Groups of about 3 to 10 students in Honors English, higher level math, and select science and social studies classes at every middle school. Rising grade 6 students are screened."],
+    ["ask","Subject or full grade acceleration","Subject acceleration follows a HAL Plan. Full grade acceleration follows Regulation 416-01 (Academic Advancement): a written request to the principal with a rationale, and a 45 instructional day trial."],
+    ["ask","Young Scholars","It serves students underrepresented in advanced programs. The group continues at Monocacy and West Frederick middle schools and at Frederick and Governor Thomas Johnson high schools."]
    ],
-   "912":[["yes","Honors and Advanced Placement",""],["yes","International Baccalaureate",""],["yes","Dual enrollment and early college","With Frederick Community College. Since spring 2023, FCPS students do not pay tuition for dual enrollment, but they pay college fees and textbooks except in high school based programs."]],
+   "912":[
+    ["yes","Honors and Advanced Placement",""],
+    ["yes","International Baccalaureate",""],
+    ["yes","Dual enrollment and early college","With Frederick Community College. Since spring 2023, FCPS students do not pay tuition for dual enrollment, but they pay college fees and textbooks except in high school based programs."],
+    ["ask","Young Scholars","It serves students underrepresented in advanced programs. The group continues at Monocacy and West Frederick middle schools and at Frederick and Governor Thomas Johnson high schools."]
+   ],
    "k2":[
     ["yes","GEAARS early talent development","Growing Elementary Advanced Academics Readiness in Students, for all students in PreK to grade 2."],
     [
@@ -3595,6 +2767,7 @@ const D={
    "The committee can ask parents for permission to give extra tests such as the TOMAGS-2 and SAGES-3.",
    "After grade 2, parents, teachers, peers, and students can refer a child with the referral form.",
    "Forms come from the school GT or classroom teacher. A parent screening checklist and a referral form are on the district GT page.",
+   "The referral form goes to the school's GT teacher, with no attachments, and the school then sends home a parent checklist.",
    "Families are notified of services.",
    "The district does not test again for an appeal. It accepts qualifying scores from approved tests given by a licensed psychologist in the last 24 months, at the family's cost, and the appeal portfolio is limited to 10 pages.",
    "Services are reviewed every year and can change.",
@@ -3626,7 +2799,8 @@ const D={
    ],
    "912":[
     ["yes","AP, IB, honors, and advanced arts courses","Identified students are encouraged to take the most rigorous courses."],
-    ["yes","Magnet programs","Science and Math Academy, Natural Resources and Agricultural Sciences, and the International Baccalaureate Program."]
+    ["yes","Magnet programs","Science and Math Academy, Natural Resources and Agricultural Sciences, International Baccalaureate, Harford Technical High, P-TECH at Joppatowne High, Oracle Academy at Havre de Grace High, and the Teacher Academy at Edgewood and North Harford high schools."],
+    ["yes","Dual enrollment","Juniors and seniors with 16 credits can take up to four Harford Community College courses a year, with tuition and books covered. They need a 3.0 GPA with an A, B, C, or proficient score in Algebra I. Proficient scores on both the English 10 and Algebra I state tests also count. Apply about March to May."]
    ],
    "k2":[
     [
@@ -4094,6 +3268,7 @@ const D={
    "Data is reviewed every year in grades 4 to 12, and new students are tested too.",
    "In grades 4 and 5, Advanced Math is recommended when at least 2 of 3 measures reach the 90th percentile: CogAT quantitative and nonverbal, fall MAP Math, and winter MAP Math.",
    "Middle school advanced classes are recommended when at least 3 of 4 are met: CogAT at the 90th percentile, fall MAP at the 90th, winter MAP at the 90th, and MCAP Level 4.",
+   "Each advanced class uses its own CogAT score: quantitative and nonverbal for math, verbal for English, verbal and nonverbal for social studies, and all three for science.",
    "The school placement committee can also recommend students."
   ],
   "fulltime":"No full-time GT program is listed. Services are part of a continuum at each school.",
@@ -4111,16 +3286,27 @@ const D={
   "grades":{
    "35":[
     ["yes","Instructional Seminars","Interest-based enrichment open to all students."],
-    ["yes","Advanced Coursework","Accelerated and enriched units for students who show readiness."]
+    ["yes","Advanced Coursework","Accelerated and enriched units for students who show readiness."],
+    ["ask","Parent Academy and advisory committee","The advisory committee for Advanced Academic Programs includes parents, and the Parent Academy runs workshops for families. Ask the office for dates."]
    ],
    "68":[
     ["ask","Course requests in HCPSS Connect","In middle school you can submit a course request in HCPSS Connect, which enrolls your child in the class you request."],
-     ["yes","Instructional Seminars","Continue through grade 8."],
+    ["yes","Instructional Seminars","Continue through grade 8."],
     ["yes","Advanced Coursework","Accelerated and enriched courses."],
-    ["yes","Research experiences","Begin in grade 6."]
+    ["yes","Algebra I in grade 6","Students who reach the district's CogAT, MAP, and state math score levels are considered automatically."],
+    ["yes","Research experiences","Begin in grade 6."],
+    ["ask","Parent Academy and advisory committee","The advisory committee for Advanced Academic Programs includes parents, and the Parent Academy runs workshops for families. Ask the office for dates."]
    ],
-   "912":[["yes","Advanced Coursework","Continues through grade 12."],["yes","Research and internship experiences","Real-world learning at the secondary level."]],
-   "k2":[["yes","Primary Talent Development","All students in PreK to grade 2 build critical and creative thinking skills. Supports early identification."]]
+   "912":[
+    ["yes","Advanced Coursework","Every high school offers Advanced and AP courses."],
+    ["yes","Research and internship experiences","Independent Research is open in grades 9 to 12. Intern/Mentor is open in grades 11 and 12, with applications available in December and due in January."],
+    ["yes","Dual enrollment (JumpStart)","Students with a 2.0 unweighted GPA can take approved Howard Community College classes at no cost. In grades 9 and 10, the district pays for one course a semester. Register in January or February with the school counselor. Final details for 2027 to 2028 come in spring 2027. Questions go to jumpstart@hcpss.org."],
+    ["ask","Parent Academy and advisory committee","The advisory committee for Advanced Academic Programs includes parents, and the Parent Academy runs workshops for families. Ask the office for dates."]
+   ],
+   "k2":[
+    ["yes","Primary Talent Development","All students in PreK to grade 2 build critical and creative thinking skills. Supports early identification."],
+    ["ask","Parent Academy and advisory committee","The advisory committee for Advanced Academic Programs includes parents, and the Parent Academy runs workshops for families. Ask the office for dates."]
+   ]
   },
   "contactSource":"msde-coordinators",
   "locator":{"url":"https://www.hcpss.org/schools/","kind":"page"}
@@ -4258,17 +3444,183 @@ const D={
    "transport":"MCPS runs buses from central stops."
   },
   "schools":[
-   {"name":"Lucy V. Barnsley Elementary","note":"Twice exceptional (GT and learning disability) services are offered here"},
-   {
-    "name":"Forest Knolls Elementary",
-    "note":"GT liaison: Marie E. Mabe, Marie_E_Mabe@mcpsmd.org, 240-740-1640. From the MCPS staff directory, checked September 2026.",
-    "url":"https://ww2.montgomeryschoolsmd.org/directory/directory_Boxschool.aspx?processlevel=02803"
-   },
-   {
-    "name":"Glenallan Elementary",
-    "note":"Listed under Reading Specialist and GT Liaison: Susan J. Higgins, Susan_J_Higgins@mcpsmd.org, 240-740-0760. From the MCPS staff directory, checked September 2026.",
-    "url":"https://ww2.montgomeryschoolsmd.org/directory/directory_Boxschool.aspx?processlevel=02817"
-   }
+   {"name":"Arcola Elementary","note":"GT liaison: Sarah Dembroski, Sarah_L_Dembroski@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Ashburton Elementary","note":"GT liaison: Anita Elaraj, Anita_M_Elaraj@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Bannockburn Elementary","note":"GT liaison: Dana Mayberg, Dana_R_Mayberg@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Lucy V. Barnsley Elementary","note":"Twice exceptional (GT and learning disability) services are offered here. GT liaison: Diane Vincent, Diane_K_Vincent@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Beall Elementary","note":"GT liaison: Aaron Barnette, Aaron_B_Barnett@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Bel Pre Elementary","note":"GT liaison: Christine Miller, Christine_E_Miller@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Bells Mill Elementary","note":"GT liaison: Mark Fenton, Mark_C_Fenton@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Belmont Elementary","note":"GT liaison: Jennifer Kelly, Jennifer_S_Kelly@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Bethesda Elementary","note":"GT liaison: Risa Shine, Risa_B_Shine@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Beverly Farms Elementary","note":"GT liaison: Jennifer Lewington & Shira Margol, Jennifer_C_Lewington@mcpsmd.org & Shira_Margol@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Bradley Hills Elementary","note":"GT liaison: Jordana Paul, Jordana_Paul1@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Brooke Grove Elementary","note":"GT liaison: Eugene Bonelli, Eugene_Bonelli@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Brookhaven Elementary","note":"GT liaison: Kristen Cornelius, Kristen_D_Cornelius@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Brown Station Elementary","note":"GT liaison: Kelly Benitez, Kelly_R_Benitez@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Burning Tree Elementary","note":"GT liaison: Jenna Boule, Jenna_M_Boule@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Burnt Mills Elementary","note":"GT liaison: Kerry Bulcavage, Kerry_L_Bulcavage@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Burtonsville Elementary","note":"GT liaison: Davonna Holmes, Davonna_T_Holmes@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cabin Branch Elementary","note":"GT liaison: Matthew Freiman, Matthew_Freiman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Candlewood Elementary","note":"GT liaison: Katherine Hardy, Katherine_D_Hardy@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cannon Road Elementary","note":"GT liaison: Esther Lim, Esther_S_Lim@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Carderock Springs Elementary","note":"GT liaison: Mary Pat Veihmeyer, MaryPat_P_Veihmeyer@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rachel Carson Elementary","note":"GT liaison: Krista DeAngelo, Krista_L_Deangelo@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cashell Elementary","note":"GT liaison: Ashley LeFave, Ashley_N_Lefave@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cedar Grove Elementary","note":"GT liaison: Katie Kelly, Katie_R_Kelly@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Chevy Chase Elementary","note":"GT liaison: Summer Blount, Summer_N_Blount@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Clarksburg Elementary","note":"GT liaison: Sarah Heitzler, Sarah_B_Heitzler@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Clearspring Elementary","note":"GT liaison: Rebecca Moore, Rebecca_M_Moore@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Clopper Mill Elementary","note":"GT liaison: Lindsey Makrides, Lindsey_C_Makrides@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cloverly Elementary","note":"GT liaison: Jennifer Grey, Jennifer_A_Grey@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cold Spring Elementary","note":"GT liaison: Cynthia Galusha, Cynthia_G_Galusha@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"College Gardens Elementary","note":"GT liaison: Rachel Johns, Rachel_L_Johns@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Cresthaven Elementary","note":"GT liaison: Ilise Helfman. Ask the school office for contact details. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Captain James E. Daly Elementary","note":"GT liaison: Kimberly Shea, Kimberly_A_Shea@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Damascus Elementary","note":"GT liaison: Lara Chirichella, Lara_Chirichella@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Darnestown Elementary","note":"GT liaison: Karen Traub, Karen_C_Traub@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Diamond Elementary","note":"GT liaison: Amy Nacelli, Amy_R_Nacelli@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"DuFief Elementary","note":"GT liaison: Nadya Chacon, Nadya_L_Chacon@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"East Silver Spring Elementary","note":"GT liaison: Dawn Moffitt, Dawn_K_Moffitt@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Fairland Elementary","note":"GT liaison: Natasha Miller, Natasha_Miller@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Fallsmead Elementary","note":"GT liaison: Veronica Garbic, Veronica_G_Garbic@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Farmland Elementary","note":"GT liaison: Ashley Thornton, Ashley_Thornton@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Fields Road Elementary","note":"GT liaison: Katherine Frederick, Katherine_K_Frederick@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Flower Hill Elementary","note":"GT liaison: Rory Dower, Rory_G_Dower@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Flower Valley Elementary","note":"GT liaison: Leslie Brew, Leslie_J_Brew@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Forest Knolls Elementary","note":"GT liaison: Marie Mabe, Marie_E_Mabe@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Fox Chapel Elementary","note":"GT liaison: Frances Avila-Miller, Frances_E_Avila-miller@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Gaithersburg Elementary","note":"GT liaison: Jennifer Levine, Jennifer_A_Levine@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Galway Elementary","note":"GT liaison: Sherri Stevens, Sherri_Stevens@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Garrett Park Elementary","note":"GT liaison: Lauren Deshler, Lauren_M_Deshler@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Georgian Forest Elementary","note":"GT liaison: Donna Beddingfield, Donna_S_Beddingfield@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Germantown Elementary","note":"GT liaison: Kristin Pierce, Kristin_B_Pierce@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"William B. Gibbs Jr. Elementary","note":"GT liaison: Angela Sessions-Key. Ask the school office for contact details. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Glen Haven Elementary","note":"GT liaison: Allison Reymann, Allison_L_Reymann@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Glenallan Elementary","note":"GT liaison: Susan Higgins, Susan_J_Higgins@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Goshen Elementary","note":"GT liaison: Karen Jarczynski. Ask the school office for contact details. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Great Seneca Creek Elementary","note":"GT liaison: Sarah Chung, Sarah_S_Chung@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Greencastle Elementary","note":"GT liaison: Karen Davis, Karen_L_Davis@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Greenwood Elementary","note":"GT liaison: Jennifer Myers, Jennifer_M_Myers@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Harmony Hills Elementary","note":"GT liaison: Kayela Shortall, Kayela_R_Shortall@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Jackson Road Elementary","note":"GT liaison: Elizabeth Pappano, Elizabeth_A_Pappano@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Jones Lane Elementary","note":"GT liaison: Brittany Kimmel, Brittany_L_Kimmel@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Kemp Mill Elementary","note":"GT liaison: Edwin Amaya, Edwin_Amaya1@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Kensington Parkwood Elementary","note":"GT liaison: Joanne Zeidman, Joanne_R_Zeidman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Lake Seneca Elementary","note":"GT liaison: Julie Kelly, Julie_K_Kelly@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Lakewood Elementary","note":"GT liaison: Carolyn Skrodzki, Carolyn_A_Skrodzki@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Laytonsville Elementary","note":"GT liaison: Jean Kiernan, Jean_C_Kiernan1@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Little Bennett Elementary","note":"GT liaison: Deborah White, Deborah_C_White@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Luxmanor Elementary","note":"GT liaison: Melissa Segal, Melissa_A_Segal@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Thurgood Marshall Elementary","note":"GT liaison: Corey McClellan, Corey_H_McClellan@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Maryvale Elementary","note":"GT liaison: Cecilia Dickson, Cecilia_Dickson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Spark M. Matsunaga Elementary","note":"GT liaison: Shannon Smith, Shannon_R_Smith@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"S. Christa McAuliffe Elementary","note":"GT liaison: Ashley Garrett, Ashley_E_Garrett@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Meadow Hall Elementary","note":"GT liaison: Jennifer Ainsworth, Jennifer_Ainsworth@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Mill Creek Towne Elementary","note":"GT liaison: Amy Hall, Amy_L_Hall@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Monocacy Elementary","note":"GT liaison: Noah Drill, Noah_N_Drill@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Montgomery Knolls Elementary","note":"GT liaison: Elmira Young, Elmira_A_Young@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"New Hampshire Estates Elementary","note":"GT liaison: Amy Pegram, Tory_Pegram@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Roscoe R Nix Elementary","note":"GT liaison: Nicole Diggs, Nicole_Diggs@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"North Chevy Chase Elementary","note":"GT liaison: Kimberly Sexton-Malet, Kimberly_A_Sexton-Malet@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Oak View Elementary","note":"GT liaison: LaCondria Beckwith, LaCondria_Beckwith@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Oakland Terrace Elementary","note":"GT liaison: Genevieve Dorsainvil, Genevieve_E_Dorsainvil@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Olney Elementary","note":"GT liaison: Michael Tinney, Michael_J_Tinney@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"William Tyler Page Elementary","note":"GT liaison: Caryn Maxwell, Caryn_E_Maxwell@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Pine Crest Elementary","note":"GT liaison: Gloria Diaz Chavez, Gloria_W_Lo@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Piney Branch Elementary","note":"GT liaison: Java Robinson, Java_M_Robinson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Poolesville Elementary","note":"GT liaison: Nancy Smith, Nancy_D_Smith@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Potomac Elementary","note":"GT liaison: Blake Giliotti, Blake_M_Giliotti@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Judith A. Resnik Elementary","note":"GT liaison: Allison Kiarie, Allison_Kiarie@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Dr. Sally K. Ride Elementary","note":"GT liaison: Linda James, Linda_M_James@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Ritchie Park Elementary","note":"GT liaison: Siobhan Alexander, Siobhan_M_Alexander@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rock Creek Forest Elementary","note":"GT liaison: Caroline Wilson, Caroline_M_Wilson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rock Creek Valley Elementary","note":"GT liaison: Bridget Cooke, Bridget_C_Cooke@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rock View Elementary","note":"GT liaison: Stacie Marks, Stacie_D_Marks@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Lois P. Rockwell Elementary","note":"GT liaison: Jennifer Hinkelman, Jennifer_L_Hinkelman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rolling Terrace Elementary","note":"GT liaison: Elaine McElhennon, Elaine_N_McElhennon@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rosemary Hills Elementary","note":"GT liaison: Cassandra Scott, Cassandra_Scott@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Rosemont Elementary","note":"GT liaison: Nastassja Vargas, Nastassja_D_Vargas@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Bayard Rustin Elementary","note":"GT liaison: Candice Nero, Candice_M_Nero@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Sequoyah Elementary","note":"GT liaison: Brooke Cecil, Brooke_M_Cecil@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Seven Locks Elementary","note":"GT liaison: Alexia Snyder, Alexia_G_Snyder@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Sherwood Elementary","note":"GT liaison: Matthew Vaughn-Smith, Matthew_D_Vaughn-smith@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Sargent Shriver Elementary","note":"GT liaison: Amanda Wilkerson, Amanda_K_Wilkerson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Sligo Creek Elementary","note":"GT liaison: Stacy Miller, Stacy_K_Miller@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Snowden Farm Elementary","note":"GT liaison: Kayla Brameyer & Emily Pinegar, Kayla_M_Brameyer@mcpsmd.org & Emily_Pinegar@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Somerset Elementary","note":"GT liaison: Danielle Ellis, Danielle_B_Ellis@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"South Lake Elementary","note":"GT liaison: Crystal Warren, Crystal_D_Warren@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Stedwick Elementary","note":"GT liaison: Aline Logbo, Aline_Logbo@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Stone Mill Elementary","note":"GT liaison: Christopher Lyons, Christopher_Lyons@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Stonegate Elementary","note":"GT liaison: Michelle Bozel, Michelle_T_Bozel@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Strathmore Elementary","note":"GT liaison: Felice Erdheim, Felice_W_Erdheim@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Strawberry Knoll Elementary","note":"GT liaison: Jennifer Forman, Jennifer_D_Forman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Summit Hall Elementary","note":"GT liaison: Ashley Page, Ashley_C_Page@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Takoma Park Elementary","note":"GT liaison: Toya Wade, Toya_T_Wade@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Travilah Elementary","note":"GT liaison: Erica Kessler, Erica_B_Kessler@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Harriet R. Tubman Elementary","note":"GT liaison: Erica Fields, Erica_C_Fields@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Twinbrook Elementary","note":"GT liaison: Amy Corbman, Amy_Corbman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Viers Mill Elementary","note":"GT liaison: Hannah Hager, Hannah_P_Hager@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Washington Grove Elementary","note":"GT liaison: Michael Schnabel, Michael_G_Schnabel@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Waters Landing Elementary","note":"GT liaison: L. Orinda Nelson, L.Orinda_Nelson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Watkins Mill Elementary","note":"GT liaison: Abigail Barcenas, Abigail_M_Barcenas@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Wayside Elementary","note":"GT liaison: Aaron King, Aaron_M_King@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Weller Road Elementary","note":"GT liaison: Madelyne Vigus, Madelyne_R_Vigus@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Westbrook Elementary","note":"GT liaison: Kimberly Modderno & Rachel Dance, Kimberly_Modderno@mcpsmd.org & Rachel_A_Dance@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Westover Elementary","note":"GT liaison: Carol Cave, Carol_E_Cave@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Wheaton Woods Elementary","note":"GT liaison: Jacqueline Cody, jacqueline_S_Cody@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Whetstone Elementary","note":"GT liaison: Jason Snyder & Angela Albertson, Jason_L_Snyder@mcpsmd.org & Angela_Albertson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Wilson Wims Elementary","note":"GT liaison: Sara Ajisafe, Sara_E_Ajisafe@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Wood Acres Elementary","note":"GT liaison: Eleni Xereas, Eleni_M_Xereas@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Woodfield Elementary","note":"GT liaison: Laurie Gibbons & Christina Jenkins, Laurie_L_Gibbons@mcpsmd.org & Christina_Jenkins@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Woodlin Elementary","note":"GT liaison: Theresa Holm, Theresa_A_Holm@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Wyngate Elementary","note":"GT liaison: Phil D'Agnese & Allyson Taylor & Laura Oldroyd, Philip_A_D'agnese@mcpsmd.org & Allyson_J_Taylor@mcpsmd.org & Laura_K_Oldroyd@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Dr. Charles R. Drew Elementary","note":"GT liaison: Jacquelyn Skandalis, Jacquelyn_H_Skandalis@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Highland","note":"GT liaison: Kelley Clayton, Kelley_M_Clayton@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Highland View","note":"GT liaison: Raeanne Lightfoot, Raeanne_Lightfoot@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"JoAnn Leleck at Broad Acres Elementary","note":"GT liaison: Briana Abdelsalam, Briana_M_Abdelsalam@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Dr. Ronald E. McNair Elementary","note":"GT liaison: Katrina Harrigan, Katrina_K_Harrigan@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"Flora M. Singer Elementary","note":"GT liaison: Angela Martin, Angela_L_Martin@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1CkIciEeIyxSJ9X5wlw75N6hPkqhYBKXvOWqpiSfwfpI","urlLabel":"MCPS contact list"},
+   {"name":"A. Mario Loiederman Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kayleigh Yankie, Kayleigh_H_Yankie@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Argyle Middle","note":"Accelerated and Enriched Instruction Support Teacher: Gwen Rosero, Gwendolyn_RoseroWilliams@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Benjamin Banneker Middle","note":"Accelerated and Enriched Instruction Support Teacher: Shanee Satchell, Shanee_D_Satchell@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Briggs Chaney Middle","note":"Accelerated and Enriched Instruction Support Teacher: Sarah Garner, Sarah_A_Garner@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Cabin John Middle","note":"Accelerated and Enriched Instruction Support Teacher: Laura McCutcheon & Laura Shrader. Ask the school office for contact details. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Martin Luther King Jr. Middle","note":"Accelerated and Enriched Instruction Support Teacher: Erica Norcini, Erica_Norcini@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Earle B. Wood Middle","note":"Accelerated and Enriched Instruction Support Teacher: Cheryl Nixon Williams, Edna_C_Nixon-Williams@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Eastern Middle","note":"Accelerated and Enriched Instruction Support Teacher: Dominique Cooper, Dominique_Y_Cooper@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Forest Oak Middle","note":"Accelerated and Enriched Instruction Support Teacher: Meaghan Castro, Meaghan_Castro@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Francis Scott Key Middle","note":"Accelerated and Enriched Instruction Support Teacher: Jyllian Adzovic & Stephanie Mbella, Jyllian_C_Adzovic@mcpsmd.org & Stephanie_Mbella@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Gaithersburg Middle","note":"Accelerated and Enriched Instruction Support Teacher: Amanda Daniels & Jamal Jeter, Amanda_E_Daniels@mcpsmd.org & Jamal_B_Jeter@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Hallie Wells Middle","note":"Accelerated and Enriched Instruction Support Teacher: Christopher Thornett, christopher_d_thornett@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Herbert Hoover Middle","note":"Accelerated and Enriched Instruction Support Teacher: Karen Megary, Karen_H_Megary@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"John Poole Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kristen Michela, kristen_e_michela@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"John T. Baker Middle","note":"Accelerated and Enriched Instruction Support Teacher: Benae Eakins, Benae_E_Eakins@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Julius West Middle","note":"Accelerated and Enriched Instruction Support Teacher: Alyssa Schaefer, Alyssa_Schaefer@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Kingsview Middle","note":"Accelerated and Enriched Instruction Support Teacher: Takiyah Thumma, Takiyah_S_Thumma@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Lakelands Park Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kathleen Jacobs, Kathleen_M_Jacobs@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Montgomery Village Middle","note":"Accelerated and Enriched Instruction Support Teacher: Wendy Farmer, Wendy_M_Farmer@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Neelsville Middle","note":"Accelerated and Enriched Instruction Support Teacher: Raquel Quiroz, Raquel_E_Quiroz@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Newport Mill Middle","note":"Accelerated and Enriched Instruction Support Teacher: Francesca Motayne, Francesca_Motayne@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"North Bethesda Middle","note":"Accelerated and Enriched Instruction Support Teacher: Amy Watkins & Matthew Ghaman, Amy_Watkins@mcpsmd.org & Matthew_S_Ghaman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Odessa Shannon Middle","note":"Accelerated and Enriched Instruction Support Teacher: Lauren Mcshane, Lauren_R_Mcshane@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Parkland Middle","note":"Accelerated and Enriched Instruction Support Teacher: Tessa Floyd, Catherine_T_Floyd@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Redland Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kelly Bozman, Kelly_A_Bozman@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Ridgeview Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kunal Arora, kunal_Arora@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Robert Frost Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kathryn Freedenberg, Kathryn_D_Freedenberg@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Roberto W. Clemente Middle","note":"Accelerated and Enriched Instruction Support Teacher: Eupil Muhn, Eupil_K_Muhn@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Rocky Hill Middle","note":"Accelerated and Enriched Instruction Support Teacher: Karen Murphy, Karen_S_Murphy@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Rosa M. Parks Middle","note":"Accelerated and Enriched Instruction Support Teacher: Adrienne Heon, Adrienne_R_Heon@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Shady Grove Middle","note":"Accelerated and Enriched Instruction Support Teacher: Tanya Campbell, Tanya_Campbell@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Silver Creek Middle","note":"Accelerated and Enriched Instruction Support Teacher: Nadine Shrager, Nadine_R_Shrager@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Silver Spring International Middle","note":"Accelerated and Enriched Instruction Support Teacher: Jaime Goldman & Lisa Klein, Jaime_R_Goldman@mcpsmd.org & Lisa_M_Klein@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Sligo Middle","note":"Accelerated and Enriched Instruction Support Teacher: Tiffany Jackson, Tiffany_S_Jackson@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Takoma Park Middle","note":"Accelerated and Enriched Instruction Support Teacher: Olisa McKenzie, Olisa_R_Mckenzie@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Thomas W. Pyle Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kristen Tessier & Rachel Rabin, Kristen_L_Tessier@mcpsmd.org & rachel_b_rabin@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Tilden Middle","note":"Accelerated and Enriched Instruction Support Teacher: Kelly Miller & Stephen Michel, Kelly_M_Miller@mcpsmd.org & Stephen_Michel@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"Westland Middle","note":"Accelerated and Enriched Instruction Support Teacher: Alison Lepard, Alison_J_Lepard@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"White Oak Middle","note":"Accelerated and Enriched Instruction Support Teacher: Omar Sharief, Omar_R_Sharief@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"},
+   {"name":"William H. Farquhar Middle","note":"Accelerated and Enriched Instruction Support Teacher: Roy Lynn & Daniel Miller, Roy_M_Lynn@mcpsmd.org & daniel_miller@mcpsmd.org. From the MCPS contact list for 2026 to 2027, checked December 2026.","url":"https://docs.google.com/spreadsheets/d/1P0WiNm55iVMtILj7nVrawNssHVzoEIuxwOZ85NaC4UQ","urlLabel":"MCPS contact list"}
   ],
   "url":"https://www.montgomeryschoolsmd.org/curriculum/enriched/programs/elementary/",
   "srcDocs":"Regulation IOA-RA, the MCPS Accelerated and Enriched Instruction pages, and the Dual Enrollment and Early College pages",
@@ -4291,6 +3643,7 @@ const D={
    "In grade 2 there are four routes. The first is a CogAT composite at the 90th percentile or higher. The second is the 85th to 89th percentile plus academic measures in both literacy and math. The third is the 85th to 89th percentile plus one academic measure and a behavior checklist. The fourth is CogAT verbal and quantitative subscores at the 85th or higher plus academic and behavior data.",
    "Grades 4 and 7 use similar routes, and grade 7 has two routes that use MAP and MCAP results (four academic measures at the 85th percentile or higher, or three plus a behavior checklist) and no CogAT.",
    "Behavior checklists are a parent input form, a teacher survey, or an optional staff advocacy survey.",
+   "The parent input form counts in grades 2, 4, and 7, and late forms are not accepted, so send it by the deadline.",
    "Parents are told the results by letter in May.",
    "Families with an outside assessment complete the 2026 to 2027 Parent/Guardian Request for GT Designation and send it with their documentation to the school GT contact for review."
   ],
@@ -4315,46 +3668,31 @@ const D={
   "grades":{
    "35":[
     ["yes","Accelerated and enriched instruction","At every elementary school for identified students."],
-    [
-     "yes",
-     "Literacy and math enrichment",
-     "Reading enrichment overlays in the English Language Arts block and math extension tasks are built into everyday lessons. Ask your school's Gifted and Talented liaison about enrichment and acceleration."
-    ],
-    [
-     "yes",
-     "Centers for Enriched Studies (grades 4 and 5)",
-     "Nine regional and four local centers. All grade 3 students are reviewed automatically each January and invitations are by lottery. GT designation is not required."
-    ],
-    ["yes","Twice-exceptional (GT/LD) services","At the local school or at Barnsley Elementary School. Students are gifted and also have an IEP or 504 plan."]
+    ["yes","Literacy and math enrichment","Reading enrichment overlays in the English Language Arts block and math extension tasks are built into everyday lessons. Ask your school's Gifted and Talented liaison about enrichment and acceleration."],
+    ["yes","Centers for Enriched Studies (grades 4 and 5)","Nine regional and four local centers. All grade 3 students are reviewed automatically each January and invitations are by lottery. GT designation is not required. Last year, grade 3 families got a letter in early January and results in mid to late March, and could appeal until April 17, 2026."],
+    ["yes","Regional centers by high school cluster","Each center serves the high school clusters in parentheses: Lucy V. Barnsley (Richard Montgomery, Rockville, Wheaton), Chevy Chase (Bethesda-Chevy Chase, Walter Johnson, Whitman), Clearspring (Clarksburg, Damascus, Seneca Valley), Cold Spring (Churchill, Wootton), Dr. Charles R. Drew (Blake, Paint Branch, Sherwood, Springbrook), Fox Chapel (Clarksburg, Northwest, Poolesville, Quince Orchard, Seneca Valley), Mill Creek Towne (Gaithersburg, Magruder, Watkins Mill), Oak View / Pine Crest (Blair, Einstein, Kennedy, Northwood). Clarksburg and Seneca Valley are split between two centers, so check the district's page. The centers at Rachel Carson, Piney Branch, Spark M. Matsunaga, and Stonegate take only their own students."],
+    ["yes","Twice-exceptional (GT/LD) services","At the local school or at Barnsley Elementary School. Students are gifted and also have an IEP or 504 plan."],
+    ["ask","Enrichment Feedback Council","Parents can apply to join this group, which advises the district. It meets January 27, April 7, and June 2, 2027, from 4:30 to 6:00 PM."]
    ],
    "68":[
-    [
-     "yes",
-     "Magnet programs",
-     "Humanities and Communication (Eastern and Martin Luther King Jr. Middle) and Math, Science, Computer Science (Roberto Clemente and Takoma Park Middle). Current MCPS grade 5 students do not apply: data is reviewed in December and lottery notices come in mid January 2027. Students new to MCPS send documents by December 2, 2026."
-    ],
-    [
-     "yes",
-     "Twice-exceptional (GT/LD) services",
-     "At Roberto Clemente, Odessa Shannon, and North Bethesda Middle Schools, or at your local school. Admission to magnets is separate from the IEP process."
-    ],
-    [
-     "ask",
-     "WINGS mentor program",
-     "Mentoring for gifted students with learning disabilities who struggle in class. The district has a WINGS page, but its main GT/LD page no longer lists the program, so ask whether it is available."
-    ]
+    ["yes","Enriched and accelerated classes at every middle school","Math options include Pre-Algebra in grade 6 and accelerated math in grades 6 and 7, and both lead to Algebra 1 before high school. Humanities options are Global Humanities in grades 6 and 7 and American Studies in grade 8."],
+    ["yes","Magnet programs","Humanities and Communication (Eastern and Martin Luther King Jr. Middle) and Math, Science, Computer Science (Roberto Clemente and Takoma Park Middle). Current MCPS grade 5 students do not apply: data is reviewed in December and lottery notices come in mid January 2027. Students new to MCPS send documents by December 2, 2026."],
+    ["yes","Twice-exceptional (GT/LD) services","At Roberto Clemente, Odessa Shannon, and North Bethesda Middle Schools, or at your local school. Admission to magnets is separate from the IEP process."],
+    ["ask","WINGS mentor program","Mentoring for gifted students with learning disabilities who struggle in class. The district has a WINGS page, but its main GT/LD page no longer lists the program, so ask whether it is available."],
+    ["ask","Enrichment Feedback Council","Parents can apply to join this group, which advises the district. It meets January 27, April 7, and June 2, 2027, from 4:30 to 6:00 PM."]
    ],
-   "912":[["yes","Dual enrollment with Montgomery College","JumpStart to College lets students in grades 11 and 12 take up to two approved college classes a semester. Students need a GPA of 2.75 before senior year or 2.5 in grade 12 and must assess as college ready. MCPS pays tuition, fees, and required books for eligible students. Applications for 2027 to 2028 closed November 6, 2026. Your school's Dual Enrollment Program Assistant can help."],["yes","Early College","Students in grade 10 with an unweighted GPA of 2.75 or higher who passed the state math and English assessments can apply to finish grades 11 and 12 while earning an associate degree at a Montgomery College campus, at no cost. Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held."],
-    ["yes", "Magnet and choice programs", "Grade 8 applications closed on November 13, 2026. Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027."],
-    ["yes", "Magnet and choice programs, round 2", "Round 2, for grades 9 to 11, is open until February 12, 2027."],
-    ["yes","Twice-exceptional (GT/LD) services","At your home school, or at Walter Johnson, Northwood, or Watkins Mill High Schools."]
+   "912":[
+    ["yes","Dual enrollment with Montgomery College","JumpStart to College lets students in grades 11 and 12 take up to two approved college classes a semester. Students need a GPA of 2.75 before senior year or 2.5 in grade 12 and must assess as college ready. MCPS pays tuition, fees, and required books for eligible students. Applications for 2027 to 2028 closed November 6, 2026. Your school's Dual Enrollment Program Assistant can help."],
+    ["yes","Early College","Students in grade 10 with an unweighted GPA of 2.75 or higher who passed the state math and English assessments can apply to finish grades 11 and 12 while earning an associate degree at a Montgomery College campus, at no cost. Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held."],
+    ["yes","Magnet and choice programs","Grade 8 applications closed on November 13, 2026. Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027."],
+    ["yes","Magnet and choice programs, round 2","Round 2, for grades 9 to 11, is open until February 12, 2027."],
+    ["yes","Twice-exceptional (GT/LD) services","At your home school, or at Walter Johnson, Northwood, or Watkins Mill High Schools."],
+    ["ask","Enrichment Feedback Council","Parents can apply to join this group, which advises the district. It meets January 27, April 7, and June 2, 2027, from 4:30 to 6:00 PM."]
    ],
    "k2":[
-    [
-     "yes",
-     "Enrichment in the core curriculum",
-     "Literacy enrichment is built into everyday classroom instruction and Focused Instructional Time, and math enrichment activities are part of everyday lessons."
-    ]
+    ["yes","Enrichment in the core curriculum","Literacy enrichment is built into everyday classroom instruction and Focused Instructional Time, and math enrichment activities are part of everyday lessons."],
+    ["ask","Early kindergarten entrance","For children who turn 5 between September 2 and October 15. The last window was February 17 to June 30, 2026, so ask for this year's dates."],
+    ["ask","Enrichment Feedback Council","Parents can apply to join this group, which advises the district. It meets January 27, April 7, and June 2, 2027, from 4:30 to 6:00 PM."]
    ]
   },
   "contactSource":"msde-coordinators",
@@ -4378,7 +3716,7 @@ const D={
   "homeschoolUrl":"https://www.pgcps.org/offices/talented-and-gifted/privatehome-school-tag-testing-application",
   "short":"Prince George's",
   "twoe":{
-   "note":"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program. Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP. For students eligible for special education, the IEP team decides on special education services, related services, and accommodations. Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses. The page does not describe how to request these services, so ask your child's school or the contact listed here. Details checked November 2026.",
+   "note":"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program. Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP. For students eligible for special education, the IEP team decides on special education services, related services, and accommodations. Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses. The district's TAG questions page says to contact the TAG coordinator in elementary school or the counselor in middle school, who asks for a twice exceptional review. Details checked November 2026.",
    "url":"https://www.pgcps.org/offices/special-education/special-education-k-122/special-education-programs/twice-exceptional",
    "contact":{"name":"Debra Perhach","role":"Twice Exceptional/Autism Resource Teacher","email":"dperhach@pgcps.org"}
   },
@@ -4396,102 +3734,145 @@ const D={
    "transport":"Not stated on the pages we reviewed. Ask."
   },
   "schools":[
-   {
-    "name":"Accokeek Academy",
-    "note":"TAG Center, lottery placement. TAG coordinator: Vitalia Forbes, Vitalia.Forbes@pgcps.org, 301-203-3200. From the PGCPS TAG program models page, checked September 2026.",
-    "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
-    "urlLabel":"TAG program models"
-   },
-   {
-    "name":"Capitol Heights Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: Wendy Walton, Wendy.Walton@pgcps.org, 301-817-0494. From the PGCPS TAG program models page, checked September 2026.",
-    "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
-    "urlLabel":"TAG program models"
-   },
-   {
-    "name":"Glenarden Woods Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: Amanda Soto, Amanda.Soto@pgcps.org, 301-925-1300. From the PGCPS TAG program models page, checked September 2026.",
-    "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
-    "urlLabel":"TAG program models"
-   },
-   {
-    "name":"Heather Hills Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: Tracey Thisse, Tracey.Thisse@pgcps.org, 301-805-2730. From the school faculty directory, checked September 2026. The district lists this job as vacant, so confirm with the school.",
-    "url":"https://www.pgcps.org/schools/heather-hills-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Longfields Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: Erica Bair, erica.rogers@pgcps.org in the school directory (the TAG models page lists Erica.Bair@pgcps.org). Grade level TAG teachers are listed in the directory. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/longfields-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Mattaponi Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: Amanda Meyer, amanda.meyer@pgcps.org, 301-599-2442. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/mattaponi-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Valley View Elementary",
-    "note":"TAG Center, lottery placement. TAG coordinator: JaCara Stewart, jacara.rhodes@pgcps.org. Grade 2 to 5 TAG teachers are listed in the directory. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/valley-view-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Benjamin Tasker Middle",
-    "note":"TAG Center, lottery placement. TAG coordinator: Patrice Pollack, Patrice.Pollack@pgcps.org, 301-805-2660. From the PGCPS TAG program models page, checked September 2026.",
-    "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
-    "urlLabel":"TAG program models"
-   },
-   {
-    "name":"Greenbelt Middle",
-    "note":"TAG Center, lottery placement. TAG coordinator: Tioga Bazemore, tioga.bazemore@pgcps.org. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/greenbelt-middle/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Kenmoor Middle",
-    "note":"TAG Center, lottery placement. TAG coordinator: Carol Carter, Carol.Carter@pgcps.org, 301-925-2300. From the PGCPS TAG program models page, checked September 2026.",
-    "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
-    "urlLabel":"TAG program models"
-   },
-   {
-    "name":"Walker Mill Middle",
-    "note":"TAG Center, lottery placement. TAG coordinator: Nadine Gaujean, Nadine.Gaujean@pgcps.org, 301-808-4055. From the PGCPS TAG program models page, checked September 2026.",
-    "url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models",
-    "urlLabel":"TAG program models"
-   },
-   {
-    "name":"Hyattsville Elementary",
-    "note":"TAG coordinator: Nicholas Schmitz, Nicholas.Schmitz@pgcps.org, 301-209-5800. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/hyattsville-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Pointer Ridge Elementary",
-    "note":"TAG coordinator: Kristy Tull, kristy.tull@pgcps.org, 301-390-0220. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/pointer-ridge-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Waldon Woods Elementary",
-    "note":"TAG contact: Quiana Gibson, quiana.gibson@pgcps.org, 301-599-2540. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/waldon-woods-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"William Paca Elementary",
-    "note":"TAG coordinator: Vanessa Lofton, vanessa.lofton@pgcps.org, 301-925-1330. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/william-paca-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   },
-   {
-    "name":"Woodmore Elementary",
-    "note":"TAG coordinator: Danielle Killian, danielle.ladue@pgcps.org. From the school faculty directory, checked September 2026.",
-    "url":"https://www.pgcps.org/schools/woodmore-elementary/faculty-directory-page",
-    "urlLabel":"School faculty directory"
-   }
+   {"name":"Accokeek Academy","note":"TAG Center, lottery placement. TAG coordinator: Vitalia Forbes, Vitalia.Forbes@pgcps.org, 301-203-3200. From the PGCPS TAG program models page, checked September 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Capitol Heights Elementary","note":"TAG Center, lottery placement. TAG coordinator: Wendy Walton, Wendy.Walton@pgcps.org, 301-817-0494. From the PGCPS TAG program models page, checked September 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Glenarden Woods Elementary","note":"TAG Center, lottery placement. TAG coordinator: Amanda Soto, Amanda.Soto@pgcps.org, 301-925-1300. From the PGCPS TAG program models page, checked September 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Heather Hills Elementary","note":"TAG Center, lottery placement. TAG coordinator: Tracey Thisse, Tracey.Thisse@pgcps.org, 301-805-2730. From the school faculty directory, checked September 2026. The district lists this job as vacant, so confirm with the school.","url":"https://www.pgcps.org/schools/heather-hills-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Longfields Elementary","note":"TAG Center, lottery placement. TAG coordinator: Erica Bair, erica.rogers@pgcps.org in the school directory (the TAG models page lists Erica.Bair@pgcps.org). Grade level TAG teachers are listed in the directory. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/longfields-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Mattaponi Elementary","note":"TAG Center, lottery placement. TAG coordinator: Amanda Meyer, amanda.meyer@pgcps.org, 301-599-2442. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/mattaponi-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Valley View Elementary","note":"TAG Center, lottery placement. TAG coordinator: JaCara Stewart, jacara.rhodes@pgcps.org. Grade 2 to 5 TAG teachers are listed in the directory. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/valley-view-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Benjamin Tasker Middle","note":"TAG Center, lottery placement. TAG coordinator: Patrice Pollack, Patrice.Pollack@pgcps.org, 301-805-2660. From the PGCPS TAG program models page, checked September 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Greenbelt Middle","note":"TAG Center, lottery placement. TAG coordinator: Tioga Bazemore, tioga.bazemore@pgcps.org. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/greenbelt-middle/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Kenmoor Middle","note":"TAG Center, lottery placement. TAG coordinator: Carol Carter, Carol.Carter@pgcps.org, 301-925-2300. From the PGCPS TAG program models page, checked September 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Walker Mill Middle","note":"TAG Center, lottery placement. TAG coordinator: Nadine Gaujean, Nadine.Gaujean@pgcps.org, 301-808-4055. From the PGCPS TAG program models page, checked September 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Hyattsville Elementary","note":"TAG coordinator: Nicholas Schmitz, Nicholas.Schmitz@pgcps.org, 301-209-5800. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/hyattsville-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Pointer Ridge Elementary","note":"TAG coordinator: Kristy Tull, kristy.tull@pgcps.org, 301-390-0220. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/pointer-ridge-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Waldon Woods Elementary","note":"TAG contact: Quiana Gibson, quiana.gibson@pgcps.org, 301-599-2540. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/waldon-woods-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"William Paca Elementary","note":"TAG coordinator: Vanessa Lofton, vanessa.lofton@pgcps.org, 301-925-1330. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/william-paca-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Woodmore Elementary","note":"TAG coordinator: Danielle Killian, danielle.ladue@pgcps.org. From the school faculty directory, checked September 2026.","url":"https://www.pgcps.org/schools/woodmore-elementary/faculty-directory-page","urlLabel":"School faculty directory"},
+   {"name":"Adelphi Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Telethia Bazemore. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Allenwood Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Angela Phipps. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Andrew Jackson Academy","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Maria Saluria. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Apple Grove Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Johnetha Davis & Nicole Worrell. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Ardmore Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Joycelyn Easter-Staley. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Arrowhead Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Abimael Falcon-Villagas. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Avalon Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Edna Racana. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Baden Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Principal Huff. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Barack Obama Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Betty Tinnin. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Barnaby Manor Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Lou Darcera. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Beacon Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jamala Young. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Beltsville Academy","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Maya Lars. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Berwyn Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Chele Sachs. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Bladensburg Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Vivian Cruz. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Bond Mill Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Christina Moran. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Bradbury Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Sarah Laslow. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Brandywine Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Tia Collins. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Calverton Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Shannell Baynard. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Carmody Hills Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Kathryn Greene. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Carole Highlands","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Elizabeth Carter. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Carrollton Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Trasee Bradley. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Catherine T. Reed Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Bela Tayal. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Cherokee Lane Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Cama Kalee Wilson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Chillum Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Idika Agwu. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Clinton Grove Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Sharon Berry. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Columbia Park Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jeannine Butler. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Cool Spring Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Arifkhan Pathan. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Cooper Lane Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Lanee Sheffield. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Cora L. Rice Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Trina Brown. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Deerfield Run Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Glynda Brown. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"District Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Shirlene Baucum. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Dodge Park Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Evelyn Fabito. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Dora Kennedy French Immersion","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Peter Mills. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Edward M. Felegy Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Patricia Twitty. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Flintstone Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Principal Stinson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Forest Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Krystyn Cornish. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Fort Foote Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Kim Warley. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Fort Washington Forest Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Assata Ellis. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Francis Scott Key Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Shanelle Lucas. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Francis T. Evans Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Natasha Torres. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Gaywood Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Taunja Winkler. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Gladys Noon Spellman Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Aisha Wilson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Glassmanor Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Florida Underwood. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Glenn Dale Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Karen Streeter. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Greenbelt Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Mackenzie Peter. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Highland Park","note":"TAG coordinator: Nikea White. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Hillcrest Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Sarah Thornborough. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Hollywood Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Marissa Razier. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Indian Queen Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Tiffany Matthews. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"J. Frank Dent Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jannie Cobb. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"James H. Harrison Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Debbie Boyd. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"James McHenry Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Mary Harris. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"James Ryder Randall Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Gina Weaver. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"John H. Bayne Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Grace Jefferson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"John Hanson Montessori","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Bria Pleasant. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Kenilworth Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Robert Watson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Kettering Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Ashley Bordanaro. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Kingsford Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Mary Mullennix. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Lake Arbor Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Sharon Holley. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Lamont Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Charlene Cooper Langley. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Langley Park-McCormick Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Zandra Brown. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Laurel Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Savannah Jackson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Lewisdale Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Janell Lewis. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Magnolia Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Adrienne Johnson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Marlton Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jennifer Santini. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Mary Harris \"Mother\" Jones Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Kyara Aliciea. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Maya Angelou French Immersion","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Rachelle Jones. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Melwood Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Glenda Hinton. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Montpelier Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Stacy Schwink. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"North Forestville Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Principal Falecia McMillian. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Northview Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jennifer Badum & Hannah Hirschfeld. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Oaklands Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Alxandria Pearsall. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Oxon Hill Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jannie Cobb. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Paint Branch Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Mark Magauay. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Panorama Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Sarah Barias. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Patuxent Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Wendy Mixon. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Perrywood Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Jondrea Logan (Assistant principal). Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Port Towns Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Christine Stratton. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Princeton Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Cecelia Thomas. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Ridgecrest Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Marcia Mincy. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Riverdale Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jennifer Gerber. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Robert Frost Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Paddy Gordon. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Robert Goddard Montessori","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Karuna Skariah. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Rockledge Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jean Lowd. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Rogers Heights Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Principal Duane Edwards. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Rosa L. Parks Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Karen Matthews. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Rosaryville Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Kelsie Proulx. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Samuel Chase Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jennifer Bell. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Scotchtown Hills Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Nicole Dorn-Pekins. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Seabrook Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Kimberly Long. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Seat Pleasant Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Deanna Tyler. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Springhill Lake Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Tamara Wood. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Suitland Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Ceci Aikens. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Tayac Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Janese Hemby. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Templeton Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Mary Dominic Lorena. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Thomas S. Stone Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Anthony Clark. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Tulip Grove Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Tina Holmes. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"University Park Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Alison Hamer. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Vansville Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Donna Howard. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Whitehall Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Jill Piazza & Jennifer Monath. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"William Beanes Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Heather Mackall. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"William W. Hall Academy","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Candyce Yates. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Woodridge Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Maria Guerrero. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Yorktown Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Rebecca White. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Benjamin D. Foulois Academy","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Deborah Haw. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Cesar Chavez Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Elizabeth Tapia. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Chesapeake Math and IT South Public Charter","note":"TAG coordinator: Ayana Matthews. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Chesapeake Math and IT Public Charter","note":"TAG coordinator: Quiana Brooks-Curry. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Colin L Powell Academy","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Melissa Johnson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Doswell E. Brooks Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Cindy Watson. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"High Bridge","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Michelle Webber. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Imagine Foundations at Leeland PCS","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Laquanecia Dunn. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Imagine Andrews Public Charter","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Crystal McCann. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Imagine Lincoln PCS","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Janet Krisko. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Imagine Foundations at Morningside PCS","note":"This school offers the TAG Pull-Out Program. TAG coordinator: LaSonya King. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Judge Sylvania W. Woods Sr. Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Olivia Castillo. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Judith P. Hoyer Montessori","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Brandi Cole. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Mt Rainier Elementary","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Stephen Horoff. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Overlook Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Joy Moreland. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Phyllis E. Williams Elementary","note":"This school offers TAG in Regular Classrooms (TRC). TAG coordinator: Ana Espinet. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Robert R. Gray","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Donna Spriggs Missouri. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Samuel P. Massie Academy","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jenifer Burgoon. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"},
+   {"name":"Thomas G. Pullen","note":"This school offers the TAG Pull-Out Program. TAG coordinator: Jessie Vitale. Ask the school office to confirm, because the district's list has no date. From the PGCPS TAG program models page, checked December 2026.","url":"https://www.pgcps.org/offices/talented-and-gifted/tag-program-models","urlLabel":"TAG program models"}
   ],
   "dates":[
    {"label":"Parent nominations for TAG screening","start":"2026-08-26T00:00:00","startText":"August 26, 2026","end":"2027-01-15T23:59:00","endText":"January 15, 2027"},
@@ -4551,6 +3932,7 @@ const D={
    "Students are screened with existing test data when it is still valid, and test data stays valid for 2 years.",
    "Identification uses test scores, achievement, a teacher checklist, and report card grades.",
    "Parents are told before the lottery deadline in March.",
+   "A child identified this year starts TAG services next school year.",
    "The school system's Administrative Procedure 6142.2 (March 2023) says a student with three or more Ds or Es gets a nine week plan, and a student who does not take part for two school years loses the TAG identification and must be screened again. The state's GT FAQ says an identification cannot be revoked. Before you opt out, ask the TAG Office which one applies."
   ],
   "appeal":{"to":"the TAG coordinator","next":"Then the TAG Office supervisor, and then the Office of Appeals."},
@@ -4560,6 +3942,7 @@ const D={
    ["District GT coordinator",{"name":"Janet Viana Clarke","role":"Talented and Gifted Instructional Specialist","phone":"301-808-3790","email":"Janet.clarke@pgcps.org"}],
    ["Also listed",{"name":"Shawanda Spivey","role":"Talented and Gifted Instructional Specialist","phone":"301-808-3790","email":"Shawanda.spivey@pgcps.org"}],
    ["Office address","TAG Office: 1601 McCormick Drive, Upper Marlboro, MD 20774"],
+   ["TAG Center waitlist number",{"name":"Pupil Accounting office","phone":"301-952-6300"}],
    ["Specialty programs",{"name":"Lorrie Armfield","role":"Coordinating Supervisor for Specialty Programs","phone":"301-808-8256","email":"lorrie.armfield@pgcps.org"}],
    ["Dual enrollment",[{"name":"Dr. Olivia Pearson","role":"Supervisor","email":"olivia.pearson@pgcps.org"},{"name":"Dual Enrollment office","phone":"301-499-9222","email":"Dual.Enrollment@pgcps.org"}]],
    ["At your school","School TAG coordinator (first contact for screening questions)"],
@@ -4588,14 +3971,17 @@ const D={
    "35":[
     ["yes","TAG in Regular Classrooms (TRC)","Differentiated instruction in the regular classroom."],
     ["yes","TAG Pull-Out Program","At least two hours a week."],
-    ["yes","TAG Centers","Accokeek Academy, Capitol Heights, Glenarden Woods, Heather Hills, Longfields, Mattaponi, and Valley View."]
+    ["yes","TAG Centers","Accokeek Academy, Capitol Heights, Glenarden Woods, Heather Hills, Longfields, Mattaponi, and Valley View."],
+    ["ask","Subject or grade acceleration","A parent, a teacher, or the student can ask. A parent's written permission comes before any testing. You can appeal an acceleration decision in writing to the Associate Superintendent within 15 calendar days."]
    ],
    "68":[
     ["yes","Attendance area TAG services","At your assigned middle school."],
-    ["yes","TAG Centers","Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill middle schools."]
+    ["yes","TAG Centers","Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill middle schools."],
+    ["ask","Subject or grade acceleration","A parent, a teacher, or the student can ask. A parent's written permission comes before any testing. You can appeal an acceleration decision in writing to the Associate Superintendent within 15 calendar days."]
    ],
    "k2":[
-    ["ask","TAG Centers begin in grade 2","Lottery placement for TAG-identified students."]
+    ["ask","TAG Centers begin in grade 2","Lottery placement for TAG-identified students."],
+    ["ask","Subject or grade acceleration","A parent, a teacher, or the student can ask. A parent's written permission comes before any testing. You can appeal an acceleration decision in writing to the Associate Superintendent within 15 calendar days."]
    ]
   },
   "contactSource":"msde-coordinators",
@@ -4726,10 +4112,18 @@ const D={
    ],
    "68":[
     ["yes","Accelerated English Language Arts","A 90-minute block."],
-    ["yes","Accelerated mathematics","Leads to Algebra I in grade 8."]
+    ["yes","Accelerated mathematics","Leads to Algebra I in grade 8."],
+    ["yes","STEM Academy","It starts in grade 6 at Spring Ridge Middle and continues at Great Mills High. Applications for the STEM and Visual and Performing Arts academies for 2027 to 2028 open in April 2027. Questions go to AcademyPrograms@smcps.org."]
    ],
-   "912":[["yes","Pre-AP, honors, and AP",""],["yes","Academies","Global and International Studies, National Academy of Finance, Visual and Performing Arts, and STEM."]],
-   "k2":[]
+   "912":[
+    ["yes","Pre-AP, honors, and AP",""],
+    ["yes","Academies","Global and International Studies, National Academy of Finance, Visual and Performing Arts, and STEM."],
+    ["yes","STEM and arts academy applications","Applications for the STEM and Visual and Performing Arts academies for 2027 to 2028 open in April 2027. Arts auditions are in the first two weeks of May at Chopticon High. Students entering grades 10 to 12 can't join either academy. Questions go to AcademyPrograms@smcps.org."],
+    ["yes","Dual enrollment","Juniors and seniors with a 2.75 unweighted GPA can take College of Southern Maryland classes. The district pays for up to four a year, two each semester, for students who meet the college and career readiness standard or get free or reduced price meals. Forms are due July 1."]
+   ],
+   "k2":[
+    ["ask","Early kindergarten entrance","For children who turn 5 after September 1 and by November 1. The last window was May 4 to July 18, 2026, so ask for this year's dates."]
+   ]
   },
   "contactSource":"msde-coordinators",
   "locator":{"url":"https://www.smcps.org/offices/capital-planning/find-a-school-by-your-address","kind":"list"}
@@ -4901,7 +4295,7 @@ const D={
    ],
    "912":[
     ["yes","19 Advanced Placement courses","Grades 10 to 12."],
-    ["yes","Dual enrollment","Juniors and seniors."],
+    ["yes","Dual enrollment","GT students in grades 9 and 10 can take one or two college courses a year with a 2.5 GPA and the district's GT dual enrollment application. Juniors and seniors can take one to four a semester with a 2.5 GPA or college and career readiness. Classes are free, with Chesapeake College."],
     ["yes","Career and technical education and apprenticeships",""]
    ],
    "k2":[
@@ -4990,6 +4384,7 @@ const D={
      {"name":"Amy Hilliard","role":"Western Heights Avenue B","email":"HilliAmy@wcps.k12.md.us"}
     ]
    ],
+   ["High school program contacts",[{"name":"Chris Downs","role":"IB, North Hagerstown High","phone":"301-766-8238","email":"downschr@wcps.k12.md.us"},{"name":"Megan Marshall","role":"Academic Leadership Academy, South Hagerstown High","email":"MarshMeg@wcps.k12.md.us"},{"name":"Amy Kelly","role":"AP Capstone, Clear Spring High","phone":"301-766-8082","email":"KellyAmy@wcps.k12.md.us"}]],
    ["Administrative assistant",{"name":"Kimberly Swope","phone":"301-766-8797","email":"swopekim@wcps.k12.md.us"}],
    ["Teacher specialist",{"name":"Jennifer Clinger","role":"Advanced Programs teacher specialist","phone":"301-766-8721","email":"clingjen@wcps.k12.md.us"}],
    ["AP coordinators",[{"name":"Drista Bowser","email":"bowsedri@wcps.k12.md.us"}]],
@@ -5018,18 +4413,12 @@ const D={
     ["yes","Western Heights Avenue B","Creative and performing arts magnet. Any grade 5 student can apply, GATE or not, with an audition or portfolio review."]
    ],
    "912":[
-    [
-     "yes",
-     "Honors, AP, AP Capstone, and IB",
-     "It also offers the AP International Diploma and the Maryland AP Option. Grades are weighted: an A is 4.0 in regular courses, 4.72 in accelerated courses, and 5.0 in AP, IB, and 200 level dual credit courses (Program of Studies, Class of 2030). AP Capstone is at Clear Spring and South Hagerstown High, and IB is at North Hagerstown High."
-    ],
-    [
-     "yes",
-     "Barbara Ingram School for the Arts",
-     "An arts audition school with no academic criteria. Apply by December 5, 2026, with auditions and interviews in January and February. Notices arrive mid February and the acceptance deadline is late February (2027 to 2028 dates)."
-    ],
+    ["yes","High school magnet applications","One application covers IB, the Academic Leadership Academy, AP Capstone, and Barbara Ingram. The deadline for 2027 to 2028 was December 5, 2026, and letters go out in mid February 2027."],
+    ["yes","Honors, AP, AP Capstone, and IB","It also offers the AP International Diploma and the Maryland AP Option. Grades are weighted: an A is 4.0 in regular courses, 4.72 in accelerated courses, and 5.0 in AP, IB, and 200 level dual credit courses (Program of Studies, Class of 2030). AP Capstone is at Clear Spring and South Hagerstown High, and IB is at North Hagerstown High."],
+    ["yes","Barbara Ingram School for the Arts","An arts audition school with no academic criteria. Apply by December 5, 2026, with auditions and interviews in January and February. Notices arrive mid February and the acceptance deadline is late February (2027 to 2028 dates)."],
     ["yes","Academic Leadership Academy",""],
-    ["yes","AVID and Upward Bound","AVID is a four year college readiness program. Upward Bound partners with Hagerstown Community College."]
+    ["yes","AVID and Upward Bound","AVID is a four year college readiness program. Upward Bound partners with Hagerstown Community College."],
+    ["yes","Early College Program with Hagerstown Community College","There are three options: concurrent enrollment (college credit only), dual enrollment (high school and college credit), and HCC Early College (a diploma and an associate degree). Ask your school counselor."]
    ],
    "k2":[
     ["yes","Early Talent Development","Offered to every PreK to grade 2 student. No identification needed."],
@@ -5090,7 +4479,7 @@ const D={
   },
   "transfer":"This school system's pages do not say whether an identification from elsewhere carries over. Ask which records to bring. For acceleration, a family that moved after April 15 can send a letter to request it, and only WCPS tests count (Acceleration Procedures).",
   "srcDocs":"the Advanced Learning Guide and the Acceleration Procedures",
-  "nonpublic":"Private school students in grades 2 to 4 can register for CogAT testing each spring.",
+  "nonpublic":"Private school students in grades 2 to 4 can register for CogAT testing each spring. The last posted test date was April 8, 2025, so ask for the 2027 date.",
   "url":"https://www.wicomicoschools.org/o/wcps/page/accelerated-learning",
   "screening":[
    "Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math), and no cutoff percentiles are published.",
@@ -5134,7 +4523,7 @@ const D={
    ],
    "912":[
     ["yes","Honors and AP","Offered in grades 9 to 12."],
-    ["yes","Dual enrollment","Meet with the school counselor."],
+    ["yes","Dual enrollment","Meet with the school counselor. Students need a 2.75 unweighted GPA, at least 16 credits, and the district's certification form. Classes are at Wor-Wic Community College or Salisbury University."],
     ["ask","Academic acceleration","Request to the principal by April 15 on the Request for Academic Acceleration form."]
    ],
    "k2":[
@@ -5247,50 +4636,29 @@ const D={
    Every t needs a translation in lang/, like any other sentence. */
 const FIT={
  "allegany":{"way":[{"g":"3-5","i":[2]}],"lines":{"Elementary enrichment is a weekly pull-out program.":"0-5"},"screening":["0-2","1-2","3-5","6-8","0-8","*","*"],"kind":"whhhrpo","scr":"0-2","said":"3-8"},
- "annearundel":{"way":[{"g":"3-8","i":[8]}],
-  "lines":{"No full-time elementary GT program is listed.":"0-5","The application is emailed to families on January 4 and closes on January 31, 2027.":{"until":"2027-01-31T23:59:59","then":"Applications for this school year closed January 31, 2027."}},
-  "items":{"k2|Grade acceleration":{"g":"0"},"35|Grade acceleration":{"say":{"g":"5","t":"Grade 5 students can seek full acceleration or content acceleration in reading or math."}},"68|Grade acceleration":{"g":"6-7"},"35|Intermediate ALPs":{"who":"id"},"35|Conditional placement":{"who":"not"},"68|Conditional placement in Advanced ELA":{"who":"not"},
-   "68|Associate Pathway for 7th grade GT students (new)":{"g":"7","who":"id"},"68|Early College Access Program (ECAP)":{"g":"8","who":"id"},"912|Early College Access Program (ECAP)":{"g":"8-10","who":"id"},"912|Early College Access Program (ECAP) for students 16 and older":{"g":"10-12"}},
-  "dates":{"Associate Pathway application":{"g":"7","who":"id"},"Information sessions for the Associate Pathway":{"g":"7","who":"id"}},
-  "screening":["2","5","7","3-7i","2-7","2-7","2","0-2","3-8"],"kind":"wwwwrrrwa","route":"8",
-  "contacts":{"Acceleration requests, K to 2":"0-2","Acceleration requests, grades 3 to 8":"3-8"}},
- "baltcity":{"way":[{"g":"0-12","i":[3]}],"ctr":["No full-time GT classroom."],"lines":{"Advanced Academics middle schools and the Ingenuity Project are selective programs through the school choice process, starting in grade 6; formal GAL identification is not required.":"0-8"},"items":{"k2|Individualized Learning Plan (ILP)":{"who":"id"},"912|Ingenuity Project at Baltimore Polytechnic Institute":{"g":"8-9"}},
-  "dates":{"Ingenuity Project applications":{"g":"5,6,8,9"}},"screening":["k","1-12","*","*"],"kind":"wwha","said":"1-12","route":"1-12"},
- "baltcounty":{"way":[{"g":"3-12","t":"Send the Parent Request for Advanced Academics Review. The form is on the district's Request for Review/Appeals page."}],"ctrIn":"Magnet programs","ctr":["No full-time GT classroom is listed."],"lines":{"High school programs include assessments.":"8-12","High school students can also self select advanced courses.":"8-12"},"quote":{"There are no published cutoffs.":"","From another BCPS school, the receiving school follows the sending school's Review and Referral Team recommendation.":""},"items":{"k2|Early kindergarten entrance":{"g":"p"},"35|Advanced ELA":{"who":"id"},"912|Magnet programs":{"g":"8-11"}},"dates":{"Magnet applications":{"g":"0-11"}},"screening":["2,5","3-4","3i","6-8","*","2-5","3-4","2,5","*","*","6-12"],"kind":"wwkwhhhrrha",
-  "said":"6-12","route":"3-12"},
- "calvert":{"quote":{"Ask which tests are used now.":""},"items":{"k2|Early admission":{"g":"0"}},"screening":["2,7","2,7","*i","0-3"],"kind":"whko","ft":"0-8"},
+ "annearundel":{"way":[{"g":"3-8","i":[8]}],"lines":{"No full-time elementary GT program is listed.":"0-5","The application is emailed to families on January 4 and closes on January 31, 2027.":{"until":"2027-01-31T23:59:59","then":"Applications for this school year closed January 31, 2027."}},"items":{"k2|Grade acceleration":{"g":"0"},"35|Grade acceleration":{"say":{"g":"5","t":"Grade 5 students can seek full acceleration or content acceleration in reading or math."}},"68|Grade acceleration":{"g":"6-7"},"35|Intermediate ALPs":{"who":"id"},"35|Conditional placement":{"who":"not"},"68|Conditional placement in Advanced ELA":{"who":"not"},"68|Associate Pathway for 7th grade GT students (new)":{"g":"7","who":"id"},"68|Early College Access Program (ECAP)":{"g":"8","who":"id"},"912|Early College Access Program (ECAP)":{"g":"8-10","who":"id"},"912|Early College Access Program (ECAP) in grades 11 and 12":{"g":"10-12"}},"dates":{"Associate Pathway application":{"g":"7","who":"id"},"Information sessions for the Associate Pathway":{"g":"7","who":"id"}},"screening":["2","5","7","3-7i","2-7","2-7","2","0-2","3-8"],"kind":"wwwwrrrwa","route":"8","contacts":{"Acceleration requests, K to 2":"0-2","Acceleration requests, grades 3 to 8":"3-8"}},
+ "baltcity":{"way":[{"g":"0-12","i":[4]}],"ctr":["No full-time GT classroom."],"lines":{"Advanced Academics middle schools and the Ingenuity Project are selective programs through the school choice process, starting in grade 6; formal GAL identification is not required.":"0-8"},"items":{"k2|Individualized Learning Plan (ILP)":{"who":"id"},"912|Ingenuity Project at Baltimore Polytechnic Institute":{"g":"8-9"},"35|Individualized Learning Plan (ILP)":{"who":"id"},"68|Individualized Learning Plan (ILP)":{"who":"id"},"912|Individualized Learning Plan (ILP)":{"who":"id"}},"dates":{"Ingenuity Project applications":{"g":"5,6,8,9"}},"screening":["k","1-12","*","*","*","*I"],"kind":"wwhhak","said":"1-12","route":"1-12","transfer":["1-12","*"],"quote":{"This school system's pages do not say whether an identification from elsewhere carries over.":""}},
+ "baltcounty":{"way":[{"g":"3-12","t":"Send the Parent Request for Advanced Academics Review. The form is on the district's Request for Review/Appeals page."}],"ctrIn":"Magnet programs","ctr":["No full-time GT classroom is listed."],"lines":{"High school programs include assessments.":"8-12","High school students can also self select advanced courses.":"8-12"},"quote":{"There are no published cutoffs.":"","From another BCPS school, the receiving school follows the sending school's Review and Referral Team recommendation.":""},"items":{"k2|Early kindergarten entrance":{"g":"p"},"35|Advanced ELA":{"who":"id"},"912|Magnet programs":{"g":"8-11"},"k2|Math or grade acceleration":{"g":"k-2"}},"dates":{"Magnet applications":{"g":"0-11"},"Academic acceleration requests":{"g":"0-11"}},"screening":["2,5","3-4","3i","6-8","*","2-5","3-4","2,5","*","*","6-12","3-12"],"kind":"wwkwhhhrrhaa","said":"6-12","route":"3-12"},
+ "calvert":{"quote":{"Ask which tests are used now.":""},"items":{"k2|Early admission":{"g":"0"}},"screening":["2,7","2,7","*i","0-3"],"kind":"whko","ft":"0-8","dates":{"STEM DAZE trip":{"g":"6-8"}}},
  "caroline":{"way":[{"g":"0-5","i":[2]}],"lines":{"Every elementary school uses pull-out enrichment and classroom differentiation.":"0-5"},"quote":{"The district lists these measures: cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input.":"Measures include cognitive assessments, classroom performance and work samples, district and state assessment data, teacher observation checklists, creativity and problem solving indicators, and parent and student input."},"screening":["2","2-5","0-5","2-5","*","k-8i"],"kind":"wharox","route":"3-5"},
  "carroll":{"way":[{"g":"3-8","i":[9]},{"g":"9-12","i":[5]}],"items":{"68|Gifted and Talented Program at Carroll Community College":{"g":"7-8"},"912|Gifted and Talented Program at Carroll Community College":{"g":"9-10"}},"screening":["2,6","2,6","2,6","3-5,7-8","6","9-12","*","*","3-5,7-8","*","*","0-8","2-5","6-8","*I"],"kind":"whhhhwpphpmmrrk","route":"3-12"},
- "cecil":{"way":[{"g":"3-12","i":[3]}],"lines":{"Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10.":{"g":"0-10","then":"Open to students who met Maryland's College and Career Readiness standard by the end of grade 10."}},"items":{"k2|Early admission to kindergarten":{"g":"p"},"35|GT coach services":{"who":"id"},"912|Early College Academy at Elkton and Perryville High Schools":{"g":"8"}},
-  "screening":["0-3","*","*","*","*","k-8i"],"kind":"whhwrx","said":"0-12","route":"3-12","contacts":{"At your school":"0-5","GT coaches by school":"0-5"}},
- "charles":{"way":[{"g":"0-8","i":[4]}],"quote":{"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.":"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence."},"dates":{"Referrals to be screened":{"g":"2-8","who":"seek"},"End of year acceleration requests":{"g":"0-11"}},"screening":["2-8","2","3-8","2-8","0-8","*","*i","*i","*","*"],"kind":"wwmhamxxrp"},
- "dorchester":{"way":[{"g":"3-8","i":[6]}],"gone":{"Office address (until January 4, 2027)":"2027-01-04T00:00:00"},"screening":["3","4-8","*","*","*","*","*","*","*","*","5-6"],"kind":"wwhahraohmm","said":"4-8","transfer":["*","5-6"],"ft":"0-8"},
- "frederick":{"lines":{"Under Regulation 416-01, children who turn 5 between September 2 and October 16 can be assessed for early kindergarten entrance, with applications due May 15.":{"g":"p"},"Every elementary school uses GT cluster grouping.":"0-5"},"items":{"k2|Early admission to PreK, kindergarten, or grade 1":{"g":"0"},"k2|Young Scholars":{"g":"0-1"},"35|Young Scholars":{"g":"0-1"},
-   "68|Highly Able Learner (HAL) cluster groups":{"say":{"g":"6-8","t":"Groups of about 3 to 10 students in Honors English, higher level math, and select science and social studies classes at every middle school."}}},
-  "dates":{"Early kindergarten entrance applications":{"g":"p"}},"out":{"home":"0-5"},"screening":["2-5","5","0-3","3-9","*i","*i"],"kind":"wwwwkh","transfer":["*","0-5","*"]},
+ "cecil":{"way":[{"g":"3-12","i":[3]}],"lines":{"Open to students who meet Maryland's College and Career Readiness standard by the end of grade 10.":{"g":"0-10","then":"Open to students who met Maryland's College and Career Readiness standard by the end of grade 10."}},"items":{"k2|Early admission to kindergarten":{"g":"p"},"35|GT coach services":{"who":"id"},"912|Early College Academy at Elkton and Perryville High Schools":{"g":"8"}},"screening":["0-3","*","*","*","*","*I","k-8i"],"kind":"whhwrkx","said":"0-12","route":"3-12","contacts":{"At your school":"0-5","GT coaches by school":"0-5"}},
+ "charles":{"way":[{"g":"0-8","i":[4,5]}],"quote":{"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence, with no published cutoff scores.":"A school screening committee reviews CogAT, i-Ready, MCAP, WIDA ACCESS growth, grades, teacher and parent inventories, and work samples as a body of evidence."},"dates":{"Referrals to be screened":{"g":"2-8","who":"seek"},"End of year acceleration requests":{"g":"0-11"}},"screening":["2-8","2","3-8","2-8","0-8","0-8","*","*i","*i","*","*"],"kind":"wwmhaamxxrp","items":{"k2|Early kindergarten entrance":{"g":"p"},"k2|Subject or grade acceleration":{"g":"k-2"}}},
+ "dorchester":{"way":[{"g":"3-8","i":[6]}],"gone":{"Office address (until January 4, 2027)":"2027-01-04T00:00:00"},"screening":["3","4-8","*","*","*","*","*","*","*","*","5-6"],"kind":"wwhahraohmm","said":"4-8","transfer":["*","5-6"],"ft":"0-8","items":{"k2|Early kindergarten entrance":{"g":"p"}}},
+ "frederick":{"lines":{"Under Regulation 416-01, children who turn 5 between September 2 and October 16 can be assessed for early kindergarten entrance, with applications due May 15.":{"g":"p"},"Every elementary school uses GT cluster grouping.":"0-5"},"items":{"k2|Early admission to PreK, kindergarten, or grade 1":{"g":"0"},"k2|Young Scholars":{"g":"0-1"},"35|Young Scholars":{"g":"0-1"},"68|Highly Able Learner (HAL) cluster groups":{"say":{"g":"6-8","t":"Groups of about 3 to 10 students in Honors English, higher level math, and select science and social studies classes at every middle school."}}},"dates":{"Early kindergarten entrance applications":{"g":"p"}},"out":{"home":"0-5"},"screening":["2-5","5","0-3","3-9","*i","*i"],"kind":"wwwwkh","transfer":["*","0-5","*"],"contacts":{"AP and dual enrollment":"8-12"}},
  "garrett":{"way":[{"g":"2-11","i":[2]}],"items":{"68|Honors courses":{"who":"id"}},"dates":{"GT nominations":{"g":"0-11","who":"seek"}},"screening":["2,6","*","*","*","*","2","6","*"],"kind":"whaarrrh","route":"3-11"},
- "harford":{"way":[{"g":"3-5","i":[3,4]}],"lines":{"No full-time elementary GT program is listed.":"0-5","High school magnet programs are the most intensive option listed.":"8-12"},"items":{"35|Math, reading, and problem-based learning services":{"who":"id"},"68|Advanced math and English Language Arts":{"who":"id"}},
-  "dates":{"Window for grade and content acceleration":{"g":"0-11"}},"screening":["2,6","2-5","2-6","3-5","3-5","*","*","*i","*"],"kind":"whhaarpkm"},
- "howard":{"way":[{"g":"6-8","t":"In middle school you can submit a course request in HCPSS Connect, which enrolls your child in the class you request."}],"screening":["3","4-12","4-5","5-8","*"],"kind":"wwhhh","said":"4-12","route":"3-12"},
+ "harford":{"way":[{"g":"3-5","i":[3,4,5]}],"lines":{"No full-time elementary GT program is listed.":"0-5","High school magnet programs are the most intensive option listed.":"8-12"},"items":{"35|Math, reading, and problem-based learning services":{"who":"id"},"68|Advanced math and English Language Arts":{"who":"id"}},"dates":{"Window for grade and content acceleration":{"g":"0-11"}},"screening":["2,6","2-5","2-6","3-5","3-5","3-5","*","*","*i","*"],"kind":"whhaaarpkm"},
+ "howard":{"way":[{"g":"6-8","t":"In middle school you can submit a course request in HCPSS Connect, which enrolls your child in the class you request."}],"screening":["3","4-12","4-5","5-8","5-8","*"],"kind":"wwhhhh","said":"4-12","route":"3-12","items":{"68|Algebra I in grade 6":{"g":"3-5"}},"lines":{"Final details for 2027 to 2028 come in spring 2027.":{"until":"2027-05-31T23:59:59"}}},
  "kent":{"quote":{"No parent referral process is published.":"","The local assessments page lists the CogAT for grade 2 each spring.":"The CogAT is given in grade 2 each spring."},"screening":["*","0-2","*","*i","2","*","*"],"kind":"owhrwao","said":"3-12","route":"3-12"},
- "montgomery":{"way":[{"g":"3-12","i":[11]}],"ctrIn":"Centers for Enriched Studies","lines":{"MCPS says the grade 3 details will be posted by January 2027.":{"g":"0-3","until":"2027-01-31T23:59:59","past":"MCPS said it would post the grade 3 details by January 2027, so check its page."},"Applications for 2027 to 2028 closed November 6, 2026.":"0-11","Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Acceptance and Level I appeals (criteria based programs) were due February 12, 2027."},"Students new to MCPS send documents by December 2, 2026.":{"until":"2026-12-02T23:59:59","then":"The deadline for students new to MCPS was December 2, 2026."},"Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held.":{"until":"2027-01-15T23:59:59","then":"Applications for this school year closed January 15, 2027."},"Round 2, for grades 9 to 11, is open until February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Round 2, for grades 9 to 11, closed February 12, 2027."}},"quote":{"MCPS says the grade 3 details will be posted by January 2027.":"The grade 3 details will be posted by January 2027.","MCPS said it would post the grade 3 details by January 2027, so check its page.":""},"twoe":"own","items":{"35|Accelerated and enriched instruction":{"who":"id"},"35|Centers for Enriched Studies (grades 4 and 5)":{"say":{"g":"4-5","t":"Nine regional and four local centers.","from":3}},
-   "68|Magnet programs":{"say":{"g":"6-8","t":"Humanities and Communication (Eastern and Martin Luther King Jr. Middle) and Math, Science, Computer Science (Roberto Clemente and Takoma Park Middle).","from":5}},"912|Early College":{"g":"10"},"912|Magnet and choice programs":{"g":"8"},"912|Magnet and choice programs, round 2":{"g":"9-11"}},
-  "out":{"home":"0-5","private":"0-5"},"how":{"g":"4-5","from":3},"screening":["2","4,7","*","0-2","*","*","2-7","2","4,7","2-7","2-7","*"],"kind":"wwhhhahhhhra","scr":"2,4,7","route":"3-12","transfer":["*","4,7"],"ft":"0-5"},
- "princegeorges":{"ctrIn":"TAG Centers","lines":{"Applications for this school year closed December 11, 2026, and testing is on February 6, 2027.":{"until":"2027-02-06T23:59:59","then":"Applications for this school year closed December 11, 2026, and testing was on February 6, 2027."},"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program.":"0-6","Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP.":"0-6","Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses.":"5-12","Elementary TAG Centers: Accokeek Academy, Capitol Heights, Glenarden Woods, Heather Hills, Longfields, Mattaponi, and Valley View.":"0-5","Middle school TAG Centers: Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill.":"5-8","Apply during the application window under Dates to know.":"0-7","PGCPS 8th graders are considered automatically, and private school and homeschool students apply.":"0-8"},"items":{"k2|TAG Centers begin in grade 2":{"g":"1-2","who":"id"},"35|TAG in Regular Classrooms (TRC)":{"who":"id"},"35|TAG Pull-Out Program":{"who":"id"},"35|TAG Centers":{"who":"id"},
-   "68|Attendance area TAG services":{"who":"id"},"68|TAG Centers":{"who":"id"},"912|International Baccalaureate":{"g":"8-9"},"912|Science and Technology program":{"g":"8-9"},
-   "912|Academy of Health Sciences at Prince George's Community College":{"g":"8"},"912|3D Scholars at Charles H. Flowers High School":{"g":"8"}},
-  "out":{"home":"0-7","private":"0-7"},"dates":{"Parent nominations for TAG screening":{"g":"1-7","who":"seek","k":"public"},"Grade 6 and 7 teacher and staff nominations":{"g":"6-7","who":"seek","k":"public"},"TAG Center lottery applications":{"g":"1-7","who":"id"}},
-  "screening":["1","4","2,3,5","1-7","1-7e","6-7e","1-7","1-7","1-7","*I"],"kind":"wwmhaahhrk","route":"5-7","ft":"0-8","contacts":{"Dual enrollment":"8-12"}},
+ "montgomery":{"way":[{"g":"3-12","i":[12]}],"ctrIn":"Centers for Enriched Studies","lines":{"MCPS says the grade 3 details will be posted by January 2027.":{"g":"0-3","until":"2027-01-31T23:59:59","past":"MCPS said it would post the grade 3 details by January 2027, so check its page."},"Applications for 2027 to 2028 closed November 6, 2026.":"0-11","Results come the last week of January 2027, and acceptance and Level I appeals (criteria based programs) are due February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Acceptance and Level I appeals (criteria based programs) were due February 12, 2027."},"Students new to MCPS send documents by December 2, 2026.":{"until":"2026-12-02T23:59:59","then":"The deadline for students new to MCPS was December 2, 2026."},"Applications open December 7, 2026 and close January 15, 2027, and a lottery may be held.":{"until":"2027-01-15T23:59:59","then":"Applications for this school year closed January 15, 2027."},"Round 2, for grades 9 to 11, is open until February 12, 2027.":{"until":"2027-02-12T23:59:59","then":"Round 2, for grades 9 to 11, closed February 12, 2027."},"Math options include Pre-Algebra in grade 6 and accelerated math in grades 6 and 7, and both lead to Algebra 1 before high school.":"0-7","Last year, grade 3 families got a letter in early January and results in mid to late March, and could appeal until April 17, 2026.":{"until":"2027-06-30T23:59:59"},"It meets January 27, April 7, and June 2, 2027, from 4:30 to 6:00 PM.":{"until":"2027-06-02T23:59:59","then":"Ask for this year's meeting dates."}},"quote":{"MCPS says the grade 3 details will be posted by January 2027.":"The grade 3 details will be posted by January 2027.","MCPS said it would post the grade 3 details by January 2027, so check its page.":""},"twoe":"own","items":{"35|Accelerated and enriched instruction":{"who":"id"},"35|Centers for Enriched Studies (grades 4 and 5)":{"say":{"g":"4-5","t":"Nine regional and four local centers.","from":3}},"68|Magnet programs":{"say":{"g":"6-8","t":"Humanities and Communication (Eastern and Martin Luther King Jr. Middle) and Math, Science, Computer Science (Roberto Clemente and Takoma Park Middle).","from":5}},"912|Early College":{"g":"10"},"912|Magnet and choice programs":{"g":"8"},"912|Magnet and choice programs, round 2":{"g":"9-11"},"k2|Early kindergarten entrance":{"g":"p"},"35|Regional centers by high school cluster":{"g":"0-3"}},"out":{"home":"0-5","private":"0-5"},"how":{"g":"4-5","from":3},"screening":["2","4,7","*","0-2","*","*","2-7","2","4,7","2-7","2-7","2-7","*"],"kind":"wwhhhahhhhhra","scr":"2,4,7","route":"3-12","transfer":["*","4,7"],"ft":"0-5"},
+ "princegeorges":{"ctrIn":"TAG Centers","lines":{"Applications for this school year closed December 11, 2026, and testing is on February 6, 2027.":{"until":"2027-02-06T23:59:59","then":"Applications for this school year closed December 11, 2026, and testing was on February 6, 2027."},"Prince George's County offers Talented and Gifted (TAG) services to twice exceptional students through TAG pull out, TAG instruction in the regular classroom, or an elementary TAG Center program.":"0-6","Elementary TAG Centers hold forums every two weeks with extra academic and social emotional support, including help not written into an IEP.":"0-6","Middle and high school students with IEPs can enroll in TAG courses and Academic Resource Honors courses.":"5-12","Elementary TAG Centers: Accokeek Academy, Capitol Heights, Glenarden Woods, Heather Hills, Longfields, Mattaponi, and Valley View.":"0-5","Middle school TAG Centers: Accokeek Academy, Benjamin Tasker, Greenbelt, Kenmoor, and Walker Mill.":"5-8","Apply during the application window under Dates to know.":"0-7","PGCPS 8th graders are considered automatically, and private school and homeschool students apply.":"0-8","The district's TAG questions page says to contact the TAG coordinator in elementary school or the counselor in middle school, who asks for a twice exceptional review.":{"g":"0-8","then":"The page does not describe how to request these services, so ask your child's school or the contact listed here."}},"items":{"k2|TAG Centers begin in grade 2":{"g":"1-2","who":"id"},"35|TAG in Regular Classrooms (TRC)":{"who":"id"},"35|TAG Pull-Out Program":{"who":"id"},"35|TAG Centers":{"who":"id"},"68|Attendance area TAG services":{"who":"id"},"68|TAG Centers":{"who":"id"},"912|International Baccalaureate":{"g":"8-9"},"912|Science and Technology program":{"g":"8-9"},"912|Academy of Health Sciences at Prince George's Community College":{"g":"8"},"912|3D Scholars at Charles H. Flowers High School":{"g":"8"},"k2|Subject or grade acceleration":{"g":"2"}},"out":{"home":"0-7","private":"0-7"},"dates":{"Parent nominations for TAG screening":{"g":"1-7","who":"seek","k":"public"},"Grade 6 and 7 teacher and staff nominations":{"g":"6-7","who":"seek","k":"public"},"TAG Center lottery applications":{"g":"1-7","who":"id"}},"screening":["1","4","2,3,5","1-7","1-7e","6-7e","1-7","1-7","1-7","1-7","*I"],"kind":"wwmhaahhrrk","route":"5-7","ft":"0-8","contacts":{"Dual enrollment":"8-12","TAG Center waitlist number":"0-7"}},
  "queenannes":{"way":[{"g":"2-8","t":"Use the nomination forms in the GT Handbook (A-1 for parents and teachers, A-2 for self nomination). Peers can nominate too."}],"screening":["*","3,5","*","*","*","*","*i"],"kind":"hwhrrpx","ft":"0-8"},
- "stmarys":{"way":[{"g":"6-8","i":[3]}],"lines":{"No full-time elementary GT program.":"0-5","High school academies are the most intensive option listed.":"8-12"},"dates":{"Grade 3 GT identification letters":{"g":"3","who":"seek","k":"public"}},"screening":["3","4-5","3","6-8"],"kind":"wmwa",
-  "said":"4-8","route":"6-8"},
+ "stmarys":{"way":[{"g":"6-8","i":[3]}],"lines":{"No full-time elementary GT program.":"0-5","High school academies are the most intensive option listed.":"8-12","Applications for the STEM and Visual and Performing Arts academies for 2027 to 2028 open in April 2027.":{"until":"2027-04-30T23:59:59"}},"dates":{"Grade 3 GT identification letters":{"g":"3","who":"seek","k":"public"}},"screening":["3","4-5","3","6-8"],"kind":"wmwa","said":"4-8","route":"6-8","items":{"k2|Early kindergarten entrance":{"g":"p"},"912|STEM and arts academy applications":{"g":"8"}}},
  "somerset":{"way":[{"g":"0-5","t":"Return the handbook's nomination form to your child's homeroom teacher. Teachers and community members can nominate too."}],"first":{"g":"0-5","k":"Also listed"},"lines":{"Grade acceleration is available through grade 7.":"0-7"},"items":{"k2|Early admission to kindergarten or grade 1":{"g":"0"}},"screening":["2-5","*","*","*","*","*"],"kind":"whhrpp","ft":"0-7"},
  "talbot":{"items":{"k2|Pull-out for NNAT-identified students":{"g":"1-2","who":"id"}},
   "ft":"0-7","screening":["k-3","5","9","*","*","5","6-8","9","*","2-5","5","1-8"],"kind":"wwwhhhhhphwm","said":"6-9","transfer":["*","1-8"]},
- "washington":{"ctr":["The Elementary Magnet Program","Magnets are highly"],"lines":{"Barbara Ingram School for the Arts is a magnet high school.":"8-12","Placements run from December 2026 through January 2027.":{"until":"2027-01-31T23:59:59"},"Placement letters go out December 3 and 21, 2026, and in early January 2027.":{"until":"2027-01-31T23:59:59"},"Apply by December 5, 2026, with auditions and interviews in January and February.":{"until":"2026-12-05T23:59:59","then":"The deadline was December 5, 2026, and auditions and interviews are in January and February."}},"out":{"home":"0-5"},"ft":"0-11","mag":"0-5","how":{"g":"2-12","t":"Selection uses ability scores, performance data, a task with an interview, and a Gifted Behavior Survey from teachers. Report card grades are not considered. Elementary and middle magnets have several placement rounds."},
-  "items":{"35|Elementary Magnet Program":{"who":"id"},"68|Merit courses":{"say":{"g":"6-8","t":"At every middle school."}},"68|Western Heights Avenue B":{"say":{"g":"6-8","t":"Creative and performing arts magnet.","from":5}},"912|Barbara Ingram School for the Arts":{"g":"8-11"}},
-  "dates":{"Elementary Magnet Program":{"g":"1-4","who":"id","at":"2-4"},"Barbara Ingram School for the Arts":{"g":"8-11"}},"screening":["0-5","*","*","*","1-4","5","1-5","*i"],"kind":"whhrrwwx","scr":"1,4,5","contacts":{"Magnet coordinators":"0-8"}},
- "wicomico":{"way":[{"g":"2-8","i":[3]}],"quote":{"This school system's pages do not say whether an identification from elsewhere carries over.":"","Ask which records to bring.":"","For acceleration, a family that moved after April 15 can send a letter to request it, and only WCPS tests count (Acceleration Procedures).":"","Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math), and no cutoff percentiles are published.":"Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math)."},"out":{"private":"0-4"},"items":{"68|Signature Program admission":{"g":"5"},"912|Academic acceleration":{"g":"9-11"}},"dates":{"Academic acceleration requests":{"g":"0-11"}},"screening":["2","3-8","3-4","2-8","5","2","2-4p","*i"],"kind":"whhahrax","route":"3-8","ft":"0-5"},
+ "washington":{"ctr":["The Elementary Magnet Program","Magnets are highly"],"lines":{"Barbara Ingram School for the Arts is a magnet high school.":"8-12","Placements run from December 2026 through January 2027.":{"until":"2027-01-31T23:59:59"},"Placement letters go out December 3 and 21, 2026, and in early January 2027.":{"until":"2027-01-31T23:59:59"},"Apply by December 5, 2026, with auditions and interviews in January and February.":{"until":"2026-12-05T23:59:59","then":"The deadline was December 5, 2026, and auditions and interviews are in January and February."},"The deadline for 2027 to 2028 was December 5, 2026, and letters go out in mid February 2027.":{"until":"2027-02-28T23:59:59"}},"out":{"home":"0-5"},"ft":"0-11","mag":"0-5","how":{"g":"2-12","t":"Selection uses ability scores, performance data, a task with an interview, and a Gifted Behavior Survey from teachers. Report card grades are not considered. Elementary and middle magnets have several placement rounds."},"items":{"35|Elementary Magnet Program":{"who":"id"},"68|Merit courses":{"say":{"g":"6-8","t":"At every middle school."}},"68|Western Heights Avenue B":{"say":{"g":"6-8","t":"Creative and performing arts magnet.","from":5}},"912|Barbara Ingram School for the Arts":{"g":"8-11"},"912|High school magnet applications":{"g":"8"}},"dates":{"Elementary Magnet Program":{"g":"1-4","who":"id","at":"2-4"},"Barbara Ingram School for the Arts":{"g":"8-11"}},"screening":["0-5","*","*","*","1-4","5","1-5","*i"],"kind":"whhrrwwx","scr":"1,4,5","contacts":{"Magnet coordinators":"0-8","High school program contacts":"8-12"}},
+ "wicomico":{"way":[{"g":"2-8","i":[3]}],"quote":{"This school system's pages do not say whether an identification from elsewhere carries over.":"","Ask which records to bring.":"","For acceleration, a family that moved after April 15 can send a letter to request it, and only WCPS tests count (Acceleration Procedures).":"","Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math), and no cutoff percentiles are published.":"Universal screening in grade 2 uses the CogAT, i-Ready (reading), and MAP (math)."},"out":{"private":"0-4"},"items":{"68|Signature Program admission":{"g":"5"},"912|Academic acceleration":{"g":"9-11"}},"dates":{"Academic acceleration requests":{"g":"0-11"}},"screening":["2","3-8","3-4","2-8","5","2","2-4p","*i"],"kind":"whhahrax","route":"3-8","ft":"0-5","lines":{"The last posted test date was April 8, 2025, so ask for the 2027 date.":{"until":"2027-04-30T23:59:59"}}},
  "worcester":{"way":[{"g":"4-9","i":[5]}],"quote":{"The district formally identifies students in the spring of grade 3.":"Students are formally identified in the spring of grade 3.","In PreK through grade 3 it uses the Primary Talent Development and Kingore Gifted Potential programs to look for gifted characteristics.":"In PreK through grade 3, the Primary Talent Development and Kingore Gifted Potential programs look for gifted characteristics."},"screening":["3","0-3","*","3","3","4-9","7","9-12","*"],"kind":"whohrawho","said":"4-12","route":"4-12"}
 };
 const SCHOOLS={
@@ -8447,29 +7815,29 @@ const PRIVATE={
  ]
 };
 const LANG_PACKS={
- "am":["lang/am.68228d55.json","68228d55edd9314ec33771be86495ecd7b69f3ce3d9e348409d745046576c241"],
- "es":["lang/es.dc2935de.json","dc2935de8926c2197b1291ef302db142502efb3b5e0e08b68feba96ed30d11e2"],
- "fr":["lang/fr.c4d13baa.json","c4d13baa974e1ef2565aa555a6cfb2d22d50f4ab1eb397c5bfecf7f32f7b827a"],
- "ko":["lang/ko.64328c45.json","64328c4501665abef9b1141e95108296af1b4032854215147b67146d658e9a67"],
- "pt":["lang/pt.9b28ebb4.json","9b28ebb4ccc5360d09face15bcac7e8317fc90a8efe6ef5b468fc956a6619bae"],
- "vi":["lang/vi.d31babf9.json","d31babf99f124091bf4698749e46eb3713f2a27ac7c10d6804f559a42579943e"],
- "zh":["lang/zh.1b22bbc8.json","1b22bbc8e96159c073ccd9c4023f65bed21494ed1cdc60cb3b9991e2c1aabb7d"],
- "ar":["lang/ar.a58c0ae0.json","a58c0ae07f90507880f39407ce36fb32f41667e74f624f65b0dadf32c9cf626f"],
- "bn":["lang/bn.259f0264.json","259f0264cb7221c49a3b442cbb2d4911a43e929190d36ae58fe7bf5f2940d223"],
- "my":["lang/my.e4081360.json","e40813603eb7634ad278b392ef0321c99e2d970442feac49958fe192bc4bd662"],
- "zh-Hant":["lang/zh-Hant.eb8d3ae9.json","eb8d3ae979d3f5b202cc789b264f96b0da98e48a677011377ba0e9810133c3de"],
- "prs":["lang/prs.e597e8ad.json","e597e8ad9156932ce0c74b3b5d15f9b798bb66f6185e1d93f99868e9fda2337b"],
- "gu":["lang/gu.20f7ed18.json","20f7ed18e16b7a8d18146f22c6494c3cda7549069fea537fee746e1278045702"],
- "ht":["lang/ht.3f3c6981.json","3f3c6981ba79c208985584e69fa592e12ca1033ff68854ddcc27db5d6345f74d"],
- "he":["lang/he.2b03990a.json","2b03990ac8f55107b9f84343a9464c7218ddae1c55f20e434ac7376083cfad31"],
- "hi":["lang/hi.abd76519.json","abd765197cef968f6bf134f6e9999a0250c56d26587d3da47a70ea01197086c4"],
- "ja":["lang/ja.52868e6e.json","52868e6ee55ce7bb312eff67f0241d3538b2ef599482eeeda10664089bc5345b"],
- "ne":["lang/ne.895b1569.json","895b15694fc90742da95915841bf8ab5df57c85aae14f79bdc9c0833437df96f"],
- "ps":["lang/ps.a8478477.json","a8478477a113ccfc215220f179b06b060086995af57494faa7917fefbee9e725"],
- "pl":["lang/pl.edbb22fe.json","edbb22fec802ecd3c5862cf575846092c3c63b8f351757578e6bbdc15dc78612"],
- "ru":["lang/ru.d07279bc.json","d07279bc9cdac51c13dd668ffdfd422ea0a66cd09836ae0bab918abb162c61bf"],
- "tl":["lang/tl.565234ba.json","565234ba263ea015c17f44051e6091f8706dc5ebbc72671d8beea61e7b3586ab"],
- "tr":["lang/tr.14aae669.json","14aae669800ade32622c5303bb6a09f46ecf86e28c7217cc84b3533e89f49f54"],
- "ur":["lang/ur.d20ef2bf.json","d20ef2bf965546a207d50a3660a6df0ed88ec7c1cb9c5a000270657535b67a31"],
- "yo":["lang/yo.929a1ad8.json","929a1ad8724b3924cae8753333bd25cca25e7a62a86d9def04f1a761b6e59abf"]
+ "am":["lang/am.5c805f4e.json","5c805f4ec0dd144a7e7765ba99f4b3e10186d5b96c86e5bf56020a97aab72547"],
+ "es":["lang/es.b251bd12.json","b251bd12aebb984cb934162de5dfb039a50df7c7bd7e62f624c0c7d6ae9b8a36"],
+ "fr":["lang/fr.b3a5c664.json","b3a5c664dbb7467158036f9f633e576dadd2cb92f0a474d70551cfd24fba9f46"],
+ "ko":["lang/ko.a7512ce4.json","a7512ce4769d06cef8549bf31ecdc9e8ba65830bd6dc135a2b05132c24ab7af8"],
+ "pt":["lang/pt.a70f30bf.json","a70f30bf26d215ea1e15a59018fc657cc2e5d5461e2e28547b83c1ce4bef5838"],
+ "vi":["lang/vi.2ed53e72.json","2ed53e72acd47b516ac0117154f463cb2fb738a7317da219206eef7ec6fed54a"],
+ "zh":["lang/zh.3dd85f88.json","3dd85f8856b7b02ef3c69feca667cefb622f06544a076dba69e40fba1fa25f82"],
+ "ar":["lang/ar.fb32eea7.json","fb32eea7a0291f409a3a43ea73ed952507117813fd9aaa72123369ba88be7d71"],
+ "bn":["lang/bn.2fe138ed.json","2fe138ed51575dc5ab892aa42e8058c95b2cc92bbd630c9cf0cc43182837588f"],
+ "my":["lang/my.2ad280e8.json","2ad280e8410dcabdf2cb072399ecb16facd6ab3f07b6078aedf4090ce67628bc"],
+ "zh-Hant":["lang/zh-Hant.ffe23bbd.json","ffe23bbd069516dbbfb63936ab65fdba3dee0564e83c1cb7e59a0a7aacd2f311"],
+ "prs":["lang/prs.87738ccf.json","87738ccf468a9e655cb353f99425bedb2b1fa3a2538c57bc4aa28cf61e8ebd1c"],
+ "gu":["lang/gu.a3011dd5.json","a3011dd5bf6ec2b181eaf039207668ed04b3b0ab27567b60a896f396045382f6"],
+ "ht":["lang/ht.53451d2a.json","53451d2a7bf84b3ca19007d8c389c5b04c239c83b7744bc4fdc61014695fe7ca"],
+ "he":["lang/he.7184c8e6.json","7184c8e6535fa7c278dbc83c778d4e252e36f74fddfc8bcec41f880fd7d19964"],
+ "hi":["lang/hi.cccb27f4.json","cccb27f4602ca791d4bed07f9c43c6dc9291ac7b617aa55ce21489749279ce63"],
+ "ja":["lang/ja.207416c9.json","207416c910149c7e6c299e18793a5ad60040c9095be23a29501cb2ff63d30e16"],
+ "ne":["lang/ne.dfef4d22.json","dfef4d226ef50f1964b5bda46792b409ffc5eb2a34ff66bd14570a9a93f1bf09"],
+ "ps":["lang/ps.a6e7401e.json","a6e7401e3006ae03c7195ee6ae45e2afa9bcc5a531fb439eef6605cdc75dc32d"],
+ "pl":["lang/pl.ece681b0.json","ece681b05cfbdb057fc75c69b5b10ec138de5e05484da16c88a0f43188896c70"],
+ "ru":["lang/ru.56ab9b25.json","56ab9b2520e80701947b3a6edaacfa047924c1831094e429d3b563acb3736148"],
+ "tl":["lang/tl.a5f85c6f.json","a5f85c6f751dd307663df3370edcd72c206730f27029afecc7fe48c3b54a0dcd"],
+ "tr":["lang/tr.f774932e.json","f774932ea709fba6e5e816789b8849c7d86903019cb264529460dec50567c1bb"],
+ "ur":["lang/ur.6d7bd47f.json","6d7bd47fb371996ff9ded8c87fca0632e74f6f097e40c9563009552618c1dc6e"],
+ "yo":["lang/yo.a34b1564.json","a34b15642ec9fa5502f89d5a6b4e48236d01b6956991a609ef3faac6bbe1fcb5"]
 };

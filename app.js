@@ -1157,6 +1157,7 @@ function schoolContact(d,hit){
     if(em) o.serves=(E.schools||[]).filter((x,j)=>j!==i&&x.note&&x.note.toLowerCase().includes(em)).map(x=>x.name);}
   return o;
 }
+const listsNoOne=o=>!!(o&&o.about.some(t=>/ names no one for this school/.test(t)));   /* the list was read and has no name here, so "every school has a named lead" would contradict it */
 function firstPerson(o,gn){   /* the one person to start with: the one whose grades fit the child, otherwise the first one listed */
   const fits=p=>{const m=/^(PK|K|\d+)-(\d+)$/.exec(p.part||"");return m?gn>=(m[1]==="PK"?-1:m[1]==="K"?0:+m[1])&&gn<=+m[2]:p.part==="elem"?gn<=5:p.part==="sec"?gn>=6:false;};
   return o.people.find(fits)||o.people[0];
@@ -1182,7 +1183,7 @@ function schoolInfo(d,st){   /* the Your school group: name and facts, then who 
   if(hit){
     const o=schoolContact(d,hit),facts=schoolFacts(hit),en=((enOf(d).schools||[])[d.schools.indexOf(hit)]||hit).level||"";
     const lvl=hit.level&&!gradesText(hit)&&!hit.name.toLowerCase().includes(en.toLowerCase())?' <span class="lvl">('+esc(tr(hit.level))+")</span>":"";
-    const at=!o||!o.people.length?enOf(d).contact.findIndex(c=>c[0]==="At your school"):-1;
+    const at=!listsNoOne(o)&&(!o||!o.people.length)?enOf(d).contact.findIndex(c=>c[0]==="At your school"):-1;
     const who=o&&o.people.length?contactParts(o)+(o.src?fine(trNote(o.src)):""):"";
     return '<p class="sch-name"><b>'+esc(hit.name)+"</b>"+lvl+"</p>"+facts+(o?noteAbout(o):"")
       +(who?'<div class="who-box">'+who+"</div>":at>=0?'<p class="about">'+esc(contactPlain(d.contact[at][1]))+"</p>":"")
@@ -1329,7 +1330,7 @@ function buildOffer(d,st,now){
 const PER_SCHOOL=/^(GT coaches by school|School GT (points of contact|leads))$/;   /* lists of one person a school: not needed once the family's own school is known */
 function contactRows(d,st){   /* the school system's contacts this family needs, as [label, value, English label] */
   const o=schoolContact(d,schoolHit(d,st)),known=!!(o&&o.people.length);
-  return contactsFor(d,st.gn).map(row=>[row[0],row[1],enOf(d).contact[d.contact.indexOf(row)][0]]).filter(([k,v,e])=>!((known||st.out)&&e==="At your school")&&!(known&&PER_SCHOOL.test(e))).sort((a,b)=>(b[2]==="At your school")-(a[2]==="At your school"));   /* the nearest person first */
+  return contactsFor(d,st.gn).map(row=>[row[0],row[1],enOf(d).contact[d.contact.indexOf(row)][0]]).filter(([k,v,e])=>!((known||st.out||listsNoOne(o))&&e==="At your school")&&!(known&&PER_SCHOOL.test(e))).sort((a,b)=>(b[2]==="At your school")-(a[2]==="At your school"));   /* the nearest person first */
 }
 /* The superintendent's address is left out when it is the building already listed as the office address. */
 const STREET=a=>{const m=/(?:^|\D)(\d+)-?[a-z]?\s+(?:(?:north|south|east|west|[nsew])\b\.?\s+)?([a-z]+)/i.exec(String(a||""));return m?m[1]+" "+m[2].toLowerCase():"";};
@@ -1617,7 +1618,7 @@ function acceleratedSentence(d,gn){
 }
 function schoolContactName(hit){
   if(!hit||!hit.note) return "";
-  const m=hit.note.match(/^(?:TAG Center, lottery placement\. )?(?:GT teacher|GT lead|GAL lead|GT liaison|Learning Resource Teacher|GT contacts?|TAG coordinator|TAG contact|Advanced Academic Specialist|Advanced Academics facilitator|Advanced Academic Specialists?|Gifted and Talented coach|TAG teacher)s?:\s*((?:\b[A-Z]\.|\b(?:Dr|Jr|Sr|Mrs?|Ms)\.|[^,.(])+?)\s*(?:,|\.|\(|$)/i);
+  const m=hit.note.match(/^(?:[^:]*?\. )?(?:Accelerated and Enriched Instruction Support Teacher|GT teacher|GT lead|GAL lead|GT liaison|Learning Resource Teacher|GT contacts?|TAG coordinator|TAG contact|Advanced Academic Specialist|Advanced Academics facilitator|Advanced Academic Specialists?|Gifted and Talented coach|TAG teacher)s?:\s*((?:\b[A-Z]\.|\b(?:Dr|Jr|Sr|Mrs?|Ms)\.|[^,.(])+?)\s*(?:,|\.|\(|$)/i);
   return m&&/\s/.test(m[1].trim())?m[1].trim():"";   /* a last name alone is not enough to greet someone */
 }
 function openDateSentence(d,now,st){
